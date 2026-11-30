@@ -1,1 +1,76 @@
-<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/cwc/"><link rel="canonical" href="/cwc/">
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Cevtuo-CWC — CEVTUOGRND APPS</title>
+<meta name="description" content="把微信里打开过的公众号文章，变成一份可批量复制的链接清单。"/>
+<link rel="icon" href="/assets/favicon.png"/>
+<meta property="og:title" content="Cevtuo-CWC — CEVTUOGRND APPS"/>
+<meta property="og:description" content="把微信里打开过的公众号文章，变成一份可批量复制的链接清单。"/>
+<meta property="og:image" content="/assets/shots/cwc-list.jpg"/>
+<link rel="stylesheet" href="/assets/css/site.css"/>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__in">
+    <nav class="topbar__side topbar__side--left" aria-label="Primary">
+      <a href="/index.html">INDEX</a>
+      <a href="/stats.html">STATS</a>
+    </nav>
+    <a class="wordmark" href="/index.html" aria-label="CEVTUOGRND APPS home"><span>CEVTUOGRND APPS</span></a>
+    <nav class="topbar__side topbar__side--right" aria-label="Elsewhere">
+      <a class="mobile-stats" href="/stats.html">STATS</a>
+      <a href="https://github.com/cevtuocjw" target="_blank" rel="noopener">GITHUB ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="detail">
+  <div class="crumbs"><a href="/index.html">INDEX</a><span>/</span><span>cwc</span></div>
+  <div class="detail__grid">
+    <div class="media">
+      <div class="stage"><img id="stage" src="/assets/shots/cwc-list.jpg" alt="Cevtuo-CWC 界面截图"></div>
+      <div class="thumbs" role="group" aria-label="截图"><button class="thumb" type="button" data-src="/assets/shots/cwc-list.jpg" aria-current="true" aria-label="查看第 1 张截图"><img src="/assets/shots/cwc-list.jpg" alt="" loading="lazy"></button><button class="thumb" type="button" data-src="/assets/shots/cwc-dark.jpg" aria-current="false" aria-label="查看第 2 张截图"><img src="/assets/shots/cwc-dark.jpg" alt="" loading="lazy"></button></div>
+    </div>
+    <aside class="info">
+      <img class="p-logo" src="/assets/logos/cwc.png" alt="Cevtuo-CWC 标识">
+      <p class="p-cat">READING · MACOS · 2026-11-30</p>
+      <h1 class="p-title">Cevtuo-CWC</h1>
+      <p class="p-cn">微信公众号文章链接</p>
+      <p class="p-tagline">把微信里打开过的公众号文章，变成一份可批量复制的链接清单。</p>
+      <div class="p-body"><p>微信 Mac 的「使用系统默认浏览器打开第三方网页」不覆盖公众号文章——它被当成微信自家内容，永远在内置 WebView 里开。CWC 不跟这个开关较劲：它直接读微信 Chromium 内核留下的明文记录，把打开过的文章还原成链接。</p><p>历史来自 Favicons 的 icon_mapping（微信渲染过的页面，按写入顺序），当前页来自 Sessions/Tabs。History 库是 SQLCipher 加密的，不用它。链接只保留 __biz / mid / idx / sn / chksm，key、pass_ticket、exportkey 全部剥掉。</p><p>打开文章后，10 秒轮询 + WatchPaths 会在几秒内把新链接写进清单；Sessions 在打开时就更新，所以不是「关闭才触发」。页面每 100 条一页，点一行再 Command 点另一行可整段选中，复制出来只有链接、一行一个。</p></div>
+      <ul class="p-features"><li><b>范围选择</b><span>点第一行，Command 点后面的行，中间全部选中。</span></li><li><b>近期复制</b><span>只取上次复制之后的新文章；浏览器与 Tuna 共用一个游标。</span></li><li><b>每页 100 条</b><span>跨页保留选择；全选本页或全选筛选结果。</span></li><li><b>Tuna 集成</b><span>Cmd+K 输入 Cevtuo-CWC；近期复制直接进剪贴板。</span></li><li><b>只读、脱敏</b><span>不写微信数据库；URL 去掉会话凭证。</span></li><li><b>10 秒触发</b><span>WatchPaths + Sessions，打开文章后几秒内出现。</span></li></ul>
+      <table class="p-meta">
+        <tr><th>平台</th><td>macOS</td></tr>
+        <tr><th>版本</th><td>0.1.0</td></tr>
+        <tr><th>更新</th><td>2026-11-30</td></tr>
+        <tr><th>状态</th><td>已发布</td></tr>
+      </table>
+      <div class="p-actions">
+      <a class="btn" href="https://github.com/cevtuocjw/CEVTUO-CWC/archive/refs/tags/v0.1.0.zip" target="_blank" rel="noopener">下载源码 ZIP</a>
+      <a class="ghost" href="https://github.com/cevtuocjw/CEVTUO-CWC" target="_blank" rel="noopener">GITHUB 源码 ↗</a>
+      <a class="ghost" href="/cwc/">项目介绍页 →</a>
+      </div>
+      <p class="note">仅 macOS；需要微信 4.x（Chromium 内核）。首次后台采集需给 Python 完全磁盘访问。</p>
+    </aside>
+  </div>
+  <section class="gallery">
+  <h2>SCREENS</h2>
+  <div class="gallery-grid"><figure><img src="/assets/shots/cwc-list.jpg" alt="Cevtuo-CWC 截图 1" loading="lazy"><figcaption>Cevtuo-CWC · 01</figcaption></figure><figure><img src="/assets/shots/cwc-dark.jpg" alt="Cevtuo-CWC 截图 2" loading="lazy"><figcaption>Cevtuo-CWC · 02</figcaption></figure></div>
+</section>
+  <section class="next">
+  <a href="/p/alterego.html">
+    <span>NEXT PROJECT</span>
+    <b>师度 ALTEREGO</b>
+    <i>师度 →</i>
+  </a>
+</section>
+</main>
+<footer class="footer">
+  <div>© 2026 CEVTUOGRND APPS</div>
+  <div class="fine">apps.cevtuogrnd.com · 所有软件由 CEVTUO 独立构建</div>
+  <div><a href="/index.html">APPS</a> &nbsp;·&nbsp; <a href="/stats.html">STATS</a> &nbsp;·&nbsp; <a href="/privacy.html">PRIVACY</a></div>
+</footer>
+<script src="/assets/js/project.js" defer></script>
+</body>
+</html>
