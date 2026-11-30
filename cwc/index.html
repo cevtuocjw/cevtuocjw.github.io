@@ -111,7 +111,7 @@
     <div class="cwc-cols">
       <div><h3>Favicons</h3><p>微信 Chromium 内核把渲染过的页面写进 <code>Favicons</code> 的 <code>icon_mapping</code>；按 rowid 顺序 ≈ 打开顺序。History 是 SQLCipher 加密的，读不了也不用。</p></div>
       <div><h3>Sessions</h3><p>打开文章时标签页先写进 <code>Sessions/Tabs_*</code>，所以新链接在打开后几秒就能出现，不是关闭才触发。</p></div>
-      <div><h3>10 秒 + WatchPaths</h3><p>launchd 监听 Favicons 与 Sessions 的变化，同时每 10 秒兜底扫一次；页面每 5 秒问一次 <code>/api/status</code>，有新文章会亮出提示。</p></div>
+      <div><h3>10 秒 + WatchPaths</h3><p>空闲时只 stat 签名，不解析 1.3 MB 数据；Favicons 变化时用 APFS 写时复制，不搬 25 MB。页面每 5 秒问一次 <code>/api/status</code>，有新文章会亮出提示。</p></div>
     </div>
   </section>
 
