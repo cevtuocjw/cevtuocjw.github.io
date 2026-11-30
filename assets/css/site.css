@@ -50,7 +50,7 @@ button{font:inherit;color:inherit}
   display:flex;align-items:center;gap:10px;
   font:400 15px/1 var(--serif);letter-spacing:.26em;text-transform:uppercase;
 }
-.wordmark img{height:24px;width:auto;flex:none;display:block}
+.wordmark img{height:26px;width:26px;flex:none;display:block;border-radius:7px}
 .wordmark span{display:block}
 .menu-note{display:none}
 .mobile-stats{display:none}
@@ -72,6 +72,9 @@ button{font:inherit;color:inherit}
 }
 .hero p{
   max-width:36em;margin:24px auto 0;color:var(--muted);font-size:14px;line-height:1.9;
+}
+.hero .hero__sig{
+  font:400 12px/1.8 var(--mono);letter-spacing:.16em;color:var(--faint);
 }
 .rule{height:1px;background:var(--line);margin:0 var(--pad)}
 
@@ -299,7 +302,7 @@ button{font:inherit;color:inherit}
   .mobile-stats{display:inline}
   .topbar__in{grid-template-columns:auto 1fr}
   .wordmark{justify-self:start;font-size:10px;letter-spacing:.12em;gap:6px}
-  .wordmark img{height:17px}
+  .wordmark img{height:18px;width:18px;border-radius:5px}
   .topbar__side--right{justify-self:end;gap:10px;font-size:9px}
   .metric-grid{grid-template-columns:1fr 1fr}
   .thumbs{grid-template-columns:repeat(4,1fr)}
