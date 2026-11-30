@@ -2,10 +2,69 @@
   "site": {
     "wordmark": "CEVTUOGRND",
     "tagline": "APPS & TOOLS",
-    "intro": "独立构建的软件、工具与实验。每一件都从真实的工作里长出来。",
-    "year": "2026"
+    "intro": "c_jw*",
+    "year": "2026",
+    "description": "CEVTUOGRND APPS — 软件、工具与实验。"
   },
   "projects": [
+    {
+      "slug": "cwc",
+      "name": "Cevtuo-CWC",
+      "cn": "微信公众号文章链接",
+      "category": "READING · MACOS",
+      "date": "2026-11-30",
+      "version": "0.1.0",
+      "platform": "macOS",
+      "status": "released",
+      "statusLabel": "已发布",
+      "logo": "assets/logos/cwc.png",
+      "cover": "assets/shots/cwc-list.jpg",
+      "gallery": [
+        "assets/shots/cwc-list.jpg",
+        "assets/shots/cwc-dark.jpg"
+      ],
+      "tagline": "把微信里打开过的公众号文章，变成一份可批量复制的链接清单。",
+      "body": [
+        "微信 Mac 的「使用系统默认浏览器打开第三方网页」不覆盖公众号文章——它被当成微信自家内容，永远在内置 WebView 里开。CWC 不跟这个开关较劲：它直接读微信 Chromium 内核留下的明文记录，把打开过的文章还原成链接。",
+        "历史来自 Favicons 的 icon_mapping（微信渲染过的页面，按写入顺序），当前页来自 Sessions/Tabs。History 库是 SQLCipher 加密的，不用它。链接只保留 __biz / mid / idx / sn / chksm，key、pass_ticket、exportkey 全部剥掉。",
+        "打开文章后，10 秒轮询 + WatchPaths 会在几秒内把新链接写进清单；Sessions 在打开时就更新，所以不是「关闭才触发」。页面每 100 条一页，点一行再 Command 点另一行可整段选中，复制出来只有链接、一行一个。"
+      ],
+      "features": [
+        [
+          "范围选择",
+          "点第一行，Command 点后面的行，中间全部选中。"
+        ],
+        [
+          "近期复制",
+          "只取上次复制之后的新文章；浏览器与 Tuna 共用一个游标。"
+        ],
+        [
+          "每页 100 条",
+          "跨页保留选择；全选本页或全选筛选结果。"
+        ],
+        [
+          "Tuna 集成",
+          "Cmd+K 输入 Cevtuo-CWC；近期复制直接进剪贴板。"
+        ],
+        [
+          "只读、脱敏",
+          "不写微信数据库；URL 去掉会话凭证。"
+        ],
+        [
+          "10 秒触发",
+          "WatchPaths + Sessions，打开文章后几秒内出现。"
+        ]
+      ],
+      "links": {
+        "download": "https://github.com/cevtuocjw/CEVTUO-CWC/archive/refs/tags/v0.1.0.zip",
+        "downloadLabel": "下载源码 ZIP",
+        "github": "https://github.com/cevtuocjw/CEVTUO-CWC",
+        "page": "/cwc/",
+        "pageLabel": "使用说明 →"
+      },
+      "note": "仅 macOS；需要微信 4.x（Chromium 内核）。首次后台采集需给 Python 完全磁盘访问。",
+      "href": "/cwc/"
+    },
     {
       "slug": "alterego",
       "name": "师度 ALTEREGO",
@@ -150,7 +209,7 @@
       "platform": "Chrome 扩展",
       "status": "released",
       "statusLabel": "已发布",
-      "logo": "assets/logos/pgn.png",
+      "logo": "assets/logos/pgn-icon.png",
       "cover": "assets/shots/pgn.jpg",
       "gallery": [
         "assets/shots/pgn.jpg"
@@ -245,7 +304,7 @@
       "platform": "macOS · Linux",
       "status": "released",
       "statusLabel": "已发布",
-      "logo": "assets/logos/blq.svg",
+      "logo": "assets/logos/blendergate-icon.png",
       "cover": "assets/shots/blendergate.jpg",
       "gallery": [
         "assets/shots/blendergate.jpg"
@@ -340,7 +399,7 @@
       "platform": "Android · 手表 · 手机 · Mac",
       "status": "released",
       "statusLabel": "已发布",
-      "logo": "assets/logos/xd-cospon-d.png",
+      "logo": "assets/logos/xd-icon.png",
       "cover": "assets/shots/xd-cospon.jpg",
       "gallery": [
         "assets/shots/xd-cospon.jpg",
@@ -434,7 +493,7 @@
       "platform": "macOS",
       "status": "released",
       "statusLabel": "已发布",
-      "logo": "assets/logos/pet-app.png",
+      "logo": "assets/logos/pet-icon.png",
       "cover": "assets/shots/pet-settings.jpg",
       "gallery": [
         "assets/shots/pet-settings.jpg",
@@ -481,7 +540,7 @@
       "platform": "macOS · Web",
       "status": "released",
       "statusLabel": "已发布",
-      "logo": "assets/logos/cevtuo-z.svg",
+      "logo": "assets/logos/cevtuo-z-icon.png",
       "cover": "assets/shots/z-home.jpg",
       "gallery": [
         "assets/shots/z-home.jpg",
