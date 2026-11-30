@@ -210,9 +210,9 @@
       "status": "released",
       "statusLabel": "已发布",
       "logo": "assets/logos/pgn-icon.png",
-      "cover": "assets/shots/pgn.jpg",
+      "cover": "assets/shots/pgn-2.jpg",
       "gallery": [
-        "assets/shots/pgn.jpg"
+        "assets/shots/pgn-2.jpg"
       ],
       "tagline": "一键抓取任意新闻页面上的文章链接。",
       "body": [
