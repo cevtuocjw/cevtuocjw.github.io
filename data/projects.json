@@ -679,7 +679,8 @@
         "downloadLabel": "打开系统 ↗",
         "page": "/canto/",
         "pageLabel": "分发介绍页 →",
-        "github": ""
+        "github": "",
+        "pageNewTab": true
       },
       "href": "/p/canto.html",
       "note": "WebGL · 建议桌面或较新的手机浏览器。"
