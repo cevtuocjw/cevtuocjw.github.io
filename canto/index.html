@@ -182,6 +182,43 @@
   .stack li::before{content:"—"; color:var(--brass); margin-right:7px}
   .stack__note{grid-column:1/-1; margin:6px 0 0; font-size:.74rem; line-height:1.65; color:rgba(243,239,230,.48)}
 
+  /* ── 内核扩展：系统图 / 语法 / 读数 / 验证 ─────────────── */
+  .sysmap{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; margin-top:clamp(30px,6vh,58px); border:1px solid rgba(243,239,230,.18)}
+  .sysmap__cell{padding:18px 18px 22px; border-right:1px solid rgba(243,239,230,.14)}
+  .sysmap__cell:last-child{border-right:0}
+  .sysmap__cell span{font-family:var(--mono); font-size:.58rem; letter-spacing:.16em; color:var(--brass-2)}
+  .sysmap__cell b{display:block; margin:7px 0 7px; font-family:var(--display); font-weight:400; font-size:1.3rem; letter-spacing:-.01em}
+  .sysmap__cell p{margin:0; font-size:.7rem; line-height:1.6; color:rgba(243,239,230,.56)}
+  .sysmap__cell code{font-family:var(--mono); font-size:.62rem; color:rgba(243,239,230,.76)}
+  .layer{margin-top:clamp(48px,9vh,96px); padding-top:clamp(20px,3vh,32px); border-top:1px solid rgba(243,239,230,.18)}
+  .layer__head{display:grid; grid-template-columns:200px minmax(0,1fr); gap:clamp(18px,4vw,60px); align-items:start}
+  .layer__no{font-family:var(--mono); font-size:.6rem; letter-spacing:.16em; color:var(--brass-2); text-transform:uppercase}
+  .layer h3{margin:0; font-family:var(--display); font-weight:400; font-size:clamp(1.9rem,3.6vw,3.1rem); line-height:1.02; letter-spacing:-.025em}
+  .layer h3 em{font-style:italic; color:var(--brass-2)}
+  .layer__lede{max-width:680px; margin:14px 0 0; font-size:.86rem; line-height:1.75; color:rgba(243,239,230,.64)}
+  .layer__lede + .layer__lede{margin-top:8px}
+  .ledger{width:100%; border-collapse:collapse; margin-top:24px; font-size:.74rem; line-height:1.55}
+  .ledger th,.ledger td{text-align:left; vertical-align:top; padding:11px 14px 11px 0; border-bottom:1px solid rgba(243,239,230,.13)}
+  .ledger th{font-family:var(--mono); font-size:.56rem; letter-spacing:.14em; text-transform:uppercase; color:var(--brass-2); font-weight:400; white-space:nowrap}
+  .ledger td:first-child{color:rgba(243,239,230,.88); white-space:nowrap}
+  .ledger td{color:rgba(243,239,230,.6)}
+  .ledger code{font-family:var(--mono); font-size:.66rem; color:rgba(243,239,230,.8)}
+  .devices{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; margin-top:24px; border-top:1px solid rgba(243,239,230,.18)}
+  .device{padding:14px 16px 18px 0; border-bottom:1px solid rgba(243,239,230,.13)}
+  .device + .device{padding-left:16px; border-left:1px solid rgba(243,239,230,.13)}
+  .device span{font-family:var(--mono); font-size:.55rem; letter-spacing:.12em; color:var(--brass-2)}
+  .device b{display:block; margin:5px 0 5px; font-size:.86rem; font-weight:400; color:rgba(243,239,230,.9)}
+  .device p{margin:0; font-size:.68rem; line-height:1.55; color:rgba(243,239,230,.55)}
+  .contrasts{display:grid; grid-template-columns:1fr 1fr; gap:clamp(16px,3vw,34px); margin-top:26px}
+  .contrast{padding:18px 20px 20px; border:1px solid rgba(243,239,230,.16)}
+  .contrast span{font-family:var(--mono); font-size:.56rem; letter-spacing:.14em; color:var(--brass-2)}
+  .contrast b{display:block; margin:7px 0 7px; font-family:var(--display); font-weight:400; font-size:1.4rem; line-height:1.1}
+  .contrast p{margin:0; font-size:.74rem; line-height:1.65; color:rgba(243,239,230,.58)}
+  .limits{display:grid; grid-template-columns:1fr 1fr; gap:12px 28px; margin:22px 0 0; padding:0; list-style:none}
+  .limits li{font-size:.74rem; line-height:1.65; color:rgba(243,239,230,.56); padding-left:14px; position:relative}
+  .limits li::before{content:""; position:absolute; left:0; top:.62em; width:5px; height:1px; background:var(--brass)}
+  .limits b{color:rgba(243,239,230,.85); font-weight:400}
+
   /* ── 三个动作 ─────────────────────────────────────────── */
   .moves{background:var(--paper); color:var(--ink); padding:0 var(--pad) clamp(70px,12vh,150px)}
   .move{
@@ -307,6 +344,15 @@
     .invariants{grid-template-columns:1fr 1fr}
     .invariants article,.invariants article + article{padding:16px 12px 20px 0; border-left:0}
     .stack{grid-template-columns:1fr}
+    .sysmap{grid-template-columns:1fr 1fr}
+    .sysmap__cell:nth-child(2n){border-right:0}
+    .sysmap__cell:nth-child(-n+2){border-bottom:1px solid rgba(243,239,230,.14)}
+    .layer__head{grid-template-columns:1fr; gap:10px}
+    .devices{grid-template-columns:1fr 1fr}
+    .device:nth-child(2n){border-left:0; padding-left:0}
+    .contrasts,.limits{grid-template-columns:1fr}
+    .ledger{font-size:.7rem}
+    .ledger th,.ledger td{padding:9px 8px 9px 0}
     .statement__body{grid-template-columns:1fr; gap:22px}
     .move,.move:nth-child(even){grid-template-columns:1fr; gap:20px}
     .move:nth-child(even) .move__text,.move:nth-child(even) .move__media{order:initial}
@@ -395,18 +441,225 @@
       <p class="mono reveal" style="color:var(--brass-2)">02 / THE KERNEL</p>
       <div>
         <h2 class="reveal">The piece is<br><em>computed.</em></h2>
-        <p class="system__lede reveal">一件不是“模板 + 变量”。它是一条确定性的流水线：输入 → 蓝图 → 解剖 → 装配 → 材质 → 舞台。同一组输入得到同一件；换掉一个 token，得到另一件。下面是可以直接检查的结构，不是形容。</p>
+        <p class="system__lede reveal">一件不是「模板 + 变量」，也不是让模型凭空长出一个网格。它是一台<strong>有限的语法机器</strong>：先守住五条骨架不变量，再从十二个结构装置里，按输入数据选皮肤；每一步都写进同一条确定性流水线。同一组输入得到同一件；换掉一个 token，得到另一件。下面是可以逐层检查的结构，不是形容词。</p>
+        <p class="system__lede reveal">这套结构分成四层：<strong>输入</strong>只负责采集，<strong>内核</strong>只负责推导，<strong>舞台</strong>只负责呈现，<strong>外壳</strong>只负责五幕的叙事与状态。层与层之间用可序列化的数据相接——所以一件作品可以被重放、被分享、被恢复，也可以被验证。</p>
       </div>
+    </div>
+
+    <div class="sysmap reveal">
+      <div class="sysmap__cell"><span>01 / INPUT</span><b>Four sources</b><p>身体、声音、梦、夜。采集的是<strong>特征</strong>，不是文案：内径、包络、起伏、段长。</p></div>
+      <div class="sysmap__cell"><span>02 / KERNEL</span><b>Grammar</b><p><code>seedFrom → blueprint → anatomy → assembly</code>。骨架有否决权，皮肤由读数决定。</p></div>
+      <div class="sysmap__cell"><span>03 / STAGE</span><b>One renderer</b><p>three.js / WebGL。一个跨路由存活的画布，按锚点矩形跟随。</p></div>
+      <div class="sysmap__cell"><span>04 / SHELL</span><b>Five acts</b><p>阈 / 取 / 铸 / 见 / 藏，各有 URL。View Transition 只管 UI 层。</p></div>
     </div>
 
     <ol class="pipe">
       <li class="reveal"><span>01 / INPUT</span><b>Four sources</b><p>身体（内径）、30 秒音频包络、梦的质地、夜的段。可以只给一层；给了哪几层会进种子，缺失也如实记录。</p></li>
       <li class="reveal"><span>02 / BLUEPRINT</span><b>One seed</b><p><code>seedFrom(version, kind, layers, featureKey)</code>；包络归一化到 0.05–0.95；S5 五维签名负责“分得清”，第 4 维是佩戴方向 <code>loopAxis</code>。</p></li>
       <li class="reveal"><span>03 / ANATOMY</span><b>Per-kind body</b><p>戒指 = 戒圈 + 包络峰处的主石；项链 = 链 + 挂环 + 最低点垂坠；耳饰 = 针 + 面 + 镶口，分 stud / drop / hoop 三族。</p></li>
-      <li class="reveal"><span>04 / ASSEMBLY</span><b>Setting</b><p>主石抬升同时决定“沉入 / 爪镶”；宝石的 IOR 与色散来自测量数据集，不是一组常数套所有石头。</p></li>
-      <li class="reveal"><span>05 / MATERIAL</span><b>Metal & surface</b><p>金属、表面处理、做旧各自独立；程序化材质在 Blender 里烘成贴图再进 GLB，网页端不跑程序化节点。</p></li>
+      <li class="reveal"><span>04 / ASSEMBLY</span><b>Setting</b><p>主石抬升同时决定“沉入 / 爪镶”；宝石的 IOR 与色散来自测量数据集，不是一组常数套所有石头。装配完成后再量壁厚与内孔。</p></li>
+      <li class="reveal"><span>05 / MATERIAL</span><b>Metal &amp; surface</b><p>金属、表面处理、做旧各自独立；程序化材质在 Blender 里烘成贴图再进 GLB，网页端不跑程序化节点。</p></li>
       <li class="reveal"><span>06 / STAGE</span><b>One canvas</b><p>three.js / WebGL：ACES、PMREM 环境、接触阴影、锚点跟随；五幕各有 URL，View Transition 只负责 UI 层。</p></li>
     </ol>
+
+    <div class="layer reveal" id="grammar">
+      <div class="layer__head">
+        <p class="layer__no">03 / GRAMMAR</p>
+        <div>
+          <h3>骨架不许动，<em>皮肤由数据选。</em></h3>
+          <p class="layer__lede">“一眼是戒指”不是一种感觉，是五个可以写下来的条件。它们就是<strong>骨架不变量</strong>：任何创意装置都不许碰。碰了，就不像首饰；不碰，才有资格谈变化。</p>
+        </div>
+      </div>
+      <table class="ledger">
+        <thead><tr><th>不变量</th><th>它守住什么</th><th>可计算的判据</th></tr></thead>
+        <tbody>
+          <tr><td>S1 · 有孔</td><td>有一条贯通的内孔</td><td>戒指内径 ∈ [15, 22] mm；<code>measureRing</code> 计算</td></tr>
+          <tr><td>S2 · 成环</td><td>周向闭合，或只有一个结构性开口</td><td><code>gapRatio</code> + 开口张角</td></tr>
+          <tr><td>S3 · 有朝向</td><td>存在可辨认的正面</td><td>主石轴与环平面法线夹角 ∈ [0°, 55°]</td></tr>
+          <tr><td>S4 · 戴得住</td><td>材料壁厚与整体外廓在可戴范围</td><td>壁厚处处 ≥ 1.8 mm；外廓 ≤ 既定上限</td></tr>
+          <tr><td>S5 · 分得清</td><td>在戒 / 链 / 耳三类里明显属于一类</td><td>三类几何签名距离，最接近者必须显著更近</td></tr>
+        </tbody>
+      </table>
+      <p class="layer__lede">骨架之外是<strong>十二个结构装置</strong>。每一个都“改了结构、但仍然一眼是首饰”——也就是全体不碰 S1–S5。装置不是风格菜单，是有限、可命名、可组合的构造动作。</p>
+      <div class="devices">
+        <div class="device"><span>D1</span><b>截面即造型</b><p>方管 / 薄板 / 楔形 / 盘；戒臂读作型材，不是带子。</p></div>
+        <div class="device"><span>D2</span><b>无头镶嵌</b><p>取消“爪 + 头”零件，石头嵌进实体自身的面。</p></div>
+        <div class="device"><span>D3</span><b>板面翻转</b><p>戒臂到顶处截面转 90°，石头嵌在立起来的板上。</p></div>
+        <div class="device"><span>D4</span><b>分叉臂</b><p>戒臂在主石处分成两条，把石头夹住。</p></div>
+        <div class="device"><span>D5</span><b>单元重复</b><p>同一小块重复成圈或成行：方块串、平行条、栅格。</p></div>
+        <div class="device"><span>D6</span><b>叠</b><p>不是一枚环，是 2–4 枚不同材质 / 做法的环叠成一件。</p></div>
+        <div class="device"><span>D7</span><b>开口与缺口</b><p>环上有结构性的 C 形、双条或槽。</p></div>
+        <div class="device"><span>D8</span><b>穿插</b><p>一根直元件穿过环：针、杆、条。</p></div>
+        <div class="device"><span>D9</span><b>悬</b><p>石头或坠子在孔洞里自由悬挂，不是焊在顶上。</p></div>
+        <div class="device"><span>D10</span><b>容器</b><p>空腔里装东西：碎石、玻璃、另一层材料。</p></div>
+        <div class="device"><span>D11</span><b>质量对比</b><p>主体极大而戒臂极细，或反过来。</p></div>
+        <div class="device"><span>D12</span><b>把图纸留下</b><p>刻线、编号、基准线、草图，让“它是被推导出来的”看得见。</p></div>
+      </div>
+    </div>
+
+    <div class="layer reveal" id="readings">
+      <div class="layer__head">
+        <p class="layer__no">04 / READINGS</p>
+        <div>
+          <h3>装置不是品味，<em>是读数。</em></h3>
+          <p class="layer__lede">别人选装置靠感觉；我们选装置靠从输入里算出来的量。每一条映射都必须能被负向对照打回原形——改掉那条映射，输出必须红。否则它只是装饰性参数，不是读数。</p>
+        </div>
+      </div>
+      <table class="ledger">
+        <thead><tr><th>从数据里取的量</th><th>决定什么</th><th>为什么</th></tr></thead>
+        <tbody>
+          <tr><td>包络起伏幅度</td><td>D4 / D8 / D9 或 D1 / D5</td><td>大 ⇒ 张力语汇；小 ⇒ 结构语汇</td></tr>
+          <tr><td>包络动态范围</td><td>D6 的叠片数</td><td>大 ⇒ 3–4 片；小 ⇒ 2 片</td></tr>
+          <tr><td>REM 段碎密程度</td><td>D5 的重复单元个数</td><td>碎 ⇒ 单元小、个数多</td></tr>
+          <tr><td>深睡段长度占比</td><td>D1 里 blade / box 的段落</td><td>哪一段用薄板，哪一段用方管</td></tr>
+          <tr><td>主石数据峰值位置</td><td>D3 板面翻转角</td><td>不是固定 90°，与峰值对齐</td></tr>
+          <tr><td>睡眠中断次数</td><td>D7 开口数量</td><td>每次中断留一道槽</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="layer reveal" id="vocabulary">
+      <div class="layer__head">
+        <p class="layer__no">05 / VOCABULARY</p>
+        <div>
+          <h3>不是无限生成，<em>是有限语汇。</em></h3>
+          <p class="layer__lede">这是整套系统最反直觉的决定：<strong>不给模型“自由发挥”</strong>。所有输出都落在一个已经建好、量过、能制造的语汇里。描述只决定“选哪一套参数”，不决定“长出一个没见过的网格”。</p>
+          <p class="layer__lede">因此同一句话可以重放，一件作品可以被拆开检查，目录里的每一件都能追溯到它的构造。生成式系统常见的“看起来对、但做不出来”，在这里被语汇边界挡在门外。</p>
+        </div>
+      </div>
+      <table class="ledger">
+        <thead><tr><th>词表</th><th>规模</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td>目录形</td><td>1,299 件</td><td>9 条语汇线；每条线有独立的构造语法，不是换色</td></tr>
+          <tr><td>部件变体</td><td>733 个</td><td>戒臂 / 镶口 / 链节 / 五金 / 吊坠 / 耳饰 / 手镯 / 珠子</td></tr>
+          <tr><td>品牌套件</td><td>66 套</td><td>每套含主体、母题、装配与细节预算；名称已中性化</td></tr>
+          <tr><td>切工</td><td>66 种</td><td>腰围、冠部、亭部、刻面数各自可量</td></tr>
+          <tr><td>外部底模</td><td>29 件</td><td>登记来源、许可、作者、面数、品类与朝向</td></tr>
+          <tr><td>可调参数</td><td>10 个</td><td>戒臂、截面、主石、方度、表面……拖到两头仍戴得上</td></tr>
+        </tbody>
+      </table>
+      <p class="layer__lede">语汇不是“数量堆叠”。每件成品至少 <strong>8 个部件、2 种材质</strong>；戒指内孔要清障、顶部结构 ≤ 8 mm；同一品牌 + 品类内用“佩戴结构 + 主体形态”签名去重。数量是结果，约束才是本体。</p>
+    </div>
+
+    <div class="layer reveal" id="pipeline">
+      <div class="layer__head">
+        <p class="layer__no">06 / ASSET PIPELINE</p>
+        <div>
+          <h3>从 Blender 到 Web，<em>中间不靠猜。</em></h3>
+          <p class="layer__lede">复杂金属编织、高难度扭转、有机肌理、精细刻面，一律列为 <strong>S 级</strong>：禁止用代码盲写几何体。数学上位置全对、视觉上是废品——这类亏吃过一次，就写成了规矩。</p>
+        </div>
+      </div>
+      <table class="ledger">
+        <thead><tr><th>阶段</th><th>做法</th><th>判据</th></tr></thead>
+        <tbody>
+          <tr><td>定级</td><td>S 级在 Blender 手工建底模；A/B 级才进程序化</td><td>需求书写清尺寸、坐标、原点、面数、交付清单</td></tr>
+          <tr><td>建模</td><td>毫米单位；环平面 XZ、轴 Y；原点 = 几何中心</td><td>一个文件一件；不预设旋转；材质可空</td></tr>
+          <tr><td>烘贴图</td><td>程序化材质在 Blender 里烘成贴图再进 GLB</td><td>网页端不跑程序化节点；颜色与粗糙度可复现</td></tr>
+          <tr><td>量拓扑</td><td>非流形在<strong>导出前</strong>按原始拓扑量</td><td>导出后再量是假阳性；边界边按位置焊接后量</td></tr>
+          <tr><td>拼件</td><td>闭合壳互插，不用布尔</td><td>布尔会把水密拓扑切碎，制造假破面</td></tr>
+          <tr><td>出 Web</td><td>Draco 压缩 + 解码器本地托管</td><td>吊坠 9.8 MB → 784 KB；戒指 97 KB → 61 KB</td></tr>
+        </tbody>
+      </table>
+      <p class="layer__lede">所有 headless 任务经 <code>blq</code> 排队，不直接调 Blender 二进制——多个窗口同时跑会互抢 CPU、覆盖同名 GLB。供应商原包与 <strong>171 个转换件</strong>全部保留；网页只读派生副本，源文件不覆盖。</p>
+    </div>
+
+    <div class="layer reveal" id="loop">
+      <div class="layer__head">
+        <p class="layer__no">07 / INTERACTION LOOP</p>
+        <div>
+          <h3>说一句，<em>再改一句。</em></h3>
+          <p class="layer__lede">主功能不是“生成一张图”，而是一个可反复的循环：<strong>描述 → 推荐 → 拖滑杆 → 对话修改 → 再看</strong>。每一步都只改它该改的东西，不把其他属性重置成默认。</p>
+        </div>
+      </div>
+      <table class="ledger">
+        <thead><tr><th>步骤</th><th>机制</th><th>输出</th></tr></thead>
+        <tbody>
+          <tr><td>描述</td><td><code>detectStyle()</code> 读品类 / 语汇 / 金属 / 石头 / 切工 / 表面</td><td>一组候选参数，不是一段文案</td></tr>
+          <tr><td>推荐</td><td>稳定短哈希 <code>djb2</code> 进 <code>featureKey</code></td><td>同一句 ⇒ 同一个种子 ⇒ 同一件</td></tr>
+          <tr><td>拖滑杆</td><td>10 个参数，骨架实时否决</td><td>顶住时说物理原因，不静默夹住</td></tr>
+          <tr><td>对话</td><td>与推荐共用<strong>唯一一份</strong>关键词表</td><td>只改被提到的属性；没说的不碰</td></tr>
+          <tr><td>带走</td><td><code>featureKey</code> 进 URL；金属 / 石头 / 切工 / 表面进 session</td><td>刷新可恢复，链接可分享</td></tr>
+        </tbody>
+      </table>
+      <p class="layer__lede">“同一句话永远得到同一件”不是缓存，是<strong>可重放</strong>：种子、版本、层、特征键全部显式；算法变更时 <code>BLUEPRINT_VERSION</code> 必须 +1，旧链接不会悄悄变成另一件。</p>
+    </div>
+
+    <div class="layer reveal" id="stage">
+      <div class="layer__head">
+        <p class="layer__no">08 / ONE STAGE</p>
+        <div>
+          <h3>五幕，<em>一个渲染器。</em></h3>
+          <p class="layer__lede">页面会被路由卸载，渲染器不能跟着页面死。全局舞台挂在路由树之外，跨五幕只建一次；页面只在布局里留一个锚点，舞台按锚点矩形跟随，误差控制在 2 px 内。</p>
+        </div>
+      </div>
+      <table class="ledger">
+        <thead><tr><th>问题</th><th>做法</th><th>为什么</th></tr></thead>
+        <tbody>
+          <tr><td>渲染器生命周期</td><td><code>StageHost</code> 在 <code>app.ts</code>，不属于任何页面</td><td>换页只换 UI，不重建 WebGL 上下文</td></tr>
+          <tr><td>画布重复</td><td>首页 / 作品页自带 3D 时 <code>detach()</code></td><td>渲染器与 id 都还在，只是画布暂时不在 DOM</td></tr>
+          <tr><td>位置与尺寸</td><td><code>position: fixed</code> + 锚点矩形</td><td>避开页面 <code>transform</code> 造成的包含块陷阱</td></tr>
+          <tr><td>换页动效</td><td>View Transition 只拍 UI 层</td><td>舞台在快照之外，不会和过渡互相撕扯</td></tr>
+          <tr><td>材质真实感</td><td>ACES + PMREM + 接触阴影</td><td>没有环境贴图的金属会渲染成纯黑</td></tr>
+          <tr><td>宝石</td><td><code>MeshPhysicalMaterial</code>；IOR / 色散来自测量</td><td>不是一组常数套所有石头</td></tr>
+          <tr><td>失败降级</td><td><code>?nostage=1</code> 退回每页自建画布</td><td>舞台失败不能连累页面白屏</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="layer reveal" id="proof">
+      <div class="layer__head">
+        <p class="layer__no">09 / PROOF</p>
+        <div>
+          <h3>验证是结构，<em>不是最后一道工序。</em></h3>
+          <p class="layer__lede">这个项目最贵的三次教训都是“断言全绿，而它什么也没测”。所以每条断言都要先回答：<strong>它怎么才会红？</strong>答不上来，就去做负向对照；对照不动被测的那一侧，等于没做。</p>
+        </div>
+      </div>
+      <table class="ledger">
+        <thead><tr><th>层</th><th>规模</th><th>覆盖</th></tr></thead>
+        <tbody>
+          <tr><td>浏览器契约</td><td>402 条 / 13 套</td><td>首屏、五幕、参数、视口、分享、恢复、Dock、夜间、会话</td></tr>
+          <tr><td>几何</td><td>15 套</td><td>解剖 72、网格完整性 40、耳饰扫掠 240、合并 146、特征 235</td></tr>
+          <tr><td>零件与切工</td><td>733 + 482</td><td>四零件库逐项；66 切工的腰围 / 冠部 / 亭部</td></tr>
+          <tr><td>品牌件</td><td>600 + 72 Hero</td><td>600 spec / 600 几何 / 72 Hero；每件 ≥ 8 部件、≥ 2 材质</td></tr>
+          <tr><td>目录计数</td><td>1,299</td><td>9 条线之和必须等于总数；我的标记单独筛选</td></tr>
+          <tr><td>几何相似</td><td>戒指族 IoU 0.800</td><td>1:1 剪影叠合；耳饰最差显著度 3.62</td></tr>
+        </tbody>
+      </table>
+      <p class="layer__lede">断言分家：一组全盯着画框，正文被推出视口也可能全绿。所以每轮同时看布局契约、计算样式、像素与探针；量不到时把诊断原样带出去，不把 <code>null</code> 当“通过”。</p>
+    </div>
+
+    <div class="layer reveal" id="difference">
+      <div class="layer__head">
+        <p class="layer__no">10 / WHY DIFFERENT</p>
+        <div>
+          <h3>四个<em>不一样。</em></h3>
+        </div>
+      </div>
+      <div class="contrasts">
+        <div class="contrast"><span>对比 01</span><b>模板 + 变量 → 语法 + 读数</b><p>标准做法是“骨架 + 骨架”，连皮肤都是别人定的；我们是“同一副骨架 + 由数据选的皮肤”。姿态稳定与独一无二不矛盾，因为它们在不同层。</p></div>
+        <div class="contrast"><span>对比 02</span><b>生成网格 → 有限语汇</b><p>不赌模型每次长出一个能做的形状。所有输出都在已建模、已测量、可制造的语汇里；可重放、可拆检、可追溯。</p></div>
+        <div class="contrast"><span>对比 03</span><b>静态画册 → 可恢复会话</b><p>一件作品带着它的种子、参数、金属与石头走：URL 可分享，session 可恢复，回到页面还能继续改。</p></div>
+        <div class="contrast"><span>对比 04</span><b>好看 → 戴得住</b><p>壁厚、内径、朝向、品类签名、水密拓扑都是硬约束。先过物理，再谈风格；骨架有否决权。</p></div>
+      </div>
+    </div>
+
+    <div class="layer reveal" id="limits">
+      <div class="layer__head">
+        <p class="layer__no">11 / HONEST LIMITS</p>
+        <div>
+          <h3>说清楚<em>没做什么。</em></h3>
+          <p class="layer__lede">系统的边界和它的能力一样重要。下面这些不是“以后再说”的营销话，是当前版本的诚实状态。</p>
+        </div>
+      </div>
+      <ul class="limits">
+        <li><b>没有后端。</b>全部静态文件；没有账号、订单、支付。作品靠 URL 与 session 带走。</li>
+        <li><b>确定性 ≠ 无限。</b>语汇是有限的；这是为了可制造与可验证，不是能力不足的借口。</li>
+        <li><b>单舞台迁移未完成。</b>首页与作品页仍自带渲染器；P2 才把作品页委托给全局舞台。</li>
+        <li><b>吊坠 427k 三角面。</b>桌面无感，低端手机首次切换有一次解码停顿；LOD 在队列里。</li>
+        <li><b>移动端 WebGL 有内存上限。</b>极旧设备可能退回静帧；降级路径已接，但不假装满血。</li>
+        <li><b>目录名称已中性化。</b>页面不出现品牌名；参照的是构成原则，不是商标。</li>
+      </ul>
+    </div>
 
     <div class="invariants">
       <article class="reveal"><h3>Same words</h3><p>同一句描述 ⇒ 同一个种子 ⇒ 同一件。可重放，不靠缓存。</p></article>
@@ -422,6 +675,7 @@
       <p class="stack__note reveal">验证是结构的一部分：解剖 72 条、网格完整性 40 条、耳饰扫掠 240 件（最差显著度 3.62）、戒指族最大 IoU 0.800、目录 1,299 件与 9 条线的计数契约。不是“看起来对”，是每条断言都有会红的条件。</p>
     </div>
   </section>
+
 
   <!-- MOVES -->
   <section class="moves">
