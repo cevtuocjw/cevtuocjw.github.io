@@ -55,10 +55,12 @@
   .nav__apps{justify-self:start; opacity:.75}
   .nav__apps:hover{opacity:1}
   .nav__mark{
+    display:inline-flex; align-items:center; gap:8px;
     font-family:var(--display); font-size:1.45rem; letter-spacing:-.04em;
     line-height:1;
   }
-  .nav__mark span{color:var(--brass)}
+  .nav__logo{width:26px;height:26px;object-fit:contain}
+  .nav__mark .dot{color:var(--brass)}
   .nav__links{justify-self:end; display:flex; gap:clamp(14px,2vw,30px); align-items:center}
   .nav__links a{position:relative; padding-bottom:2px}
   .nav__links a::after{
@@ -156,6 +158,30 @@
   .statement__body p.small{font-size:.78rem; color:var(--muted); max-width:260px}
   .rule{height:1px; background:var(--line); margin:clamp(30px,6vh,70px) 0}
 
+
+  /* ── 内核 ─────────────────────────────────────────────── */
+  .system{background:var(--ink); color:var(--bone); padding:clamp(70px,12vh,150px) var(--pad)}
+  .system__head{display:grid; grid-template-columns:200px minmax(0,1fr); gap:clamp(20px,5vw,80px); align-items:start}
+  .system__head h2{margin:0; font-family:var(--display); font-weight:400; font-size:clamp(2.8rem,7vw,6rem); line-height:.92; letter-spacing:-.035em}
+  .system__head h2 em{font-style:italic; color:var(--brass-2)}
+  .system__lede{max-width:640px; margin:22px 0 0; font-size:.95rem; line-height:1.75; color:rgba(243,239,230,.68)}
+  .pipe{list-style:none; margin:clamp(34px,7vh,70px) 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; border-top:1px solid rgba(243,239,230,.18)}
+  .pipe li{padding:22px 22px 26px 0; border-bottom:1px solid rgba(243,239,230,.14); min-height:190px}
+  .pipe li:nth-child(3n+2),.pipe li:nth-child(3n+3){padding-left:22px; border-left:1px solid rgba(243,239,230,.14)}
+  .pipe li span{font-family:var(--mono); font-size:.6rem; letter-spacing:.16em; color:var(--brass-2)}
+  .pipe li b{display:block; margin:9px 0 10px; font-family:var(--display); font-weight:400; font-size:1.65rem; letter-spacing:-.02em}
+  .pipe li p{margin:0; font-size:.78rem; line-height:1.65; color:rgba(243,239,230,.62)}
+  .invariants{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; margin-top:clamp(34px,7vh,70px); border-top:1px solid rgba(243,239,230,.18)}
+  .invariants article{padding:20px 18px 24px 0; border-bottom:1px solid rgba(243,239,230,.14)}
+  .invariants article + article{padding-left:18px; border-left:1px solid rgba(243,239,230,.14)}
+  .invariants h3{margin:0 0 8px; font-family:var(--display); font-weight:400; font-size:1.25rem; letter-spacing:-.01em}
+  .invariants p{margin:0; font-size:.74rem; line-height:1.6; color:rgba(243,239,230,.6)}
+  .stack{display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,6vw,90px); margin-top:clamp(34px,7vh,70px); padding-top:22px; border-top:1px solid rgba(243,239,230,.18)}
+  .stack h4{margin:0 0 12px; font-family:var(--mono); font-size:.62rem; letter-spacing:.16em; color:var(--brass-2); font-weight:400}
+  .stack ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:7px 18px; font-family:var(--mono); font-size:.66rem; letter-spacing:.04em; color:rgba(243,239,230,.74)}
+  .stack li::before{content:"—"; color:var(--brass); margin-right:7px}
+  .stack__note{grid-column:1/-1; margin:6px 0 0; font-size:.74rem; line-height:1.65; color:rgba(243,239,230,.48)}
+
   /* ── 三个动作 ─────────────────────────────────────────── */
   .moves{background:var(--paper); color:var(--ink); padding:0 var(--pad) clamp(70px,12vh,150px)}
   .move{
@@ -247,7 +273,7 @@
   /* ── 页脚 ─────────────────────────────────────────────── */
   .foot{background:var(--ink); color:var(--bone); padding:clamp(40px,8vh,90px) var(--pad) 26px}
   .foot__top{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:flex-start}
-  .foot__mark{width:clamp(60px,10vw,110px); opacity:.85; filter:invert(1)}
+  .foot__mark{width:clamp(64px,9vw,104px); height:auto; opacity:.9}
   .foot__links{display:flex; gap:clamp(16px,3vw,40px); flex-wrap:wrap}
   .foot__links a{opacity:.7}
   .foot__links a:hover{opacity:1; color:var(--brass-2)}
@@ -275,6 +301,12 @@
     .hero__row{flex-direction:column; align-items:flex-start; gap:14px}
     .hero__side{display:none}
     .statement__grid{grid-template-columns:1fr; gap:14px}
+    .system__head{grid-template-columns:1fr; gap:14px}
+    .pipe{grid-template-columns:1fr}
+    .pipe li,.pipe li:nth-child(3n+2),.pipe li:nth-child(3n+3){padding:18px 0 22px; border-left:0}
+    .invariants{grid-template-columns:1fr 1fr}
+    .invariants article,.invariants article + article{padding:16px 12px 20px 0; border-left:0}
+    .stack{grid-template-columns:1fr}
     .statement__body{grid-template-columns:1fr; gap:22px}
     .move,.move:nth-child(even){grid-template-columns:1fr; gap:20px}
     .move:nth-child(even) .move__text,.move:nth-child(even) .move__media{order:initial}
@@ -303,8 +335,9 @@
 
 <header class="nav" id="nav">
   <a class="nav__apps mono" href="/">← APPS</a>
-  <a class="nav__mark" href="#top" aria-label="CANTO">CANTO<span>.</span></a>
+  <a class="nav__mark" href="#top" aria-label="CANTO"><img class="nav__logo" src="/canto/assets/mark-gold.png" alt=""><span>CANTO<span class="dot">.</span></span></a>
   <nav class="nav__links mono" aria-label="Sections">
+    <a href="#system">SYSTEM</a>
     <a href="#describe">DESCRIBE</a>
     <a href="#see">SEE</a>
     <a href="#keep">KEEP</a>
@@ -352,6 +385,41 @@
           <p class="small reveal">同一个句子，永远得到同一件。换一句，才是另一件。</p>
         </div>
       </div>
+    </div>
+  </section>
+
+
+  <!-- SYSTEM / KERNEL -->
+  <section class="system" id="system">
+    <div class="system__head">
+      <p class="mono reveal" style="color:var(--brass-2)">02 / THE KERNEL</p>
+      <div>
+        <h2 class="reveal">The piece is<br><em>computed.</em></h2>
+        <p class="system__lede reveal">一件不是“模板 + 变量”。它是一条确定性的流水线：输入 → 蓝图 → 解剖 → 装配 → 材质 → 舞台。同一组输入得到同一件；换掉一个 token，得到另一件。下面是可以直接检查的结构，不是形容。</p>
+      </div>
+    </div>
+
+    <ol class="pipe">
+      <li class="reveal"><span>01 / INPUT</span><b>Four sources</b><p>身体（内径）、30 秒音频包络、梦的质地、夜的段。可以只给一层；给了哪几层会进种子，缺失也如实记录。</p></li>
+      <li class="reveal"><span>02 / BLUEPRINT</span><b>One seed</b><p><code>seedFrom(version, kind, layers, featureKey)</code>；包络归一化到 0.05–0.95；S5 五维签名负责“分得清”，第 4 维是佩戴方向 <code>loopAxis</code>。</p></li>
+      <li class="reveal"><span>03 / ANATOMY</span><b>Per-kind body</b><p>戒指 = 戒圈 + 包络峰处的主石；项链 = 链 + 挂环 + 最低点垂坠；耳饰 = 针 + 面 + 镶口，分 stud / drop / hoop 三族。</p></li>
+      <li class="reveal"><span>04 / ASSEMBLY</span><b>Setting</b><p>主石抬升同时决定“沉入 / 爪镶”；宝石的 IOR 与色散来自测量数据集，不是一组常数套所有石头。</p></li>
+      <li class="reveal"><span>05 / MATERIAL</span><b>Metal & surface</b><p>金属、表面处理、做旧各自独立；程序化材质在 Blender 里烘成贴图再进 GLB，网页端不跑程序化节点。</p></li>
+      <li class="reveal"><span>06 / STAGE</span><b>One canvas</b><p>three.js / WebGL：ACES、PMREM 环境、接触阴影、锚点跟随；五幕各有 URL，View Transition 只负责 UI 层。</p></li>
+    </ol>
+
+    <div class="invariants">
+      <article class="reveal"><h3>Same words</h3><p>同一句描述 ⇒ 同一个种子 ⇒ 同一件。可重放，不靠缓存。</p></article>
+      <article class="reveal"><h3>Skeleton veto</h3><p>滑块能拖到两头，但骨架有否决权；被顶住时说出物理原因，不静默夹住。</p></article>
+      <article class="reveal"><h3>Watertight</h3><p>边界边按位置焊接后量；非流形按原始拓扑量。导出前量，导出后量是假阳性。</p></article>
+      <article class="reveal"><h3>Originals kept</h3><p>供应商原包与 171 个转换件都在；网页只用派生 GLB，源文件不覆盖。</p></article>
+      <article class="reveal"><h3>No borrowed names</h3><p>页面上没有品牌名；参照的是构成原则，不是商标。内部代号不进入界面。</p></article>
+    </div>
+
+    <div class="stack">
+      <div class="reveal"><h4>STACK</h4><ul><li>Taro 4.0.9</li><li>React 18.3</li><li>TypeScript 5.7</li><li>three.js 0.169</li><li>Blender headless</li><li>Playwright</li><li>bun</li><li>GLB / OBJ / STL</li><li>CC0 HDR</li></ul></div>
+      <div class="reveal"><h4>MEASURED</h4><ul><li>1,299 catalog forms</li><li>9 vocabularies</li><li>733 part variants</li><li>66 brand kits</li><li>10 sliders</li><li>402 browser assertions</li><li>15 geometry suites</li><li>240 earring sweeps</li></ul></div>
+      <p class="stack__note reveal">验证是结构的一部分：解剖 72 条、网格完整性 40 条、耳饰扫掠 240 件（最差显著度 3.62）、戒指族最大 IoU 0.800、目录 1,299 件与 9 条线的计数契约。不是“看起来对”，是每条断言都有会红的条件。</p>
     </div>
   </section>
 
@@ -467,7 +535,7 @@
 
 <footer class="foot">
   <div class="foot__top">
-    <img class="foot__mark" src="/canto/assets/mark.svg" alt="CANTO 标记">
+    <img class="foot__mark" src="/canto/assets/mark-white.png" alt="CANTO 标记">
     <nav class="foot__links mono" aria-label="Footer">
       <a href="https://canto.cevtuo.com/" target="_blank" rel="noopener">OPEN CANTO ↗</a>
       <a href="/">ALL APPS</a>

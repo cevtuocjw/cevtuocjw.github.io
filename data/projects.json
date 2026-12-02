@@ -634,7 +634,7 @@
    "platform": "Web",
    "status": "beta",
    "statusLabel": "内测",
-   "logo": "assets/logos/canto.svg",
+   "logo": "assets/logos/canto.png",
    "cover": "canto/assets/pendant.jpg",
    "gallery": [
     "canto/assets/pendant.jpg",
