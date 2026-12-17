@@ -18,15 +18,15 @@
       "status": "released",
       "statusLabel": "已发布",
       "logo": "assets/logos/kage.png",
-      "cover": "assets/shots/kage-ui.jpg",
+      "cover": "assets/shots/kage-mac-style.jpg",
       "gallery": [
+        "assets/shots/kage-mac-style.jpg",
+        "assets/shots/kage-mac-look.jpg",
+        "assets/shots/kage-mac-recipe.jpg",
+        "assets/shots/kage-mac-signature.jpg",
         "assets/shots/kage-ui.jpg",
         "assets/shots/kage-look.jpg",
-        "assets/shots/kage-frame.jpg",
-        "assets/shots/kage-mac-look.jpg",
-        "assets/shots/kage-mac-style.jpg",
-        "assets/shots/kage-mac-recipe.jpg",
-        "assets/shots/kage-mac-signature.jpg"
+        "assets/shots/kage-frame.jpg"
       ],
       "tagline": "拍下，显影，成画。本地优先的影调、分层与创作手法影像系统。",
       "body": [
