@@ -8,6 +8,64 @@
   },
   "projects": [
     {
+      "slug": "kage",
+      "name": "KAGE FIELD",
+      "cn": "本地优先影像工作台",
+      "category": "PHOTO · ANDROID · MACOS",
+      "date": "2026-12-17",
+      "version": "0.3.6",
+      "platform": "Android · macOS",
+      "status": "released",
+      "statusLabel": "已发布",
+      "logo": "assets/logos/kage.png",
+      "cover": "assets/shots/kage-ui.jpg",
+      "gallery": [
+        "assets/shots/kage-ui.jpg",
+        "assets/shots/kage-oil.jpg",
+        "assets/shots/kage-look.jpg",
+        "assets/shots/kage-frame.jpg"
+      ],
+      "tagline": "拍下，显影，成画。本地优先的影调、分层与创作手法影像系统。",
+      "body": [
+        "KAGE 是一套本地优先的影像工作台：先抠出主体并决定底色与描边，再用 39 支内置 LUT 与 LUT 实验室给色彩定调，随后让 42 套分层手法、22 种结构性创作手法与素材库叠成分层，最后用画框、签名与 8/16-bit PNG 落版。",
+        "它不是一个单层滤镜：22 种创作手法（油画 Kuwahara、旋涡油画、彩绘玻璃 Voronoi、半调版画、热成像、故障扫描、万花筒等）直接改写像素结构并保留 alpha；每一层都有独立混合模式、调色、染色、羽化、阴影与 FX；蒙版笔触、分层、裁切、LOOK 与画框共同进入一条全局 Undo 时间线。",
+        "Android FIELD 与 macOS KAGE DESK 共享同一颗 Rust 内核 kage-core（文档、渲染、LUT、DNA 匹配、Ed25519 护照、PNG 8/16-bit 导出）与同一份签名/素材/配方清单；手机端用 JNI + ML Kit，桌面端用 C ABI + SwiftUI。照片、工程与导出全部留在本机，无账号、无上传。"
+      ],
+      "features": [
+        [
+          "39 LUT + LUT LAB",
+          "内置色带直选、任意 .cube 导入、DNA 最近匹配、41×41 探针拟合与 24 色卡 ΔE2000 报告。"
+        ],
+        [
+          "智能抠图与交互裁切",
+          "ML Kit 主体/人像分割、容差 Cut、ADD/ERASE 画笔、48dp 光标偏移、交互式 Crop 与 5 步撤销裁切。"
+        ],
+        [
+          "42 套手法与素材库",
+          "grade → LUT → overlays → 元素层 → grain/vignette；7 纹理、10 光效、14 去底素材与我的素材管理。"
+        ],
+        [
+          "22 种创作手法",
+          "油画 / 旋涡 / 彩绘玻璃 / 半调版画 / 热成像 / 故障扫描 / 浮雕 / 万花筒 / 波纹等结构引擎，两端一致。"
+        ],
+        [
+          "分层与签名系统",
+          "8 种混合、染色、羽化、阴影、FX；17 个内置 Logo，新标 CEVTUO FLOWER HEAD FRAME，6 落位 / 3 尺寸 / 4 墨色 / 描边。"
+        ],
+        [
+          "工程与导出",
+          "单文件 .kagefield.json 工程，兼容 .kage.json；PNG 8-bit / 16-bit；Rust 核心 kage-core 跨 Android/macOS。"
+        ]
+      ],
+      "links": {
+        "download": "https://kage.cevtuo.com/downloads/kage-field-android.apk",
+        "downloadLabel": "下载 Android APK",
+        "page": "https://kage.cevtuo.com/",
+        "pageLabel": "分发页 kage.cevtuo.com →"
+      },
+      "note": "Android APK 与 macOS 版（KAGE DESK）均在分发页下载；本地优先，无账号、无订阅。"
+    },
+    {
       "slug": "cwc",
       "name": "Cevtuo-CWC",
       "cn": "微信公众号文章链接",

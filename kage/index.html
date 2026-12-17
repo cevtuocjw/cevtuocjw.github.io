@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAGE FIELD — 现场影像手册 · 拍下，显影，成画。</title>
+<meta name="description" content="KAGE FIELD / KAGE DESK — 本地优先的影调、分层与创作手法影像系统。Android FIELD、macOS KAGE DESK 与共享 Rust 内核 kage-core。">
+<meta property="og:title" content="KAGE FIELD — 现场影像手册">
+<meta property="og:description" content="39 支内置 LUT · 42 套手法 · 22 种结构性创作手法 · 分层与素材库 · 画框与签名 · PNG 8/16-bit · Rust 内核。">
+<meta property="og:image" content="assets/img/icon-1024.png">
+<link rel="icon" href="assets/img/icon-1024.png">
+<style>
+:root{
+  --paper:#e9e6de; --paper2:#f4f2ec; --card:#fbfaf6; --ink:#101010; --ink2:#2b2a26;
+  --dim:#6b675e; --line:#141414; --hair:#bdb8ab; --blue:#1b36f0; --orange:#ff5a1f; --yellow:#f5d63d;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC",Georgia,serif;
+  --pad:clamp(16px,3vw,46px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--sans);line-height:1.62;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(rgba(16,16,16,.035) 1px,transparent 1px);background-size:100% 32px}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block}
+::selection{background:var(--blue);color:#fff}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.dim{color:var(--dim)}
+
+.bar{position:sticky;top:0;z-index:60;background:var(--ink);color:#f4f1e8;border-bottom:3px solid var(--orange)}
+.bar-in{max-width:1540px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px var(--pad)}
+.bar .brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.16em}
+.bar .brand img{width:28px;height:28px;object-fit:contain;filter:brightness(0) invert(1)}
+.bar nav{display:flex;gap:14px;margin-left:auto;flex-wrap:wrap}
+.bar nav a{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#bcb7aa;white-space:nowrap}
+.bar nav a:hover{color:var(--yellow)}
+.bar .dl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;background:var(--orange);color:#101010;padding:7px 11px;font-weight:700;white-space:nowrap}
+.bar .dl:hover{background:var(--yellow)}
+@media(max-width:1020px){.bar nav{display:none}}
+
+.wrap{max-width:1540px;margin:0 auto;padding:0 var(--pad);position:relative}
+
+.hero{padding:0 0 26px;border-bottom:1px solid var(--line);overflow:hidden}
+.issue{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;padding:10px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.1em}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(18px,3vw,50px);padding:clamp(20px,3.4vw,46px) 0 24px;align-items:start}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr}}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#f4f1e8;font-family:var(--mono);font-size:10px;letter-spacing:.12em;padding:5px 10px;margin-bottom:14px}
+.kicker b{color:var(--yellow);font-weight:400}
+h1.title{margin:0;font-family:"Arial Narrow","Helvetica Neue",Arial,sans-serif;font-weight:900;line-height:.8;letter-spacing:-.035em;
+  font-size:clamp(76px,15vw,238px);text-transform:uppercase}
+h1.title .l1{display:block;color:var(--ink)}
+h1.title .l2{display:block;color:var(--blue);position:relative;padding-left:.02em}
+h1.title .l2:after{content:"";position:absolute;left:0;bottom:-.06em;width:.42em;height:.11em;background:var(--orange)}
+.cn-line{font-family:var(--serif);font-size:clamp(27px,4vw,58px);font-weight:700;margin:22px 0 16px;letter-spacing:.03em;line-height:1.15}
+.cn-line mark{background:var(--yellow);color:var(--ink);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lead{max-width:600px;font-size:15px;line-height:1.85;color:var(--ink2)}
+.lead b{font-weight:600;border-bottom:2px solid var(--blue)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border:2px solid var(--ink);background:var(--card);color:var(--ink);
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;font-weight:700;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.blue{background:var(--blue);color:#fff;border-color:var(--ink)}
+.btn.orange{background:var(--orange);color:#101010}
+.btn small{font-weight:400;opacity:.65;font-size:9px}
+
+.spec-card{border:2px solid var(--ink);background:var(--card);box-shadow:8px 8px 0 var(--ink);position:relative}
+.spec-card:before{content:"FIG. 01 — LIVE FIELD";position:absolute;top:-11px;left:12px;background:var(--yellow);border:1px solid var(--ink);
+  font-family:var(--mono);font-size:9px;letter-spacing:.1em;padding:3px 7px;z-index:2}
+.spec-top{display:flex;justify-content:space-between;gap:12px;padding:14px 14px 10px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.08em}
+.spec-body{display:grid;grid-template-columns:minmax(0,1fr) 184px;gap:12px;padding:14px;align-items:start}
+@media(max-width:520px){.spec-body{grid-template-columns:1fr}}
+.phone{width:min(210px,52vw);margin:0 auto;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:#000;position:relative;box-shadow:4px 4px 0 rgba(16,16,16,.25)}
+.phone video{width:100%;height:auto;aspect-ratio:9/19.5;object-fit:cover}
+.speclist{border:1px solid var(--line)}
+.speclist .r{display:grid;grid-template-columns:1fr;gap:1px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.speclist .r:last-child{border-bottom:0}
+.speclist .r b{font-family:var(--mono);font-weight:400;font-size:8.5px;letter-spacing:.1em;color:var(--blue)}
+.speclist .r span{font-size:12px;font-weight:500}
+
+.tick{background:var(--ink);color:#efeadc;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);overflow:hidden;padding:9px 0}
+.tick-track{display:inline-flex;gap:44px;white-space:nowrap;animation:tk 30s linear infinite;font-family:var(--mono);font-size:10px;letter-spacing:.1em}
+.tick-track b{color:var(--orange);font-weight:400}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+.chapter{padding:clamp(42px,6vw,86px) 0;border-bottom:1px solid var(--line)}
+.chapter.alt{background:var(--paper2)}
+.chapter.ink{background:#101112;color:#f2eee3;border-bottom:0}
+.ch-head{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;margin-bottom:22px}
+.ch-badge{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid currentColor;padding:8px 10px;min-width:74px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.06em;line-height:1.3;background:var(--card);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.chapter.ink .ch-badge{background:#181a1c;color:#f2eee3;box-shadow:3px 3px 0 var(--orange);border-color:#f2eee3}
+.ch-badge b{font-size:22px;letter-spacing:0;line-height:1}
+.ch-title{margin:0;font-size:clamp(26px,3.6vw,52px);font-weight:800;letter-spacing:-.015em;line-height:1.06}
+.ch-title small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--dim);font-weight:400;margin-top:8px}
+.chapter.ink .ch-title small{color:#989285}
+.ch-lead{max-width:860px;margin:6px 0 28px;font-size:15px;line-height:1.85;color:var(--ink2)}
+.chapter.ink .ch-lead{color:#d6d0c3}
+.ch-lead strong{background:linear-gradient(transparent 62%,var(--yellow) 62%);font-weight:600}
+
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1040px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1.5px solid var(--ink);padding:16px 16px 18px;box-shadow:4px 4px 0 var(--ink);position:relative}
+.chapter.ink .card{background:#17191b;border-color:#e9e4d7;box-shadow:4px 4px 0 var(--orange)}
+.card .k{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--blue)}
+.chapter.ink .card .k{color:var(--yellow)}
+.card h3{margin:10px 0 8px;font-size:17px;font-weight:700;line-height:1.3}
+.card h3 span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--dim);font-weight:400;margin-top:4px}
+.chapter.ink .card h3 span{color:#9c9688}
+.card p{margin:0;font-size:13px;line-height:1.78;color:var(--ink2)}
+.chapter.ink .card p{color:#c9c3b6}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.tag{font-family:var(--mono);font-size:9px;letter-spacing:.04em;border:1px solid var(--ink);padding:2px 6px;background:var(--paper2);color:var(--ink)}
+.chapter.ink .tag{border-color:#5c584f;background:#101112;color:#d8d2c5}
+.tag.hot{background:var(--orange);border-color:var(--ink);color:#101010;font-weight:700}
+.tag.blue{background:var(--blue);border-color:var(--ink);color:#fff}
+
+.reel-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.reel-row{grid-template-columns:1fr}}
+.reel{display:grid;grid-template-columns:168px 1fr;gap:14px;background:var(--card);border:1.5px solid var(--ink);padding:12px;box-shadow:4px 4px 0 var(--ink);align-items:start}
+.reel video{width:168px;height:auto;aspect-ratio:9/19.5;object-fit:cover;border:1.5px solid var(--ink);background:#000}
+.reel h4{margin:4px 0 8px;font-size:15px;line-height:1.35}
+.reel p{margin:0;font-size:12.5px;line-height:1.7;color:var(--ink2)}
+.reel .meta{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--dim);margin-top:10px}
+.media-split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:start;margin-top:18px}
+@media(max-width:900px){.media-split{grid-template-columns:1fr}}
+.shot{background:var(--card);border:1.5px solid var(--ink);margin:0;box-shadow:4px 4px 0 var(--ink)}
+.shot img{width:100%;height:auto}
+.shot figcaption{padding:8px 10px;border-top:1px solid var(--ink);font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--dim);background:var(--card)}
+.shot.wide img{max-height:520px;object-fit:cover;object-position:top}
+.shot-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+.spec-table{width:100%;border-collapse:collapse;background:var(--card);border:1.5px solid var(--ink);font-size:13px}
+.spec-table th,.spec-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--hair);vertical-align:top}
+.spec-table th{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;font-weight:400;color:var(--dim);white-space:nowrap;width:150px;background:var(--paper2)}
+.spec-table tr:last-child th,.spec-table tr:last-child td{border-bottom:0}
+.spec-table code{font-family:var(--mono);font-size:11px;color:var(--blue)}
+.chapter.ink .spec-table{background:#16181a;border-color:#e9e4d7;color:#ece7db}
+.chapter.ink .spec-table th{background:#101112;color:#9c9688}
+.chapter.ink .spec-table td,.chapter.ink .spec-table th{border-bottom-color:#34312b}
+.chapter.ink .spec-table code{color:var(--yellow)}
+
+.wall{display:grid;grid-template-columns:repeat(11,1fr);border:2px solid var(--ink);background:var(--ink);gap:1px}
+.cell{background:var(--card);padding:10px 7px 9px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between}
+.cell b{font-family:var(--mono);font-size:9px;font-weight:400;color:var(--blue)}
+.cell span{font-size:11px;line-height:1.25;font-weight:500}
+@media(max-width:1100px){.wall{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:620px){.wall{grid-template-columns:repeat(2,1fr)}}
+
+.logo-stage{display:grid;grid-template-columns:.85fr 1.15fr;gap:16px;align-items:start}
+@media(max-width:860px){.logo-stage{grid-template-columns:1fr}}
+.logo-plate{border:2px solid var(--ink);background:var(--ink);min-height:330px;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;box-shadow:5px 5px 0 var(--blue)}
+.logo-plate img{max-height:290px;width:auto}
+.logo-plate:after{content:"CEVTUO FLOWER HEAD FRAME · 760×760 · WHITE LINE";position:absolute;left:10px;bottom:8px;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:#8b8578}
+
+.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 28px}
+@media(max-width:760px){.detail-grid{grid-template-columns:1fr}}
+.detail{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.chapter.ink .detail{border-top-color:#34312b}
+.detail .n{font-family:var(--mono);font-size:11px;color:var(--orange);font-weight:700}
+.detail h4{margin:0 0 4px;font-size:14.5px;font-weight:700}
+.detail p{margin:0;font-size:12.5px;line-height:1.75;color:var(--ink2)}
+.chapter.ink .detail p{color:#c9c3b6}
+.detail code{font-family:var(--mono);font-size:10.5px;background:var(--yellow);padding:0 4px;color:var(--ink)}
+
+.pipe{font-family:var(--mono);font-size:11px;line-height:1.9;background:#0b0c0d;border:1.5px solid #e9e4d7;padding:14px 16px;color:#d8d2c5;overflow-x:auto;white-space:nowrap}
+.pipe b{color:var(--orange);font-weight:400}
+.mod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:1040px){.mod-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.mod-grid{grid-template-columns:1fr}}
+.mod{border:1.5px solid #e9e4d7;background:#141618;padding:14px;box-shadow:4px 4px 0 rgba(255,90,31,.85)}
+.mod b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--yellow);font-weight:400}
+.mod h4{margin:8px 0 6px;font-size:15px;color:#f2eee3}
+.mod p{margin:0;font-size:12.5px;line-height:1.7;color:#b9b3a6}
+.mod code{font-family:var(--mono);font-size:10px;color:#8fa0ff}
+.bridge{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media(max-width:760px){.bridge{grid-template-columns:1fr}}
+.bridge .card{background:#16181a;border-color:#e9e4d7;box-shadow:4px 4px 0 var(--blue)}
+.codeblock{border:1.5px solid var(--ink);background:var(--card);padding:14px 16px;font-family:var(--mono);font-size:11px;line-height:1.85;color:var(--ink2);overflow-x:auto;box-shadow:4px 4px 0 var(--ink)}
+.codeblock .c{color:var(--dim)}
+.codeblock .o{color:var(--blue);font-weight:700}
+.chapter.ink .codeblock{background:#0b0c0d;border-color:#e9e4d7;color:#cfc9bc;box-shadow:4px 4px 0 var(--orange)}
+.chapter.ink .codeblock .c{color:#807a6d}
+.chapter.ink .codeblock .o{color:var(--yellow)}
+
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:800px){.gal{grid-template-columns:repeat(2,1fr)}}
+.gal figure{margin:0;border:1.5px solid var(--ink);background:var(--card);box-shadow:3px 3px 0 var(--ink)}
+.gal img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.gal figcaption{padding:6px 8px;border-top:1px solid var(--line);font-family:var(--mono);font-size:8.5px;letter-spacing:.05em;color:var(--dim)}
+
+.dl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:800px){.dl-grid{grid-template-columns:1fr}}
+.dl-card{border:2px solid var(--ink);background:var(--card);padding:20px;box-shadow:6px 6px 0 var(--ink)}
+.dl-card .lab{display:inline-block;background:var(--blue);color:#fff;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;padding:3px 7px;margin-bottom:10px}
+.dl-card h3{margin:0 0 6px;font-size:24px;font-weight:800}
+.dl-card p{font-size:13px;color:var(--ink2);line-height:1.75;margin:0}
+.dl-meta{display:flex;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:9px;letter-spacing:.05em;color:var(--dim);margin:14px 0 16px}
+.note{font-size:12px;color:var(--dim);margin-top:14px}
+
+footer{background:var(--ink);color:#d6d0c3;padding:26px 0 38px;border-top:3px solid var(--orange)}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+.foot .fb{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#f2eee3}
+.foot .fb img{width:42px;height:42px;object-fit:contain;filter:brightness(0) invert(1)}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top"><img src="assets/img/brand-frame-white.png" alt="KAGE"><span>KAGE FIELD</span></a>
+    <nav>
+      <a href="#look">01 LOOK</a><a href="#cut">02 CUT</a><a href="#materials">03 MATERIALS</a>
+      <a href="#layers">04 LAYERS</a><a href="#styles">05 ART STYLES</a><a href="#frame">06 FRAME</a>
+      <a href="#details">07 巧思</a><a href="#core">08 内核</a><a href="#reels">09 录屏</a><a href="#download">10 下载</a>
+    </nav>
+    <a class="dl" href="#download">DOWNLOAD ↓</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="issue"><span>FIELD MANUAL · ISSUE 04 · KAGE FIELD / KAGE DESK v0.3.6</span><span>CORE 0.1.0 — RUST · C ABI · JNI · UNIFFI</span><span>LOCAL ONLY · NO ACCOUNT · NO UPLOAD</span></div>
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">现场影像手册 <b>/ SHOOT · DEVELOP · COMPOSE</b></span>
+        <h1 class="title"><span class="l1">KAGE</span><span class="l2">FIELD</span></h1>
+        <p class="cn-line">拍下，显影，<mark>成画。</mark></p>
+        <p class="lead">
+          KAGE 是一套<b>本地优先</b>的影调与分层影像系统：先抠出主体，决定底色与边缘；用 39 支内置 LUT 与 LUT 实验室给色彩定调；
+          再让 42 套手法、22 种<b>结构性创作手法</b>与素材库叠成分层；最后用画框、签名与 8/16-bit PNG 落版。
+          Android 手机与 macOS 桌面共享同一颗 Rust 内核与同一份素材清单，照片始终留在设备里。
+        </p>
+        <div class="btns">
+          <a class="btn orange" href="downloads/kage-field-android.apk">ANDROID APK <small>71 MB</small></a>
+          <a class="btn blue" href="downloads/kage-desk-macos.zip">macOS APP <small>ZIP · 33 MB</small></a>
+          <a class="btn" href="#reels">▶ 真机录屏</a>
+          <a class="btn" href="#core">内核与架构 ↓</a>
+        </div>
+      </div>
+
+      <aside class="spec-card">
+        <div class="spec-top"><span>SPEC CARD · 工作台实拍</span><span>SAMPLE.JPG · 1440×810</span></div>
+        <div class="spec-body">
+          <div class="phone">
+            <video src="assets/video/styles.mp4" poster="assets/video/styles.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          </div>
+          <div class="speclist">
+            <div class="r"><b>LOOKS / 色彩</b><span>39 支内置 LUT + .cube 导入</span></div>
+            <div class="r"><b>TECHNIQUES / 手法</b><span>42 套分层配方</span></div>
+            <div class="r"><b>ART STYLES / 创作手法</b><span>22 种结构引擎</span></div>
+            <div class="r"><b>MATERIALS / 素材</b><span>7 纹理 · 10 光效 · 14 去底</span></div>
+            <div class="r"><b>SIGNATURES / 签名</b><span>17 个内置 Logo</span></div>
+            <div class="r"><b>EXPORT / 导出</b><span>PNG 8-bit / 16-bit</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div class="tick" aria-hidden="true">
+    <div class="tick-track">
+      <span><b>PIPELINE</b> OPEN(photo) → MASK(cut · brush) → EDGE(0|1|2px) → BACKING(white|black|none) → LOOK(lut · grade) → RECIPE(42) → LAYERS(blend · fx) → ART STYLES(22) → FRAME(border|ratio) → SIGNATURE(17) → EXPORT(png8|png16)</span>
+      <span><b>PIPELINE</b> OPEN(photo) → MASK(cut · brush) → EDGE(0|1|2px) → BACKING(white|black|none) → LOOK(lut · grade) → RECIPE(42) → LAYERS(blend · fx) → ART STYLES(22) → FRAME(border|ratio) → SIGNATURE(17) → EXPORT(png8|png16)</span>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="look">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-badge"><b>01</b>LOOK</div>
+      <h2 class="ch-title">色彩显影：从一支 LUT 开始。
+        <small>LOOK · LUT · LUT LAB · DNA MATCH · PASSPORT</small></h2>
+    </div>
+    <p class="ch-lead">
+      进入 06「色彩滤镜 LOOK · LUT」，点一条内置色带即可看到显影底图——<strong>39 支 LUT</strong>按品牌分组（SIGMA / BF、KODAK、FUJIFILM、PANASONIC / LUMIX、LEICA、RICOH GR…），也可以导入自己的 .cube。
+      核心会同时做 DNA 匹配，告诉你它最接近哪三支经典胶片。真正的深度在 <strong>LUT LAB</strong>：用 41×41 探针图（1024 个唯一色格）拟合 17³ 或 33³ 的专属 .cube，
+      给出 24 色卡 ΔE2000 误差报告；3×3 矩阵（5 个预设 + 自定义九宫格）、4 通道曲线与 gamma 都可调节，并可导出 .cube、直接设为当前 Look，或一次比对 42 套手法。
+    </p>
+    <div class="grid g4">
+      <div class="card"><div class="k"><span>A.1</span><span>BUILT-IN</span></div>
+        <h3>39 支内置 LUT<span>色带缩略图直选</span></h3>
+        <p>按胶片品牌分组的色带，点一下即把当前照片显影成对应 Look；应用与清除都可全局撤销。</p>
+        <div class="tags"><span class="tag">BF Neutral</span><span class="tag">Portra Soft</span><span class="tag">Classic Chrome</span><span class="tag">Acros Mono</span></div>
+      </div>
+      <div class="card"><div class="k"><span>A.2</span><span>IMPORT</span></div>
+        <h3>导入 .cube<span>Import LUT · Demo · Clear</span></h3>
+        <p>任意标准 3D LUT 文件；解析、采样与 DNA 最近匹配都在 Rust 核心完成，UI 只负责显示结果。</p>
+        <div class="tags"><span class="tag blue">Rust 解析</span><span class="tag">DNA 匹配</span></div>
+      </div>
+      <div class="card"><div class="k"><span>A.3</span><span>LUT LAB</span></div>
+        <h3>LUT 实验室<span>拟合 · 曲线 · 矩阵 · 比对</span></h3>
+        <p>读取参考图或当前渲染结果，反推专属 LUT；报告按 24 色卡给出均值 / 最大 / 每格 CIEDE2000；支持 Compare 42 与批量导出。</p>
+        <div class="tags"><span class="tag">17³ / 33³</span><span class="tag">CURVE 4ch</span><span class="tag">MATRIX 3×3</span><span class="tag">Compare 42</span></div>
+      </div>
+      <div class="card"><div class="k"><span>A.4</span><span>PASSPORT</span></div>
+        <h3>护照校验<span>内置 3 份 · 可导入 · 验签</span></h3>
+        <p>护照是带 Ed25519 签名的色彩配方文件：验证签名，并把当前 Look 映射到参考色块，报告 CIE76 / ΔE 偏差。</p>
+        <div class="tags"><span class="tag">Ed25519</span><span class="tag">ΔE 报告</span></div>
+      </div>
+    </div>
+    <div class="media-split">
+      <figure class="shot"><img src="assets/img/shot-look.jpg" alt="KAGE FIELD LOOK 面板" loading="lazy"><figcaption>FIG. A — 06 LOOK 面板：色带、DNA 最近匹配与状态行</figcaption></figure>
+      <figure class="shot"><img src="assets/img/shot-swirl.jpg" alt="旋涡油画效果" loading="lazy"><figcaption>FIG. A2 — 显影后的画面继续进入手法与分层</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="chapter alt" id="cut">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-badge"><b>02</b>CUT</div>
+      <h2 class="ch-title">先抠干净，再谈成画。
+        <small>CUTOUT · BRUSH MASK · AI SUBJECT · INTERACTIVE CROP · EDGE · BACKING</small></h2>
+    </div>
+    <p class="ch-lead">
+      每张照片有两种底：<strong>RAW 原图</strong>与 <strong>CUTOUT 透明底</strong>。设备端 ML Kit 自动识别人像或主体生成蒙版；容差 Cut 做颜色选区；画笔 ADD / ERASE 补描边缘。
+      蒙版可加 0 / 1 / 2px 描边，底色可切 WHITE / BLACK / NONE（NONE 保留透明导出）。裁切是交互式选框：拖角点、整体移动、框外重画、比例锁与三分线，
+      最多 5 步「撤销裁切」可同时恢复照片、蒙版、Look 与视图。
+    </p>
+    <div class="grid g3">
+      <div class="card"><div class="k"><span>B.1</span><span>SUBJECT</span></div>
+        <h3>主体 / 人像分割<span>ML Kit on-device</span></h3>
+        <p>点一下自动抠出主体；结果在本机缓存复用，不重复跑模型。可重试或「重置蒙版」。</p>
+      </div>
+      <div class="card"><div class="k"><span>B.2</span><span>BRUSH</span></div>
+        <h3>手绘蒙版与光标偏移<span>ADD / ERASE · 48dp OFFSET</span></h3>
+        <p>单指在预览上涂抹；「光标偏移」把落点上移 48dp 并同步光标圈，手指不挡笔迹。RAW 下画笔自动关闭，点画笔自动切回 CUTOUT。</p>
+      </div>
+      <div class="card"><div class="k"><span>B.3</span><span>CROP</span></div>
+        <h3>交互式 Crop<span>角点 / 移动 / 重画 / 比例锁</span></h3>
+        <p>九宫格选框，支持 1:1 / 4:5 / 9:16 / 3:2 / 16:9 / 2:3 比例锁；主图与素材共用；裁切可撤销 5 步。</p>
+      </div>
+      <div class="card"><div class="k"><span>B.4</span><span>EDGE</span></div>
+        <h3>边缘描边<span>0 / 1px / 2px</span></h3>
+        <p>沿蒙版轮廓描边，黑白底自动取反墨色，实时预览。</p>
+      </div>
+      <div class="card"><div class="k"><span>B.5</span><span>BACKING</span></div>
+        <h3>底色<span>WHITE / BLACK / NONE</span></h3>
+        <p>白底卡片、黑底展陈或透明背衬三选一；与画框 BORDER / RATIO 组合保持主体居中。</p>
+      </div>
+      <div class="card"><div class="k"><span>B.6</span><span>VIEW</span></div>
+        <h3>缩放 · 平移 · 大图窗<span>PINCH · PAN · POPUP</span></h3>
+        <p>− / ＋ / 适配 NNN% 常驻行；双指捏合缩放、放大后单指平移；大图窗可拖动手柄在 220dp–80% 屏高调整，绘制与层操作保持可用。</p>
+      </div>
+    </div>
+    <div class="media-split">
+      <figure class="shot wide"><img src="assets/img/shot-ui.jpg" alt="KAGE FIELD 主界面" loading="lazy"><figcaption>FIG. B — 主界面：底图/蒙版/预览、Undo·Redo、画笔开关、缩放行</figcaption></figure>
+      <div class="shot-row">
+        <figure class="shot"><img src="assets/img/shot-base.jpg" alt="底图与边缘" loading="lazy"><figcaption>FIG. B2 — 边缘与底色切换</figcaption></figure>
+        <figure class="shot"><img src="assets/img/shot-materials.jpg" alt="素材库" loading="lazy"><figcaption>FIG. B3 — 素材库与分层入口</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="materials">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-badge"><b>03</b>SRC</div>
+      <h2 class="ch-title">素材库与 42 套分层手法。
+        <small>31 BUILT-IN MATERIALS · MY MATERIALS · 42 RECIPES · RECIPE COMPONENTS</small></h2>
+    </div>
+    <p class="ch-lead">
+      07「素材库」是拿来叠加的层：<strong>7 个纹理</strong>、<strong>10 个滤色光效 GLOW</strong>、<strong>14 个去底特征素材 CUTS</strong>，
+      全部从参考图提取为透明 PNG，不带白底和直边；点一下即可加层。自己的素材可「圈选提取」「AI 抠主体」「AI 人像」或导入，存入「我的素材」，支持重命名、裁切、导出备份与删除。
+      09「手法」是 <strong>42 套分层合成配方</strong>（HONG / HED / 5 组参考风格）：grade → LUT → overlays → 元素层 → grain / vignette，
+      参数可调、可套用推荐组件、生成 6 个变体，也可以配合 BRUSH 在局部加强。
+    </p>
+    <div class="grid g3">
+      <div class="card"><div class="k"><span>C.1</span><span>BUILT-IN</span></div>
+        <h3>31 项内置素材<span>7 纹理 · 10 光效 · 14 去底</span></h3>
+        <p>Brushed Silver / Chrome Gradient / Foil Crinkle / Glass Streaks / Grain 35mm 等纹理；能量球、霓虹幕、梦核星爆等滤色光效；梦核 / 热感 / 涂鸦等去底特征素材。</p>
+        <div class="tags"><span class="tag">brushed silver</span><span class="tag">energy orb</span><span class="tag">dream · rainbow sun</span></div>
+      </div>
+      <div class="card"><div class="k"><span>C.2</span><span>EXTRACT</span></div>
+        <h3>我的素材<span>圈选 · AI 抠图 · 导入 · 管理</span></h3>
+        <p>在照片上圈选任意区域直接入库；AI 主体 / 人像自动去底；导入本地图片；长按可重命名、裁切、导出到相册备份或删除。</p>
+      </div>
+      <div class="card"><div class="k"><span>C.3</span><span>TECHNIQUES</span></div>
+        <h3>42 套手法<span>配方参数 · 组件 · 变体 · 局部笔刷</span></h3>
+        <p>每套都有可调参数；可一键套用推荐组件（Highlights / Shadows / Edges / Bokeh / Leak / Haze / Paper / Cobalt），并生成 6 个变体供挑选。</p>
+        <div class="tags"><span class="tag blue">grade → LUT → overlays</span><span class="tag">variants ×6</span><span class="tag hot">brush burn</span></div>
+      </div>
+    </div>
+    <div class="gal" style="margin-top:16px">
+      <figure><img src="assets/img/recipe-hedi-blue-noir.jpg" alt="Hedi Blue Noir" loading="lazy"><figcaption>RECIPE · HEDI BLUE NOIR</figcaption></figure>
+      <figure><img src="assets/img/recipe-cinema-teal-orange.jpg" alt="Cinema Teal Orange" loading="lazy"><figcaption>RECIPE · CINEMA TEAL ORANGE</figcaption></figure>
+      <figure><img src="assets/img/recipe-garden-neon.jpg" alt="Garden Neon" loading="lazy"><figcaption>RECIPE · GARDEN NEON</figcaption></figure>
+      <figure><img src="assets/img/recipe-bone-cobalt.jpg" alt="Bone Cobalt" loading="lazy"><figcaption>RECIPE · BONE COBALT</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="chapter alt" id="layers">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-badge"><b>04</b>LAYER</div>
+      <h2 class="ch-title">每一层，都是一个可撤销的决定。
+        <small>BLEND · OPACITY · SCALE · ROTATE · FLIP · COLORIZE · SMOOTH · SHADOW · FX · UNDO</small></h2>
+    </div>
+    <p class="ch-lead">
+      素材和创作手法最终都汇入 08「分层 LAYERS」：每层一张独立卡片，支持 <strong>8 种混合模式</strong>、不透明度、缩放、位置、旋转、翻转 H/V；
+      可对任意层重新调色（8 项 + 6 个预设 + 重置）、<strong>染色 COLOR</strong>（10 色 + 强度）、<strong>平滑羽化 0–10</strong>、
+      <strong>阴影</strong>（5 色 / 偏移 / 模糊 / 不透明度）以及 FX 处理（高曝光 / 反色 / 黑白 / 反色描边底 / 纹理）。
+      左栏与卡片都能「隐 / 显」与「单看 / 还原」；所有编辑进入统一的 Undo / Redo 时间线。
+    </p>
+    <div class="grid g3">
+      <div class="card"><div class="k"><span>D.1</span><span>STACK</span></div>
+        <h3>层栈与合成<span>8 种混合模式</span></h3>
+        <p>source-over / screen / overlay / soft-light / multiply / lighten / color-dodge / difference；可复制、上移下移、置底、设为底图、锁定、删除与一键扁平化。</p>
+        <div class="tags"><span class="tag">opacity</span><span class="tag">scale</span><span class="tag">rotate</span><span class="tag">flip H/V</span></div>
+      </div>
+      <div class="card"><div class="k"><span>D.2</span><span>COLOR</span></div>
+        <h3>层调色与染色<span>8 项 + 6 预设 + 10 色染色</span></h3>
+        <p>亮度、对比度、饱和度、色相、冷暖、色调、棕调、模糊；染色提供粉 / 红 / 橙 / 黄 / 绿 / 青 / 蓝 / 紫 / 白 / 黑与 0–100% 强度。</p>
+      </div>
+      <div class="card"><div class="k"><span>D.3</span><span>SOFT</span></div>
+        <h3>羽化与阴影<span>SMOOTH 0–10 · SHADOW</span></h3>
+        <p>平滑羽化只模糊 alpha，让边缘自然融进底图；阴影支持五色、X/Y 偏移、模糊半径与不透明度。</p>
+      </div>
+      <div class="card"><div class="k"><span>D.4</span><span>GESTURE</span></div>
+        <h3>画布与层手势<span>单指 / 双指</span></h3>
+        <p>选中层后单指拖动、双指缩放旋转；未选层时手势用于画布平移缩放。操作全部进入层撤销 / 重做。</p>
+      </div>
+      <div class="card"><div class="k"><span>D.5</span><span>SOLO</span></div>
+        <h3>隐藏 · 单看 · 一键简洁<span>专注单层</span></h3>
+        <p>每层可隐 / 显、单看隔离；顶部「一键简洁 / 收起全部」折叠所有分区，预览固定高度不随滚动跳动。</p>
+      </div>
+      <div class="card"><div class="k"><span>D.6</span><span>UNDO</span></div>
+        <h3>全局 Undo / Redo<span>最多 20 步</span></h3>
+        <p>同一对按钮覆盖蒙版笔触、分层操作（含创作手法）、裁切、LOOK / LUT、基色 / 边缘 / 底色 / 画框切换。</p>
+        <div class="tags"><span class="tag hot">mask · layer · crop · look · frame</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="styles">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-badge"><b>05</b>STYLE</div>
+      <h2 class="ch-title">22 种创作手法：作用在图像结构上。
+        <small>KUWAHARA · VORONOI · HALFTONE · THERMAL · GLITCH · KALEIDO · RIPPLE …</small></h2>
+    </div>
+    <p class="ch-lead">
+      创作手法不是调色滤镜，而是 22 套独立的像素结构算法：油画 Kuwahara 笔触、旋涡油画、彩绘玻璃的 Voronoi 分格、半调网点、热成像谱、故障扫描、万花筒、波纹……
+      选中一层 → 就地改写该层；未选层 → 用当前照片生成「风格 · 名称」新层。后台以最长边 560px 计算，高质量放回原尺寸并保留 alpha，结果可继续做阴影、染色、画框。
+      <strong>同一套 22 个引擎在 Android 与 macOS 两端一致</strong>，macOS 端已通过 22/22 headless smoke。
+    </p>
+    <div class="wall">
+      <div class="cell"><b>01</b><span>油画 Oil</span></div><div class="cell"><b>02</b><span>油画旋涡 Swirl</span></div>
+      <div class="cell"><b>03</b><span>霓虹光幕 Neon</span></div><div class="cell"><b>04</b><span>红外泛光 IR</span></div>
+      <div class="cell"><b>05</b><span>热成像谱 Thermal</span></div><div class="cell"><b>06</b><span>热感轮廓 Rim</span></div>
+      <div class="cell"><b>07</b><span>笔触拖影 Smear</span></div><div class="cell"><b>08</b><span>粉彩街景 Pastel</span></div>
+      <div class="cell"><b>09</b><span>能量光晕 Aura</span></div><div class="cell"><b>10</b><span>光球散射 Orbs</span></div>
+      <div class="cell"><b>11</b><span>光谱分裂 Prism</span></div><div class="cell"><b>12</b><span>梦核彩原 Dream</span></div>
+      <div class="cell"><b>13</b><span>星芒星尘 Star</span></div><div class="cell"><b>14</b><span>水彩 Watercolor</span></div>
+      <div class="cell"><b>15</b><span>素描线稿 Pencil</span></div><div class="cell"><b>16</b><span>半调版画 Halftone</span></div>
+      <div class="cell"><b>17</b><span>彩绘玻璃 Glass</span></div><div class="cell"><b>18</b><span>故障扫描 Glitch</span></div>
+      <div class="cell"><b>19</b><span>马赛克 Mosaic</span></div><div class="cell"><b>20</b><span>浮雕 Relief</span></div>
+      <div class="cell"><b>21</b><span>万花筒 Kaleido</span></div><div class="cell"><b>22</b><span>波纹 Ripple</span></div>
+    </div>
+    <div class="media-split">
+      <figure class="shot"><img src="assets/img/shot-oil.jpg" alt="油画 Oil" loading="lazy"><figcaption>FIG. D1 — 未选层：生成「风格 · 油画 Oil」</figcaption></figure>
+      <figure class="shot"><img src="assets/img/shot-swirl.jpg" alt="旋涡 Swirl" loading="lazy"><figcaption>FIG. D2 — 选中层：第二次点在原层上就地改写</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="chapter alt" id="frame">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-badge"><b>06</b>MARK</div>
+      <h2 class="ch-title">画框、取景角与签名。
+        <small>17 LOGOS · PLACE 6 · SIZE 3 · INK 4 · OUTLINE · BORDER / RATIO</small></h2>
+    </div>
+    <p class="ch-lead">
+      签名系统一图两用：照片落款与 App 图标。新标 <strong>CEVTUO FLOWER HEAD FRAME</strong> 只保留小花头，在左下角与右上角各画一个与花头相同笔触的取景角标
+      （圆头可变宽手绘笔锋、粗细起伏、端部收锋与轻微抖动），像相机的对焦取景框。17 个内置 logo 来自同一份 manifest，Android / macOS 共享位置与尺寸规则。
+    </p>
+    <div class="logo-stage">
+      <div class="logo-plate"><img src="assets/img/brand-frame-white.png" alt="CEVTUO FLOWER HEAD FRAME"></div>
+      <div class="grid g2">
+        <div class="card"><div class="k"><span>F.1</span><span>NEW MARK</span></div>
+          <h3>花头 + 取景角<span>CEVTUO FLOWER HEAD FRAME</span></h3>
+          <p>去掉繁复外框，只留花头与两个对角角标；白线透明 760×760，同步用于 Android 自适应图标与 macOS AppIcon。</p>
+          <div class="tags"><span class="tag hot">取景角</span><span class="tag">同笔触</span><span class="tag">白线透明</span></div>
+        </div>
+        <div class="card"><div class="k"><span>F.2</span><span>PLACEMENT</span></div>
+          <h3>位置 / 尺寸 / 权重<span>PLACE · SIZE · WEIGHT · OPACITY</span></h3>
+          <p>PLACE 六位 BR / BL / BC / TR / TL / CC；SIZE S / M / L；WEIGHT 改变笔画粗细；OPACITY 透明度；margin 7.5%。</p>
+        </div>
+        <div class="card"><div class="k"><span>F.3</span><span>INK</span></div>
+          <h3>墨色与描边<span>WHITE · BLACK · AUTO · ADAPT · OUTLINE</span></h3>
+          <p>AUTO 按 Logo 后方平均亮度选黑/白；ADAPT 逐区域反色；OUTLINE 先按半径扩边再膨胀，贴边笔画不被裁切，描边变化时 Logo 位置保持不动。</p>
+        </div>
+        <div class="card"><div class="k"><span>F.4</span><span>FRAME</span></div>
+          <h3>画框与比例<span>NONE · BORDER · RATIO</span></h3>
+          <p>BORDER 支持 %（2–20）或 PX（8–400）及白/黑框；RATIO 支持 1:1、4:5、9:16、3:2、16:9、2:3、100–300% 缩放与拖动构图；带画框时 Logo 按照片区域定位。</p>
+        </div>
+      </div>
+    </div>
+    <div class="shot-row" style="margin-top:16px">
+      <figure class="shot"><img src="assets/img/shot-border.jpg" alt="白框 + TRIPTYCH CC + Outline" loading="lazy"><figcaption>FIG. E1 — 白框 + CEVTUO TRIPTYCH · CC 居中 · OUTLINE 3px</figcaption></figure>
+      <figure class="shot"><img src="assets/img/shot-blackframe.jpg" alt="黑框" loading="lazy"><figcaption>FIG. E2 — COLOR BLACK · 边框 4%</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="details">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-badge"><b>07</b>IDEA</div>
+      <h2 class="ch-title">工程、导出与巧思。
+        <small>PROJECT JSON · PNG 8/16-BIT · THEME · CRAFT NOTES</small></h2>
+    </div>
+    <div class="grid g3" style="margin-bottom:26px">
+      <div class="card"><div class="k"><span>G.1</span><span>PROJECT</span></div>
+        <h3>保存 / 打开工程<span>.kagefield.json · 兼容 .kage.json</span></h3>
+        <p>单文件自包含：主图、蒙版、全部层图像与参数（含染色 / 平滑 / 阴影色 / materialId）、画框与 LUT lookCube；Android 与 macOS 共用文档结构。</p>
+      </div>
+      <div class="card"><div class="k"><span>G.2</span><span>EXPORT</span></div>
+        <h3>导出<span>PNG 8-bit / 16-bit · .cube</span></h3>
+        <p>Android 导出到 Pictures/KAGE，macOS 走保存面板；16-bit PNG 保留分级精度；LUT LAB 可导出 .cube 与批量比对结果。</p>
+      </div>
+      <div class="card"><div class="k"><span>G.3</span><span>THEME</span></div>
+        <h3>黑白主题与界面<span>BLACK / WHITE · 14 分区</span></h3>
+        <p>整窗黑 / 白主题一键切换并记忆；14 个编号分区可单独展开或一键折叠；大图窗可拖动调整高度。</p>
+      </div>
+    </div>
+    <div class="detail-grid">
+      <div class="detail"><div class="n">01</div><div><h4>光标偏移 48dp</h4><p>画笔落点上移 48dp 并同步绘制光标圈：手指完全不会挡住正在补的边缘。</p></div></div>
+      <div class="detail"><div class="n">02</div><div><h4>预览固定高度</h4><p>删掉滚动时动态缩预览的逻辑，滚动不再导致视口跳动；细节查看交给可调整高度的「大图窗」。</p></div></div>
+      <div class="detail"><div class="n">03</div><div><h4>单看 / 隐藏 / 一键简洁</h4><p>每层可单看隔离，再一键还原全部；14 个分区折叠成极简工作台。</p></div></div>
+      <div class="detail"><div class="n">04</div><div><h4>全局 Undo 时间线</h4><p>笔刷、分层、22 种创作手法、裁切、LOOK/LUT、基色/边缘/底色/画框统一进 20 步时间线；裁切另保留 5 份完整快照。</p></div></div>
+      <div class="detail"><div class="n">05</div><div><h4>LUT LAB 探针图</h4><p>41×41 探针格只放 <code>1024</code> 个唯一颜色并填满画布，报告用 24 色卡 CIEDE2000 量化误差，再反算成可导出的 .cube。</p></div></div>
+      <div class="detail"><div class="n">06</div><div><h4>DNA 最近匹配</h4><p>任何 .cube 都由核心对照 DNA 库，给出最接近的三支内置胶片与距离。</p></div></div>
+      <div class="detail"><div class="n">07</div><div><h4>描边不被裁切</h4><p>OUTLINE 先按半径四周扩边再膨胀，贴边笔画（如 TRIPTYCH 左缘）完整保留；位置用同一 pad 回推。</p></div></div>
+      <div class="detail"><div class="n">08</div><div><h4>素材无私白底</h4><p>24 个特征素材按内容 alpha 去底；10 个光效走滤色，14 个去底素材走 source-over。</p></div></div>
+      <div class="detail"><div class="n">09</div><div><h4>创作手法 ≠ 调色</h4><p>每一种都改写像素结构并保留 alpha，可继续叠阴影、染色与画框。</p></div></div>
+      <div class="detail"><div class="n">10</div><div><h4>取景角新标</h4><p>只留花头与左下 / 右上两个取景角标，用同笔触重绘；图标更干净，像取景器。</p></div></div>
+      <div class="detail"><div class="n">11</div><div><h4>自适应图标安全圆</h4><p>Android 432×432 前景整体缩进 66dp 安全圆内（208×153），任何遮罩都不裁切花头与字母。</p></div></div>
+      <div class="detail"><div class="n">12</div><div><h4>本机优先</h4><p>照片、蒙版、工程与导出全部留在设备本地；无账号、无订阅、无上传。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter ink" id="core">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-badge"><b>08</b>CORE</div>
+      <h2 class="ch-title">内核：一颗 Rust 核心，两种渲染壳。
+        <small>kage-core 0.1.0 · RUST · DOCUMENT · RENDER · LUT · DNA · PASSPORT · ED25519</small></h2>
+    </div>
+    <p class="ch-lead">
+      应用的像素决定权集中在 Rust 内核 <strong>kage-core</strong>：它负责文档模型、显影管线、LUT 采样、15 种程序化滤镜、图层合成与护照验签。
+      Android 通过 JNI 调用 <code>libkage_core.so</code>，macOS 通过 C ABI 调用 <code>libkage_core.dylib</code> 与 UniFFI 绑定；
+      UI、交互与素材管理由两端各自实现，但共享同一套签名、素材与配方清单，所以同一份工程、同一支 LUT、同一个 Logo 在两端口径完全一致。
+    </p>
+
+    <div class="pipe"><b>RENDER PIPELINE</b> transform(x·y·scale·rot) → perspective → grade(exposure·contrast·saturation·temp·tint·highlights·shadows) → LUT(.cube) → 15 filters(mono·fade·metal·brushed·marble·posterize·halftone·glitch·emboss·ripple·swirl·streak·scanlines·blur) → mask(tol) → blend(source-over·screen·overlay·soft-light·multiply…) → global(grain·vignette·letterbox·bg) → signature(custom·cevtgrd) → canvas 820×820</div>
+
+    <div class="mod-grid" style="margin-top:16px">
+      <div class="mod"><b>01 / RENDER.RS</b><h4>渲染管线</h4><p>按固定顺序应用变换、透视、调色、LUT、滤镜、蒙版、混合与全局效果；支持 15 种滤镜与本地智能 FX 栈。</p><code>render_layer · transform · blend</code></div>
+      <div class="mod"><b>02 / DOCUMENT.RS</b><h4>文档模型</h4><p>读写 <code>.kage.json</code> 工程文档：图层列表、渐变与 LUT、元素规格、签名缩放/位置；校验严格，未知滤镜会显式报错。</p><code>Document · Node · Global</code></div>
+      <div class="mod"><b>03 / COLOR + LUT</b><h4>色彩与 LUT 引擎</h4><p>sRGB / 线性转换、.cube 解析与三线性采样、LUT DNA 匹配、CIEDE2000 色差与曲线/矩阵拟合。</p><code>color.rs · lut · dna.rs</code></div>
+      <div class="mod"><b>04 / TRUST + IO</b><h4>签名与导出 I/O</h4><p>Ed25519 护照验签；PNG 8-bit / 16-bit 编码；闪光衰减与胶片遮幅等核心效果通过 C ABI 暴露。</p><code>passport · ed25519 · capi.rs</code></div>
+    </div>
+
+    <div class="bridge">
+      <div class="card"><div class="k"><span>B.1</span><span>ANDROID BRIDGE</span></div>
+        <h3>JNI · libkage_core.so<span>Java / Canvas / ML Kit</span></h3>
+        <p>Android FIELD 通过 <code>KageCore.java</code> + JNI 调用核心；ML Kit 负责设备端主体/人像分割；ArtStyles、CropMath、FrameMath 等纯逻辑有 JVM 单测，真机跑 selfcheck 校验 core / seal / render / project / lab。</p>
+      </div>
+      <div class="card"><div class="k"><span>B.2</span><span>macOS BRIDGE</span></div>
+        <h3>C ABI · libkage_core.dylib<span>SwiftUI / CoreGraphics</span></h3>
+        <p>KAGE DESK 用 Swift 直接加载 dylib 与 UniFFI 绑定；Swift 侧负责 LUT LAB 探针、配方预览、元素工厂、签名描边与 22 种创作手法，headless smoke 覆盖项目渲染、42 配方、LUT LAB 与效果。</p>
+      </div>
+      <div class="card"><div class="k"><span>B.3</span><span>SHARED ASSETS</span></div>
+        <h3>一份清单，两端同步<span>Manifests</span></h3>
+        <p><code>assets/signatures/manifest.json</code>（17 logos）、<code>assets/materials/manifest.json</code>（31 项）、<code>looks/recipes/manifest.json</code>（42 配方）、<code>looks/builtin</code>（39 LUT）；图标与取景角标志由脚本可重复生成。</p>
+      </div>
+    </div>
+
+    <div class="codeblock" style="margin-top:16px">
+<span class="c"># 单一总闸门 ./scripts/check-all.sh → ALL CHECKS PASSED</span>
+FIELD headless (28) · SEAL headless (19) · passport vectors
+SIGNATURE/ICON CHECK · 17 logos + macOS icns + Android mipmaps
+LUT DNA 16 · Rust workspace tests · Rust vs Python LUT 0 mismatch
+CLI render · C ABI ctypes · Document render demo · UniFFI bindings
+Android build + JVM unit tests + on-device selfcheck (<span class="o">core · seal · render ok+lut · project ok · lab ok</span>)
+macOS build → project smoke → recipe smoke (<span class="o">42 recipes · ART STYLES 22/22</span>) → LUT LAB smoke → core effects (153) → passport CLI
+    </div>
+  </div>
+</section>
+
+<section class="chapter alt" id="reels">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-badge"><b>09</b>REEL</div>
+      <h2 class="ch-title">真机录屏：电脑上也能一眼看清。
+        <small>SM-F9660 FOLD INNER DISPLAY · 缩略 168PX 竖幅 · 点开可全屏</small></h2>
+    </div>
+    <p class="ch-lead">
+      录屏来自真实设备，不再是撑满屏的巨幅卡片：每段以紧凑胶片卡展示（168px 宽），点击视频可在播放器里放大查看；
+      文件保持轻量（每段 100–250 KB），手机与桌面都能快速加载。
+    </p>
+    <div class="reel-row">
+      <div class="reel"><video src="assets/video/look.mp4" poster="assets/video/look.jpg" controls muted loop playsinline preload="metadata"></video>
+        <div><div class="mono dim">REC 01 · 00:07</div><h4>LUT 显影切换</h4><p>点内置 LUT 色带，Rust 核心后台采样 .cube 并实时显影；全局 Undo 可回退。</p><div class="meta">06 LOOK · 内置色带 · DNA 行</div></div></div>
+      <div class="reel"><video src="assets/video/styles.mp4" poster="assets/video/styles.jpg" controls muted loop playsinline preload="metadata"></video>
+        <div><div class="mono dim">REC 02 · 00:19</div><h4>创作手法就地应用</h4><p>半调版画 / 故障扫描 / 浮雕 / 万花筒依次作用在同一层上，每一步都可撤销。</p><div class="meta">08B ART STYLES · 选中层就地改写</div></div></div>
+      <div class="reel"><video src="assets/video/frame.mp4" poster="assets/video/frame.jpg" controls muted loop playsinline preload="metadata"></video>
+        <div><div class="mono dim">REC 03 · 00:07</div><h4>画框 / 边框 / 比例</h4><p>BORDER 白/黑切换、边框 % 与 NONE；画框变化同样进入 Undo 时间线。</p><div class="meta">13 FRAME · WHITE / BLACK / NONE</div></div></div>
+    </div>
+    <p class="note">其余功能（分层 FX、裁切、LUT LAB、工程保存/恢复、签名导入、macOS 端）以各章节 FIG 截帧与完整功能目录说明。</p>
+  </div>
+</section>
+
+<section class="chapter" id="download">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-badge"><b>10</b>GET</div>
+      <h2 class="ch-title">下载与安装。
+        <small>ANDROID FIELD · macOS KAGE DESK · CORE 0.1.0 · v0.3.6</small></h2>
+    </div>
+    <div class="dl-grid">
+      <div class="dl-card">
+        <span class="lab">PLATFORM A — ANDROID 16 (FOLD / PHONE)</span>
+        <h3>KAGE FIELD · APK</h3>
+        <p>设备端 ML Kit 主体 / 人像分割，完整 14 个分区、42 套手法与 22 种创作手法；导出到 <code>Pictures/KAGE</code>。取景角新标已内置。</p>
+        <div class="dl-meta"><span>kage-field-android.apk</span><span>≈ 71 MB</span><span>SHA-256 71a50b44…6195f37</span></div>
+        <a class="btn orange" href="downloads/kage-field-android.apk">下载 ANDROID APK ↓</a>
+      </div>
+      <div class="dl-card">
+        <span class="lab" style="background:var(--orange);color:#101010">PLATFORM B — macOS 14+ (APPLE SILICON)</span>
+        <h3>KAGE DESK · APP</h3>
+        <p>解压后拖入「应用程序」；首次打开如遇安全提示请右键「打开」。含 LUT LAB、42 套手法、分层、染色 / 平滑 / 阴影、22 种创作手法与取景角新标。</p>
+        <div class="dl-meta"><span>kage-desk-macos.zip</span><span>≈ 33 MB</span><span>SHA-256 9588d679…f61e894c2</span></div>
+        <a class="btn blue" href="downloads/kage-desk-macos.zip">下载 macOS APP ↓</a>
+      </div>
+    </div>
+    <div class="codeblock" style="margin-top:16px">
+<span class="c"># Android</span>
+adb install -r --user 0 downloads/kage-field-android.apk
+<span class="c"># macOS</span>
+unzip downloads/kage-desk-macos.zip &amp;&amp; open "KAGE DESK.app"
+    </div>
+    <p class="note">线上入口：<a href="https://kage.cevtuo.com/" style="text-decoration:underline">kage.cevtuo.com</a> · 镜像入口：<a href="https://apps.cevtuogrnd.com/p/kage.html" style="text-decoration:underline">apps.cevtuogrnd.com/p/kage.html</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="fb"><img src="assets/img/brand-frame-white.png" alt="CEVTUO FLOWER HEAD FRAME"><div>KAGE FIELD / KAGE DESK<br><span class="mono" style="color:#9c9688">拍下，显影，成画。</span></div></div>
+    <div class="mono" style="font-size:10px;letter-spacing:.1em;color:#9c9688">© 2026 CEVTUO · LOCAL ONLY · RUST CORE 0.1.0 · v0.3.6</div>
+  </div>
+</footer>
+</body>
+</html>

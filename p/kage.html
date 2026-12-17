@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>KAGE FIELD — CEVTUOGRND APPS</title>
+<meta name="description" content="拍下，显影，成画。本地优先的影调、分层与创作手法影像系统。"/>
+<link rel="icon" href="/assets/favicon.png"/>
+<meta property="og:title" content="KAGE FIELD — CEVTUOGRND APPS"/>
+<meta property="og:description" content="拍下，显影，成画。本地优先的影调、分层与创作手法影像系统。"/>
+<meta property="og:image" content="/assets/shots/kage-ui.jpg"/>
+<link rel="stylesheet" href="/assets/css/site.css"/>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__in">
+    <nav class="topbar__side topbar__side--left" aria-label="Primary">
+      <a href="/index.html">INDEX</a>
+      <a href="/stats.html">STATS</a>
+    </nav>
+    <a class="wordmark" href="/index.html" aria-label="CEVTUOGRND APPS home"><img src="/assets/favicon.png" alt="" aria-hidden="true"><span>CEVTUOGRND APPS</span></a>
+    <nav class="topbar__side topbar__side--right" aria-label="Elsewhere">
+      <a class="mobile-stats" href="/stats.html">STATS</a>
+      <a href="https://github.com/cevtuocjw" target="_blank" rel="noopener">GITHUB ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="detail">
+  <div class="crumbs"><a href="/index.html">INDEX</a><span>/</span><span>kage</span></div>
+  <div class="detail__grid">
+    <div class="media">
+      <div class="stage"><img id="stage" src="/assets/shots/kage-ui.jpg" alt="KAGE FIELD 界面截图"></div>
+      <div class="thumbs" role="group" aria-label="截图"><button class="thumb" type="button" data-src="/assets/shots/kage-ui.jpg" aria-current="true" aria-label="查看第 1 张截图"><img src="/assets/shots/kage-ui.jpg" alt="" loading="lazy"></button><button class="thumb" type="button" data-src="/assets/shots/kage-oil.jpg" aria-current="false" aria-label="查看第 2 张截图"><img src="/assets/shots/kage-oil.jpg" alt="" loading="lazy"></button><button class="thumb" type="button" data-src="/assets/shots/kage-look.jpg" aria-current="false" aria-label="查看第 3 张截图"><img src="/assets/shots/kage-look.jpg" alt="" loading="lazy"></button><button class="thumb" type="button" data-src="/assets/shots/kage-frame.jpg" aria-current="false" aria-label="查看第 4 张截图"><img src="/assets/shots/kage-frame.jpg" alt="" loading="lazy"></button></div>
+    </div>
+    <aside class="info">
+      <img class="p-logo" src="/assets/logos/kage.png" alt="KAGE FIELD 标识">
+      <p class="p-cat">PHOTO · ANDROID · MACOS · 2026-12-17</p>
+      <h1 class="p-title">KAGE FIELD</h1>
+      <p class="p-cn">本地优先影像工作台</p>
+      <p class="p-tagline">拍下，显影，成画。本地优先的影调、分层与创作手法影像系统。</p>
+      <div class="p-body"><p>KAGE 是一套本地优先的影像工作台：先抠出主体并决定底色与描边，再用 39 支内置 LUT 与 LUT 实验室给色彩定调，随后让 42 套分层手法、22 种结构性创作手法与素材库叠成分层，最后用画框、签名与 8/16-bit PNG 落版。</p><p>它不是一个单层滤镜：22 种创作手法（油画 Kuwahara、旋涡油画、彩绘玻璃 Voronoi、半调版画、热成像、故障扫描、万花筒等）直接改写像素结构并保留 alpha；每一层都有独立混合模式、调色、染色、羽化、阴影与 FX；蒙版笔触、分层、裁切、LOOK 与画框共同进入一条全局 Undo 时间线。</p><p>Android FIELD 与 macOS KAGE DESK 共享同一颗 Rust 内核 kage-core（文档、渲染、LUT、DNA 匹配、Ed25519 护照、PNG 8/16-bit 导出）与同一份签名/素材/配方清单；手机端用 JNI + ML Kit，桌面端用 C ABI + SwiftUI。照片、工程与导出全部留在本机，无账号、无上传。</p></div>
+      <ul class="p-features"><li><b>39 LUT + LUT LAB</b><span>内置色带直选、任意 .cube 导入、DNA 最近匹配、41×41 探针拟合与 24 色卡 ΔE2000 报告。</span></li><li><b>智能抠图与交互裁切</b><span>ML Kit 主体/人像分割、容差 Cut、ADD/ERASE 画笔、48dp 光标偏移、交互式 Crop 与 5 步撤销裁切。</span></li><li><b>42 套手法与素材库</b><span>grade → LUT → overlays → 元素层 → grain/vignette；7 纹理、10 光效、14 去底素材与我的素材管理。</span></li><li><b>22 种创作手法</b><span>油画 / 旋涡 / 彩绘玻璃 / 半调版画 / 热成像 / 故障扫描 / 浮雕 / 万花筒 / 波纹等结构引擎，两端一致。</span></li><li><b>分层与签名系统</b><span>8 种混合、染色、羽化、阴影、FX；17 个内置 Logo，新标 CEVTUO FLOWER HEAD FRAME，6 落位 / 3 尺寸 / 4 墨色 / 描边。</span></li><li><b>工程与导出</b><span>单文件 .kagefield.json 工程，兼容 .kage.json；PNG 8-bit / 16-bit；Rust 核心 kage-core 跨 Android/macOS。</span></li></ul>
+      <table class="p-meta">
+        <tr><th>平台</th><td>Android · macOS</td></tr>
+        <tr><th>版本</th><td>0.3.6</td></tr>
+        <tr><th>更新</th><td>2026-12-17</td></tr>
+        <tr><th>状态</th><td>已发布</td></tr>
+      </table>
+      <div class="p-actions">
+      <a class="btn" href="https://kage.cevtuo.com/downloads/kage-field-android.apk" target="_blank" rel="noopener">下载 Android APK</a>
+      <a class="ghost" href="https://kage.cevtuo.com/">分发页 kage.cevtuo.com →</a>
+      </div>
+      <p class="note">Android APK 与 macOS 版（KAGE DESK）均在分发页下载；本地优先，无账号、无订阅。</p>
+    </aside>
+  </div>
+  <section class="gallery">
+  <h2>SCREENS</h2>
+  <div class="gallery-grid"><figure><img src="/assets/shots/kage-ui.jpg" alt="KAGE FIELD 截图 1" loading="lazy"><figcaption>KAGE FIELD · 01</figcaption></figure><figure><img src="/assets/shots/kage-oil.jpg" alt="KAGE FIELD 截图 2" loading="lazy"><figcaption>KAGE FIELD · 02</figcaption></figure><figure><img src="/assets/shots/kage-look.jpg" alt="KAGE FIELD 截图 3" loading="lazy"><figcaption>KAGE FIELD · 03</figcaption></figure><figure><img src="/assets/shots/kage-frame.jpg" alt="KAGE FIELD 截图 4" loading="lazy"><figcaption>KAGE FIELD · 04</figcaption></figure></div>
+</section>
+  <section class="next">
+  <a href="/p/canto.html">
+    <span>NEXT PROJECT</span>
+    <b>CANTO</b>
+    <i>一句话首饰配置器 →</i>
+  </a>
+</section>
+</main>
+<footer class="footer">
+  <div>© 2026 CEVTUOGRND APPS</div>
+  <div class="fine">apps.cevtuogrnd.com · 所有软件由 CEVTUO 独立构建</div>
+  <div><a href="/index.html">APPS</a> &nbsp;·&nbsp; <a href="/stats.html">STATS</a> &nbsp;·&nbsp; <a href="/privacy.html">PRIVACY</a></div>
+</footer>
+<script src="/assets/js/project.js" defer></script>
+</body>
+</html>
