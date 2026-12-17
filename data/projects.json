@@ -130,44 +130,61 @@
       "slug": "alterego",
       "name": "师度 ALTEREGO",
       "cn": "师度",
-      "category": "EDUCATION · WEB / MINI PROGRAM",
-      "date": "2026-11-20",
-      "version": "0.1.0",
+      "category": "EDUCATION · AI 雅思口语 · WEB / 微信小程序",
+      "date": "2026-12-18",
+      "version": "1.0.8",
       "platform": "Web · 微信小程序",
-      "status": "beta",
-      "statusLabel": "内测 · 未分发",
+      "status": "released",
+      "statusLabel": "已上线 · 开放体验",
       "logo": "assets/logos/alterego.png",
-      "cover": "assets/shots/alterego-home.jpg",
+      "cover": "assets/shots/alterego-welcome.jpg",
       "gallery": [
-        "assets/shots/alterego-home.jpg",
-        "assets/shots/alterego-mobile.jpg"
+        "assets/shots/alterego-welcome.jpg",
+        "assets/shots/alterego-course.jpg",
+        "assets/shots/alterego-questions.jpg",
+        "assets/shots/alterego-login.jpg"
       ],
-      "tagline": "一位老师的判断，做成可运行的系统。",
+      "tagline": "先懂你，再开口。一位有方法的 AI 雅思口语老师。",
       "body": [
-        "学生端每天 20 分钟，用老师的方法练一道题；老师端把判断变成方法卡、证据与可复用的课。一套 Taro 代码同时跑 Web 与微信小程序。",
-        "从 90 秒画像开始，经过 3 分钟试听、20 分钟八段课、八周复盘，学习动作被拆成可观察的证据，而不是一句「多练」。"
+        "师度 Alterego 是一位 AI 雅思口语老师：先用两分钟了解你的考试情况，再用一次 13–16 分钟的全真模考看清你现在的位置，给出一份引用你自己原话的考官四项报告。之后按报告最弱项选老师，每天 20 分钟只练一道题。",
+        "它和普通 AI 不同：每位数字老师只信一套方法（1+1、五拍故事、语块流、考官视角……）；每次批改、每道错题、每个语块都会回到你的档案里，用得越多越熟悉你。后台还有真老师复核批改与题库上下架。",
+        "一套 Taro 代码同时跑网页与微信小程序：388 道带日期的 2026 考生回忆题、按 Part/话题/时间取题、错题本、单词搭配本、复习卡片、8 课循环与强化训练包。"
       ],
       "features": [
         [
-          "学生端",
-          "每天 20 分钟：题、三格、讲解、录音、改一处、固化、总结、作业。"
+          "全真模考",
+          "Part 1/2/3 完整流程，Part 2 准备 60 秒、作答 120 秒；24 小时断点续考，也支持只测单个 Part。"
         ],
         [
-          "老师端",
-          "本周该看谁、批改趋势、最近批改、角色隔离。"
+          "四项报告",
+          "流利与连贯、词汇、语法、发音；每条判断引用你的原话，样本不足就写样本不足，没有音频不评发音。"
         ],
         [
-          "判断可复用",
-          "方法卡、证据、错题本、到期复练汇到同一条队列。"
+          "有方法的数字老师",
+          "林老师 1+1、周老师五拍故事、陈老师 4-1-20、何老师考官视角、苏老师语块流、艾老师重音节奏……每人一套方法。"
+        ],
+        [
+          "按范围取题",
+          "不逐题翻题库：选 Part、话题和时间，系统给一道；2026 Q3/Q4 考生回忆题按季度标注。"
+        ],
+        [
+          "错题·单词·卡片",
+          "批改错误进错题本，生词和搭配进单词本，每天带走一张卡片；掌握度 = 已消错误点 ÷ 总错误点。"
+        ],
+        [
+          "真老师把关",
+          "后台真老师复核 AI 批改、审题库上下架、做方法一致性审计；年龄门槛与数据隐私保护。"
         ]
       ],
       "links": {
-        "download": "",
-        "downloadLabel": "内测中 · 暂未分发",
+        "download": "https://alterego.cevtuo.com/get/",
+        "downloadLabel": "打开分发页 →",
         "github": "",
-        "page": ""
+        "page": "https://alterego.cevtuo.com/",
+        "pageLabel": "直接打开网页版 →",
+        "pageNewTab": true
       },
-      "note": "私有项目，尚未公开发行。"
+      "note": "运营主体：瓦房店市明汐创意服装设计行 · 小程序备案号：辽ICP备2026029009号-2X"
     },
     {
       "slug": "causa",
