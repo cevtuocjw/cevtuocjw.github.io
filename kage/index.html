@@ -216,8 +216,8 @@ footer{background:var(--ink);color:#d6d0c3;padding:26px 0 38px;border-top:3px so
     <a class="brand" href="#top"><img src="assets/img/brand-frame-white.png" alt="KAGE"><span>KAGE FIELD</span></a>
     <nav>
       <a href="#look">01 LOOK</a><a href="#cut">02 CUT</a><a href="#materials">03 MATERIALS</a>
-      <a href="#layers">04 LAYERS</a><a href="#styles">05 ART STYLES</a><a href="#frame">06 FRAME</a>
-      <a href="#details">07 巧思</a><a href="#core">08 内核</a><a href="#reels">09 录屏</a><a href="#download">10 下载</a>
+      <a href="#layers">04 LAYERS</a><a href="#styles">05 ART STYLES</a><a href="#frame">06 FRAME</a><a href="#mac">07 MAC</a>
+      <a href="#details">08 巧思</a><a href="#core">09 内核</a><a href="#reels">10 录屏</a><a href="#download">11 下载</a>
     </nav>
     <a class="dl" href="#download">DOWNLOAD ↓</a>
   </div>
@@ -240,6 +240,7 @@ footer{background:var(--ink);color:#d6d0c3;padding:26px 0 38px;border-top:3px so
         <div class="btns">
           <a class="btn orange" href="downloads/kage-field-android.apk">ANDROID APK <small>71 MB</small></a>
           <a class="btn blue" href="downloads/kage-desk-macos.zip">macOS APP <small>ZIP · 33 MB</small></a>
+          <a class="btn" href="#mac">macOS 截图 ↓</a>
           <a class="btn" href="#reels">▶ 真机录屏</a>
           <a class="btn" href="#core">内核与架构 ↓</a>
         </div>
@@ -514,10 +515,58 @@ footer{background:var(--ink);color:#d6d0c3;padding:26px 0 38px;border-top:3px so
   </div>
 </section>
 
+
+<section class="chapter alt" id="mac">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-badge"><b>07</b>MAC</div>
+      <h2 class="ch-title">macOS · KAGE DESK：同一颗内核，桌面工作台。
+        <small>SWIFTUI · C ABI / UNIFFI · LUT LAB · 42 RECIPES · LAYERS · 22 ART STYLES</small></h2>
+    </div>
+    <p class="ch-lead">
+      macOS 端的 <strong>KAGE DESK</strong> 是原生 SwiftUI 桌面应用：左侧为实时预览（820×820 配方画布或单图效果路径），右侧 14 个可折叠分区。
+      它与 Android 共享同一颗 Rust 内核 <code>libkage_core.dylib</code> 和同一套清单：同一份 <code>.kage.json</code> 工程、同一支 LUT、同一个签名位置与同一组 22 种创作手法。
+      桌面上更适合做精细调校——LUT LAB 曲线 / 矩阵 / 42 套配方比对、层染色 / 羽化 / 阴影 / 翻转、元素工厂与组件（Highlights / Shadows / Edges / Bokeh / Leak / Haze / Paper / Cobalt）都在右侧面板完成。
+    </p>
+    <div class="grid g2">
+      <figure class="shot"><img src="assets/img/mac-look.jpg" alt="KAGE DESK macOS 主界面与 Portra Soft LUT" loading="lazy"><figcaption>FIG. M1 — KAGE DESK 主界面 · Portra Soft 33³ 显影 · DNA 最近匹配行（Gold H 10.46 · Teal O 12.22 · Portra 160 13.50）</figcaption></figure>
+      <figure class="shot"><img src="assets/img/mac-style.jpg" alt="KAGE DESK LAYERS 22 创作手法" loading="lazy"><figcaption>FIG. M2 — LAYERS 分层 ÷ 创作手法 ART STYLES：油画 Oil 由主图生成新层（图层数 1 · 右侧 22 按钮网格）</figcaption></figure>
+      <figure class="shot"><img src="assets/img/mac-recipe.jpg" alt="KAGE DESK 配方与签名" loading="lazy"><figcaption>FIG. M3 — 42 套手法之一「高烧棕榈」配方渲染 820×820 · 右下角 CEVTUO FLOWER HEAD FRAME 取景角新标</figcaption></figure>
+      <figure class="shot"><img src="assets/img/mac-signature.jpg" alt="KAGE DESK SIGNATURE 新标" loading="lazy"><figcaption>FIG. M4 — SIGNATURE：CEVTUO FLOWER HEAD FRAME 已选 · PLACE 六位 / SIZE S·M·L / INK 四模式 / OUTLINE</figcaption></figure>
+    </div>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card"><div class="k"><span>M.1</span><span>WORKSPACE</span></div>
+        <h3>14 分区桌面工作台<span>SOURCE · MATERIALS · RECIPES · LUT LAB · LAYERS · SIGNATURE · FRAME · EXPORT</span></h3>
+        <p>左侧预览实时刷新；右侧分区可单独展开或 OPEN ALL / FOLD ALL；支持黑白主题与界面字号缩放；导出 PNG 与保存 .kage.json 工程。</p>
+      </div>
+      <div class="card"><div class="k"><span>M.2</span><span>LUT LAB</span></div>
+        <h3>专业调色工具<span>CURVE 4ch · MATRIX · FIT · COMPARE 42</span></h3>
+        <p>曲线编辑器（Master / R / G / B）实时预览，3×3 矩阵 5 预设 + 自定义，载入任意 .cube、从照片对拟合、导出 .cube 与批量对比结果。</p>
+      </div>
+      <div class="card"><div class="k"><span>M.3</span><span>LAYERS + FX</span></div>
+        <h3>桌面分层与 FX<span>BLEND · COLORIZE · SMOOTH · SHADOW · FLIP</span></h3>
+        <p>配方模式下元素走 Rust 项目渲染；无配方时也在本地 CGContext 合成。层卡片提供翻转、染色、平滑羽化、阴影（5 色/偏移/模糊/不透明）与 22 种创作手法网格。</p>
+      </div>
+      <div class="card"><div class="k"><span>M.4</span><span>COMPONENTS</span></div>
+        <h3>元素工厂与推荐组件<span>HighlightS · Shadows · Edges · Bokeh · Leak · Haze · Paper · Cobalt</span></h3>
+        <p>每套配方可一键套用推荐组件（如 高烧棕榈 → HIGHLIGHTS + LEAK），也可手动加图片、Cut fragment、Color blocks、Soft focus。</p>
+      </div>
+      <div class="card"><div class="k"><span>M.5</span><span>SIGNATURE</span></div>
+        <h3>签名与取景角新标<span>17 LOGOS · Add logo… 导入</span></h3>
+        <p>与 Android 共用 manifest，新标 CEVTUO FLOWER HEAD FRAME 与 TRIPTYCH 等一同显示；OUTLINE 已修复贴边裁切并保持图标位置。</p>
+      </div>
+      <div class="card"><div class="k"><span>M.6</span><span>CORE LINK</span></div>
+        <h3>同一个 Rust 内核<span>libkage_core.dylib · C ABI · UniFFI</span></h3>
+        <p>工程渲染、LUT 采样、15 种滤镜、色彩与签名都由 kage-core 完成；macOS 侧 headless smoke 覆盖项目、42 配方、22/22 创作手法、LUT LAB 与核心效果。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="chapter" id="details">
   <div class="wrap">
     <div class="ch-head">
-      <div class="ch-badge"><b>07</b>IDEA</div>
+      <div class="ch-badge"><b>08</b>IDEA</div>
       <h2 class="ch-title">工程、导出与巧思。
         <small>PROJECT JSON · PNG 8/16-BIT · THEME · CRAFT NOTES</small></h2>
     </div>
@@ -555,7 +604,7 @@ footer{background:var(--ink);color:#d6d0c3;padding:26px 0 38px;border-top:3px so
 <section class="chapter ink" id="core">
   <div class="wrap">
     <div class="ch-head">
-      <div class="ch-badge"><b>08</b>CORE</div>
+      <div class="ch-badge"><b>09</b>CORE</div>
       <h2 class="ch-title">内核：一颗 Rust 核心，两种渲染壳。
         <small>kage-core 0.1.0 · RUST · DOCUMENT · RENDER · LUT · DNA · PASSPORT · ED25519</small></h2>
     </div>
@@ -604,7 +653,7 @@ macOS build → project smoke → recipe smoke (<span class="o">42 recipes · AR
 <section class="chapter alt" id="reels">
   <div class="wrap">
     <div class="ch-head">
-      <div class="ch-badge"><b>09</b>REEL</div>
+      <div class="ch-badge"><b>10</b>REEL</div>
       <h2 class="ch-title">真机录屏：电脑上也能一眼看清。
         <small>SM-F9660 FOLD INNER DISPLAY · 缩略 168PX 竖幅 · 点开可全屏</small></h2>
     </div>
@@ -627,7 +676,7 @@ macOS build → project smoke → recipe smoke (<span class="o">42 recipes · AR
 <section class="chapter" id="download">
   <div class="wrap">
     <div class="ch-head">
-      <div class="ch-badge"><b>10</b>GET</div>
+      <div class="ch-badge"><b>11</b>GET</div>
       <h2 class="ch-title">下载与安装。
         <small>ANDROID FIELD · macOS KAGE DESK · CORE 0.1.0 · v0.3.6</small></h2>
     </div>

@@ -21,14 +21,17 @@
       "cover": "assets/shots/kage-ui.jpg",
       "gallery": [
         "assets/shots/kage-ui.jpg",
-        "assets/shots/kage-oil.jpg",
         "assets/shots/kage-look.jpg",
-        "assets/shots/kage-frame.jpg"
+        "assets/shots/kage-frame.jpg",
+        "assets/shots/kage-mac-look.jpg",
+        "assets/shots/kage-mac-style.jpg",
+        "assets/shots/kage-mac-recipe.jpg",
+        "assets/shots/kage-mac-signature.jpg"
       ],
       "tagline": "拍下，显影，成画。本地优先的影调、分层与创作手法影像系统。",
       "body": [
         "KAGE 是一套本地优先的影像工作台：先抠出主体并决定底色与描边，再用 39 支内置 LUT 与 LUT 实验室给色彩定调，随后让 42 套分层手法、22 种结构性创作手法与素材库叠成分层，最后用画框、签名与 8/16-bit PNG 落版。",
-        "它不是一个单层滤镜：22 种创作手法（油画 Kuwahara、旋涡油画、彩绘玻璃 Voronoi、半调版画、热成像、故障扫描、万花筒等）直接改写像素结构并保留 alpha；每一层都有独立混合模式、调色、染色、羽化、阴影与 FX；蒙版笔触、分层、裁切、LOOK 与画框共同进入一条全局 Undo 时间线。",
+        "它不是一个单层滤镜：22 种创作手法（油画 Kuwahara、旋涡油画、彩绘玻璃 Voronoi、半调版画、热成像、故障扫描、万花筒等）直接改写像素结构并保留 alpha；每一层都有独立混合模式、调色、染色、羽化、阴影与 FX；蒙版笔触、分层、裁切、LOOK 与画框共同进入一条全局 Undo 时间线。 macOS 桌面版 KAGE DESK 为原生 SwiftUI 应用，截图见下方 SCREENS 与分发页 07 MAC 章节。",
         "Android FIELD 与 macOS KAGE DESK 共享同一颗 Rust 内核 kage-core（文档、渲染、LUT、DNA 匹配、Ed25519 护照、PNG 8/16-bit 导出）与同一份签名/素材/配方清单；手机端用 JNI + ML Kit，桌面端用 C ABI + SwiftUI。照片、工程与导出全部留在本机，无账号、无上传。"
       ],
       "features": [
