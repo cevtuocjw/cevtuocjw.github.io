@@ -524,7 +524,7 @@ footer{background:var(--ink);color:#d6d0c3;padding:26px 0 38px;border-top:3px so
         <small>SWIFTUI · C ABI / UNIFFI · LUT LAB · 42 RECIPES · LAYERS · 22 ART STYLES</small></h2>
     </div>
     <p class="ch-lead">
-      macOS 端的 <strong>KAGE DESK</strong> 是原生 SwiftUI 桌面应用：左侧为实时预览（820×820 配方画布或单图效果路径），右侧 14 个可折叠分区。
+      macOS 端的 <strong>KAGE DESK</strong> 是原生 SwiftUI 桌面应用（安装到「应用程序」后显示名为 <b>Cevtuo KAGE</b>，可在 Spotlight / Tuna 直接搜索启动）：左侧为实时预览（820×820 配方画布或单图效果路径），右侧 14 个可折叠分区。
       它与 Android 共享同一颗 Rust 内核 <code>libkage_core.dylib</code> 和同一套清单：同一份 <code>.kage.json</code> 工程、同一支 LUT、同一个签名位置与同一组 22 种创作手法。
       桌面上更适合做精细调校——LUT LAB 曲线 / 矩阵 / 42 套配方比对、层染色 / 羽化 / 阴影 / 翻转、元素工厂与组件（Highlights / Shadows / Edges / Bokeh / Leak / Haze / Paper / Cobalt）都在右侧面板完成。
     </p>
@@ -689,10 +689,10 @@ macOS build → project smoke → recipe smoke (<span class="o">42 recipes · AR
         <a class="btn orange" href="downloads/kage-field-android.apk">下载 ANDROID APK ↓</a>
       </div>
       <div class="dl-card">
-        <span class="lab" style="background:var(--orange);color:#101010">PLATFORM B — macOS 14+ (APPLE SILICON)</span>
-        <h3>KAGE DESK · APP</h3>
-        <p>解压后拖入「应用程序」；首次打开如遇安全提示请右键「打开」。含 LUT LAB、42 套手法、分层、染色 / 平滑 / 阴影、22 种创作手法与取景角新标。</p>
-        <div class="dl-meta"><span>kage-desk-macos.zip</span><span>≈ 33 MB</span><span>SHA-256 9588d679…f61e894c2</span></div>
+        <span class="lab" style="background:var(--orange);color:#101010">PLATFORM B — macOS 14+ · CEVTUO KAGE</span>
+        <h3>Cevtuo KAGE · macOS APP</h3>
+        <p>解压后把 <code>Cevtuo KAGE.app</code> 拖入「应用程序」；首次打开如遇安全提示请右键「打开」。可在 Spotlight / Tuna 搜索 <b>Cevtuo KAGE</b> 启动。含 LUT LAB、42 套手法、分层、染色 / 平滑 / 阴影、22 种创作手法与取景角新标。</p>
+        <div class="dl-meta"><span>kage-desk-macos.zip</span><span>≈ 33 MB</span><span>SHA-256 22e684be…80a878b3</span></div>
         <a class="btn blue" href="downloads/kage-desk-macos.zip">下载 macOS APP ↓</a>
       </div>
     </div>
@@ -700,7 +700,7 @@ macOS build → project smoke → recipe smoke (<span class="o">42 recipes · AR
 <span class="c"># Android</span>
 adb install -r --user 0 downloads/kage-field-android.apk
 <span class="c"># macOS</span>
-unzip downloads/kage-desk-macos.zip &amp;&amp; open "KAGE DESK.app"
+unzip downloads/kage-desk-macos.zip -d /Applications &amp;&amp; open "/Applications/Cevtuo KAGE.app"
     </div>
     <p class="note">线上入口：<a href="https://kage.cevtuo.com/" style="text-decoration:underline">kage.cevtuo.com</a> · 镜像入口：<a href="https://apps.cevtuogrnd.com/p/kage.html" style="text-decoration:underline">apps.cevtuogrnd.com/p/kage.html</a></p>
   </div>
