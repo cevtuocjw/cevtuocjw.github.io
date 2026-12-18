@@ -46,14 +46,14 @@
         ]
       ],
       "links": {
-        "download": "/armg/",
+        "download": "/cevtuo-armg/",
         "downloadLabel": "打开 3D 演示 ↗",
         "github": "",
-        "page": "/armg/",
+        "page": "/cevtuo-armg/",
         "pageLabel": "站内入口 ↗",
         "pageNewTab": true
       },
-      "href": "/armg/",
+      "href": "/cevtuo-armg/",
       "note": "WebGL · 建议桌面或较新的手机浏览器。"
     },
     {
