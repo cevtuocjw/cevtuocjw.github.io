@@ -20,7 +20,16 @@
       "logo": "assets/logos/armg.png",
       "cover": "assets/shots/armg-hero.jpg",
       "gallery": [
-        "assets/shots/armg-hero.jpg"
+        "assets/shots/armg-hero.jpg",
+        "assets/shots/armg-explorer.jpg",
+        "assets/shots/armg-yard.jpg",
+        "assets/shots/armg-truck.jpg",
+        "assets/shots/armg-train.jpg",
+        "assets/shots/armg-safety.jpg",
+        "assets/shots/armg-ocr.jpg",
+        "assets/shots/armg-network.jpg",
+        "assets/shots/armg-gtps.jpg",
+        "assets/shots/armg-architecture.jpg"
       ],
       "tagline": "轨道吊（TRMG / ARMG）远程自动化系统 3D 交互演示。",
       "body": [
@@ -53,7 +62,7 @@
         "pageLabel": "站内入口 ↗",
         "pageNewTab": true
       },
-      "href": "/cevtuo-armg/",
+      "href": "p/armg.html",
       "note": "WebGL · 建议桌面或较新的手机浏览器。"
     },
     {
