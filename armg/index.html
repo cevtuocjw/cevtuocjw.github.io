@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEVTUO ARMG · 轨道吊远程自动化系统</title>
+<meta name="description" content="CEVTUO ARMG 轨道吊远程自动化系统：TOS 指令经 ECS / ACCS 分解为大车、小车、起升与吊具动作；三机构定位、自动抓放、安全防护与装卸智能识别协同运行，支持堆场全自动、集卡半自动、列车半自动与本地司机室四种作业模式。">
+<link rel="stylesheet" href="./styles.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/": "./vendor/addons/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <div class="loader-mark"><span></span><span></span><span></span></div>
+  <p>正在装载 3D 轨道吊模型…</p>
+</div>
+
+<header class="site-nav" id="siteNav">
+  <a class="brand-text" href="#top" aria-label="CEVTUO ARMG">
+    <span class="brand-line"></span>
+    <strong>CEVTUO ARMG</strong>
+    <em>TRMG / ARMG · INTERACTIVE 3D</em>
+  </a>
+  <nav class="nav-links" aria-label="页面导航">
+    <a href="#explorer">3D 探索</a>
+    <a href="#scenarios">作业场景</a>
+    <a href="#architecture">系统架构</a>
+    <a href="#safety">安全防线</a>
+    <a href="#cases">交付指标</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-visual" aria-hidden="true">
+      <img src="./assets/hero-poster.jpg" alt="" id="heroPoster">
+      <div class="hero-grade"></div>
+    </div>
+    <div class="hero-inner">
+      <div class="eyebrow"><i></i>REMOTE AUTOMATION · INTERACTIVE 3D</div>
+      <h1>CEVTUO ARMG</h1>
+      <p class="hero-sub">轨道吊远程自动化系统：TOS 作业指令经 ECS / ACCS 分解为大车、小车、起升与吊具动作，<br>由三机构定位、自动抓放、八道安全防线与装卸智能识别协同完成。</p>
+      <div class="hero-actions">
+        <a href="#explorer" class="btn btn-primary">查看 3D 系统演示 <span>↘</span></a>
+        <a href="#scenarios" class="btn btn-ghost">四种作业模式 <span>→</span></a>
+        <button class="btn btn-ghost btn-film" id="btnFilm" type="button"><span class="play-ico">▶</span> 播放 3D 演示视频</button>
+      </div>
+      <div class="hero-stats">
+        <div><b><span data-count="4">4</span></b><span>种作业模式</span></div>
+        <div><b><span data-count="8">8</span></b><span>道安全防线</span></div>
+        <div><b>≤<span data-count="3">3</span><small>cm</small></b><span>大车定位误差</span></div>
+        <div><b>&lt;<span data-count="200">200</span><small>ms</small></b><span>视频延时</span></div>
+      </div>
+    </div>
+    <div class="hero-scroll"><span>向下滚动</span><i></i></div>
+  </section>
+
+  <!-- 3D EXPLORER -->
+  <section class="explorer" id="explorer">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-title"><i class="diamond"></i><span class="title-line"></span></div>
+        <h2>3D 交互演示</h2>
+        <p class="section-sub">拖拽旋转 · 滚轮缩放 · 悬停效果体查看说明</p>
+      </div>
+      <p class="section-lead">模型包含箱型主梁、门腿斜撑、台车车轮、小车机构、卷筒钢丝绳、伸缩吊具、电气房、集卡与集装箱平车。选中左侧模块后进入<b>聚焦模式</b>：对应部件高亮，其余结构半透明淡出；将鼠标移到扫描扇面、激光束、视锥等效果体上，可查看其名称、作用与关键指标。</p>
+    </div>
+
+    <div class="exp-shell reveal" id="expShell">
+      <div class="exp-topbar">
+        <div class="exp-title"><span class="live-dot"></span> TRMG 双悬臂轨道吊 <small>实时 3D 渲染</small></div>
+        <div class="exp-tools">
+          <div class="seg" id="viewModes" role="group" aria-label="显示模式">
+            <button data-view="focus" class="on">聚焦</button>
+            <button data-view="solid">实景</button>
+            <button data-view="clay">白模</button>
+            <button data-view="ghost">透视</button>
+          </div>
+          <button class="tool-btn" id="btnRotate" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 5a7 7 0 1 0 6.3 4M12 5V2m0 3h3"/></svg><span>环绕</span></button>
+          <button class="tool-btn" id="btnReset"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v5h5"/></svg><span>复位</span></button>
+          <button class="tool-btn accent" id="btnTour"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7V5z"/></svg><span>自动导览</span></button>
+        </div>
+      </div>
+
+      <div class="exp-scenarios" id="scenarioTabs" role="tablist" aria-label="作业场景">
+        <button data-scen="yard" class="on"><i>01</i><span>堆场全自动<small>YARD AUTO</small></span></button>
+        <button data-scen="truck"><i>02</i><span>集卡半自动<small>TRUCK SEMI</small></span></button>
+        <button data-scen="train"><i>03</i><span>列车半自动<small>TRAIN SEMI</small></span></button>
+        <button data-scen="safety"><i>04</i><span>安全链<small>SAFETY CHAIN</small></span></button>
+        <button data-scen="free"><i>05</i><span>自由探索<small>FREE EXPLORE</small></span></button>
+      </div>
+
+      <div class="exp-stage-wrap">
+        <aside class="exp-list" id="moduleList" aria-label="模块列表">
+          <div class="list-head"><span>系统模块</span><small>12 个观察点</small></div>
+          <div id="moduleListInner"></div>
+        </aside>
+
+        <div class="exp-stage" id="stage">
+          <canvas id="webgl" aria-label="轨道吊 3D 模型"></canvas>
+          <div class="hotspots" id="hotspots"></div>
+          <div class="stage-hint"><span>拖拽旋转</span><span>滚轮缩放</span><span>悬停效果体查看说明</span><span>点击模块聚焦</span></div>
+          <div class="stage-fallback" id="stageFallback" hidden>
+            <img src="./assets/hero-poster.jpg" alt="轨道吊远程自动化示意">
+            <p>当前环境不支持 WebGL，已切换为静态展示。建议使用最新版 Chrome / Safari 浏览交互 3D。</p>
+          </div>
+          <div class="stage-tip" id="stageTip" hidden>
+            <div class="tip-head"><span class="tip-no"></span><b class="tip-title"></b></div>
+            <p class="tip-desc"></p>
+            <div class="tip-metrics"></div>
+          </div>
+          <div class="step-strip" id="stepStrip" aria-live="polite">
+            <div class="step-label"><span id="scenName">堆场全自动</span><small id="scenSub">YARD AUTO</small></div>
+            <ol id="stepList"></ol>
+          </div>
+        </div>
+
+        <aside class="exp-panel" id="detailPanel" aria-live="polite"></aside>
+      </div>
+
+      <div class="exp-foot">
+        <div class="legend">
+          <span><i class="lg-blue"></i>选中 / 高亮部件</span>
+          <span><i class="lg-cyan"></i>安全与定位效果体</span>
+          <span><i class="lg-amber"></i>自动化 / 抓放轨迹</span>
+          <span><i class="lg-orange"></i>识别相机视锥</span>
+          <span><i class="lg-teal"></i>5G / 网络链路</span>
+        </div>
+        <div class="exp-note">示意模型依据 40.5t-26m 双悬臂轨道吊形态与内部方案文本建立；尺寸与最终配置以项目设备图纸和技术协议为准。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENARIOS -->
+  <section class="scenarios" id="scenarios">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-title"><i class="diamond"></i><span class="title-line"></span></div>
+        <h2>四种作业模式</h2>
+        <p class="section-sub">人工优先原则下自动、半自动、远程手动与本地司机室可切换</p>
+      </div>
+      <p class="section-lead">在堆场、集卡车道与铁路股道三类场景中，设备按指令自动完成机构动作；操作员负责确认抓放与异常处置，任何时刻都可接管进入远程手动或本地模式。</p>
+    </div>
+    <div class="scen-grid">
+      <article class="scen-card reveal" data-scen="yard">
+        <div class="scen-top"><span class="scen-no">01</span><span class="scen-tag">AUTO</span></div>
+        <div class="scen-art" aria-hidden="true">
+          <svg viewBox="0 0 320 150"><g fill="none" stroke="#8aa1ba" stroke-width="1.4"><rect x="40" y="30" width="240" height="14"/><rect x="62" y="44" width="8" height="80"/><rect x="250" y="44" width="8" height="80"/></g><rect x="140" y="34" width="42" height="15" rx="2" fill="#2563eb"/><line x1="161" y1="49" x2="161" y2="84" stroke="#2563eb" stroke-width="1.4"/><rect x="137" y="84" width="48" height="9" fill="#2563eb"/><rect x="141" y="95" width="40" height="21" fill="#dbe7fb" stroke="#2563eb"/><g fill="#c8d6ea" stroke="#7b93b0"><rect x="72" y="98" width="44" height="12"/><rect x="72" y="86" width="44" height="12"/><rect x="210" y="103" width="44" height="12"/></g></svg>
+        </div>
+        <h3>堆场全自动</h3>
+        <p>箱区内大车、小车、起升、吊具与开闭锁由系统完成；TDS 自动抓放，SPS 防碰箱，SDS 稳姿态。</p>
+        <button class="scen-link" data-run="yard">在 3D 中播放 <span>→</span></button>
+      </article>
+      <article class="scen-card reveal" data-scen="truck">
+        <div class="scen-top"><span class="scen-no">02</span><span class="scen-tag">SEMI</span></div>
+        <div class="scen-art" aria-hidden="true">
+          <svg viewBox="0 0 320 150"><g fill="none" stroke="#8aa1ba" stroke-width="1.4"><rect x="40" y="30" width="240" height="14"/><rect x="62" y="44" width="8" height="80"/><rect x="250" y="44" width="8" height="80"/></g><rect x="120" y="40" width="34" height="14" rx="2" fill="#0ea5e9"/><line x1="137" y1="54" x2="137" y2="86" stroke="#0ea5e9" stroke-width="1.4"/><rect x="112" y="86" width="50" height="8" fill="#0ea5e9"/><rect x="118" y="97" width="38" height="17" fill="#dbe7fb" stroke="#0ea5e9"/><g><rect x="150" y="97" width="96" height="17" fill="#e6eef9" stroke="#7b93b0"/><rect x="246" y="99" width="30" height="19" rx="3" fill="#1f56b8" stroke="#7b93b0"/><circle cx="166" cy="120" r="6" fill="#334155"/><circle cx="224" cy="120" r="6" fill="#334155"/></g><path d="M100 116h34m-6-5l6 5-6 5" stroke="#0ea5e9" stroke-width="1.6" fill="none"/></svg>
+        </div>
+        <h3>集卡半自动</h3>
+        <p>大车、小车、起升自动到位，CPS 激光引导集卡停靠至 ±20mm；司机确认最后抓放，ATL、THPS 全程防护。</p>
+        <button class="scen-link" data-run="truck">在 3D 中播放 <span>→</span></button>
+      </article>
+      <article class="scen-card reveal" data-scen="train">
+        <div class="scen-top"><span class="scen-no">03</span><span class="scen-tag">SEMI</span></div>
+        <div class="scen-art" aria-hidden="true">
+          <svg viewBox="0 0 320 150"><g fill="none" stroke="#8aa1ba" stroke-width="1.4"><rect x="40" y="30" width="240" height="14"/><rect x="62" y="44" width="8" height="80"/><rect x="250" y="44" width="8" height="80"/></g><rect x="130" y="38" width="36" height="14" rx="2" fill="#f59e0b"/><line x1="148" y1="52" x2="148" y2="84" stroke="#f59e0b" stroke-width="1.4"/><rect x="124" y="84" width="48" height="8" fill="#f59e0b"/><rect x="128" y="93" width="40" height="17" fill="#fef3c7" stroke="#f59e0b"/><g fill="#c8d6ea" stroke="#7b93b0"><rect x="62" y="112" width="200" height="10"/><rect x="80" y="96" width="42" height="16"/><rect x="130" y="96" width="42" height="16"/><rect x="180" y="96" width="42" height="16"/></g><circle cx="170" cy="84" r="11" fill="none" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 3"/></svg>
+        </div>
+        <h3>列车半自动</h3>
+        <p>TCPS 完成车厢定位，车号与箱号识别自动校验；F-TR 锁多级解锁确认，操作员在远控台完成抓放确认。</p>
+        <button class="scen-link" data-run="train">在 3D 中播放 <span>→</span></button>
+      </article>
+      <article class="scen-card reveal" data-scen="safety">
+        <div class="scen-top"><span class="scen-no">04</span><span class="scen-tag">SAFE</span></div>
+        <div class="scen-art" aria-hidden="true">
+          <svg viewBox="0 0 320 150"><g fill="none" stroke="#8aa1ba" stroke-width="1.4"><rect x="40" y="30" width="240" height="14"/><rect x="62" y="44" width="8" height="80"/><rect x="250" y="44" width="8" height="80"/></g><rect x="140" y="36" width="42" height="15" rx="2" fill="#2563eb"/><line x1="161" y1="51" x2="161" y2="90" stroke="#2563eb" stroke-width="1.4"/><rect x="137" y="90" width="48" height="8" fill="#2563eb"/><path d="M92 122l26-50 26 50z" fill="rgba(37,99,235,.12)" stroke="#2563eb" stroke-dasharray="4 3"/><path d="M176 122l26-50 26 50z" fill="rgba(14,165,233,.12)" stroke="#0ea5e9" stroke-dasharray="4 3"/><circle cx="118" cy="116" r="5" fill="#f59e0b"/><circle cx="202" cy="116" r="5" fill="#0ea5e9"/></svg>
+        </div>
+        <h3>安全链</h3>
+        <p>GTPS、SPS、SDS、CPS、ATL、FLPS 独立探测、独立报警；任一环节异常即降速或急停，回到安全状态。</p>
+        <button class="scen-link" data-run="safety">在 3D 中播放 <span>→</span></button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section class="architecture" id="architecture">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-title"><i class="diamond"></i><span class="title-line"></span></div>
+        <h2>系统架构</h2>
+        <p class="section-sub">5 大系统群 · 18 个标准模块</p>
+      </div>
+      <p class="section-lead">中控调度、远控交互、机上自动化、安全防护与现场识别五个系统群，可单模块配置，也可整包交付。点击任一模块可直接在 3D 中定位查看。</p>
+    </div>
+    <div class="arch-groups" id="archGroups"></div>
+  </section>
+
+  <!-- SAFETY -->
+  <section class="safety" id="safety">
+    <div class="safety-inner">
+      <div class="section-head light reveal">
+        <div>
+          <div class="section-title"><i class="diamond light"></i><span class="title-line light"></span></div>
+          <h2>八道安全防线</h2>
+          <p class="section-sub">独立探测 · 独立报警 · 联锁停机</p>
+        </div>
+        <p class="section-lead">每个子系统独立完成感知与判断，共用同一条安全总线；任一环节异常，系统自动降速或停机并回到安全状态。</p>
+      </div>
+      <div class="safety-grid" id="safetyGrid"></div>
+    </div>
+  </section>
+
+  <!-- CASES / METRICS -->
+  <section class="cases" id="cases">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-title"><i class="diamond"></i><span class="title-line"></span></div>
+        <h2>交付指标</h2>
+        <p class="section-sub">以项目技术协议与现场验收条件为准</p>
+      </div>
+      <p class="section-lead">以下指标来自内部技术方案与项目清单，覆盖定位、引导、识别、视频与作业模式五个方面。</p>
+    </div>
+    <div class="case-grid">
+      <article class="case-card reveal">
+        <div class="case-kicker">项目形态</div>
+        <h3>铁路堆场轨道吊改造</h3>
+        <p>2 台双悬臂轨道吊整机自动化：ECS / ACCS、远控台、三机构定位、安全链、CCTV 与门禁，以及 PLC 触发的装卸智能识别与 5G 回传，覆盖堆场、集卡与铁路股道三类作业场景。</p>
+        <div class="case-metrics"><span><b>2</b> 台 TRMG</span><span><b>3</b> 类作业场景</span><span><b>4</b> 种作业模式</span></div>
+      </article>
+      <article class="case-card reveal">
+        <div class="case-kicker">识别与回传</div>
+        <h3>PLC 触发 · 边缘 AI · 5G 回传</h3>
+        <p>触发模块读取 PLC 的小车位置、吊具位置与锁扣状态，判断作业类型与抓拍时机；地梁分层相机拍车号，吊具四角相机拍箱号 / ISO / 箱门，小车底相机拍堆箱位，两侧梁球机拍车顶号；AI 微服务器部署在电气房内。</p>
+        <div class="case-metrics"><span><b>≥98%</b> 箱号识别率</span><span><b>≤2s</b> 响应时间</span><span><b>5G</b> 无线回传</span></div>
+      </article>
+      <article class="case-card reveal highlight">
+        <div class="case-kicker">关键指标</div>
+        <h3>定位 · 引导 · 视频</h3>
+        <ul class="case-list">
+          <li><span>大车 / 小车 / 起升定位误差</span><b>≤3cm / 2cm / 5cm</b></li>
+          <li><span>集卡引导精度</span><b>±20mm</b></li>
+          <li><span>集卡偏斜检测重复性</span><b>0.5°</b></li>
+          <li><span>箱号识别率 / 响应</span><b>≥98% / ≤2s</b></li>
+          <li><span>CCTV 视频延时</span><b>&lt;200ms</b></li>
+          <li><span>大车防撞探测距离</span><b>40m</b></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p class="foot-title">CEVTUO ARMG</p>
+    <p>轨道吊远程自动化系统 · 3D 交互演示</p>
+    <p class="foot-small">© 2026 · 本页 3D 模型为概念演示，最终以项目设备图纸与技术协议为准。数字孪生联动将于后续版本接入。</p>
+  </div>
+</footer>
+
+<div class="film-modal" id="filmModal" aria-hidden="true">
+  <div class="film-backdrop" data-close></div>
+  <div class="film-dialog" role="dialog" aria-modal="true" aria-label="轨道吊远程自动化 3D 演示视频">
+    <button class="film-close" data-close aria-label="关闭">✕</button>
+    <video id="filmVideo" controls playsinline preload="metadata" poster="./assets/hero-poster.jpg">
+      <source src="./assets/trmg-3d-film.mp4" type="video/mp4">
+    </video>
+    <div class="film-cap"><b>CEVTUO ARMG · TRMG 远程自动化 3D 概念动画</b><span>堆场全自动 → 集卡半自动 → 列车半自动 → 安全链 · 实时 3D 渲染录制</span></div>
+  </div>
+</div>
+<script>window.__errs=[];window.addEventListener("error",function(e){window.__errs.push(e.message+" @"+e.filename+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){window.__errs.push("REJ "+((e.reason&&e.reason.stack)||e.reason))});</script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

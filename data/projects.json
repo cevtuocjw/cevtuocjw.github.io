@@ -8,6 +8,55 @@
   },
   "projects": [
     {
+      "slug": "armg",
+      "name": "CEVTUO ARMG",
+      "cn": "轨道吊远程自动化系统",
+      "category": "REMOTE AUTOMATION · WEBGL 3D",
+      "date": "2026-12-18",
+      "version": "1.0",
+      "platform": "Web",
+      "status": "released",
+      "statusLabel": "已发布",
+      "logo": "assets/logos/armg.png",
+      "cover": "assets/shots/armg-hero.jpg",
+      "gallery": [
+        "assets/shots/armg-hero.jpg"
+      ],
+      "tagline": "轨道吊（TRMG / ARMG）远程自动化系统 3D 交互演示。",
+      "body": [
+        "CEVTUO ARMG 用实时 WebGL 展示轨道吊远程自动化系统：TOS 作业指令经 ECS / ACCS 分解为大车、小车、起升与吊具动作，由三机构定位、自动抓放、八道安全防线与装卸智能识别协同完成。",
+        "页面包含 3D 交互演示、四种作业模式、5 大系统群 18 个标准模块与交付指标；选中模块后进入聚焦模式，对应部件高亮，其余结构半透明淡出，悬停效果体可查看说明与关键指标。"
+      ],
+      "features": [
+        [
+          "12 个观察点",
+          "模块列表与 3D 部件联动高亮。"
+        ],
+        [
+          "四种作业模式",
+          "堆场全自动、集卡半自动、列车半自动、安全链。"
+        ],
+        [
+          "聚焦 / 实景 / 白模 / 透视",
+          "多种显示模式切换与自动导览。"
+        ],
+        [
+          "3D 演示视频",
+          "堆场、集卡、列车与安全链场景动画。"
+        ]
+      ],
+      "links": {
+        "download": "/armg/",
+        "downloadLabel": "打开 3D 演示 ↗",
+        "github": "",
+        "page": "/armg/",
+        "pageLabel": "站内入口 ↗",
+        "pageNewTab": true
+      },
+      "href": "/armg/",
+      "note": "WebGL · 建议桌面或较新的手机浏览器。"
+    },
+    {
       "slug": "kage",
       "name": "KAGE FIELD",
       "cn": "本地优先影像工作台",
