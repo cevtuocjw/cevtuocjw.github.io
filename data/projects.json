@@ -65,7 +65,7 @@
         "download": "https://voiceguard.cevtuo.com/",
         "downloadLabel": "打开分发页 ↗",
         "github": "",
-        "page": "/voiceguard/",
+        "page": "/voiceguard-site/",
         "pageLabel": "站内镜像 ↗",
         "pageNewTab": true
       },
