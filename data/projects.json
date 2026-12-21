@@ -73,15 +73,36 @@
         ]
       ],
       "links": {
-        "download": "https://voiceguard.cevtuo.com/",
-        "downloadLabel": "打开分发页（含 macOS 下载）↗",
+        "download": "https://voiceguard.cevtuo.com/downloads/VOICEGUARD-0.3.0-macOS-arm64.dmg",
+        "downloadLabel": "下载 macOS 版 (.dmg) ↓",
         "github": "",
-        "page": "/voiceguard-site/",
-        "pageLabel": "站内镜像 ↗",
-        "pageNewTab": true
+        "page": "https://voiceguard.cevtuo.com/",
+        "pageLabel": "打开分发页 ↗",
+        "pageNewTab": true,
+        "extra": [
+          {
+            "href": "https://voiceguard.cevtuo.com/demo/",
+            "label": "Web 原型演示 /demo/ ↗"
+          }
+        ]
       },
       "href": "/p/voiceguard.html",
-      "note": "macOS 14+（Apple Silicon，公开 standard-mode 构建，ad-hoc 签名需右键打开）· Web 原型预览 · 本页截图来自 macOS 实机与分发页，不含私人语料或密钥。"
+      "note": "macOS 14+（Apple Silicon，公开 standard-mode 构建，ad-hoc 签名需右键打开）· Web 原型预览 · 本页截图来自 macOS 实机与分发页，不含私人语料或密钥。",
+      "topLinks": [
+        {
+          "href": "https://voiceguard.cevtuo.com/demo/",
+          "label": "Web 原型演示 /demo/ ↗"
+        },
+        {
+          "href": "https://voiceguard.cevtuo.com/",
+          "label": "打开分发页 ↗"
+        },
+        {
+          "href": "https://voiceguard.cevtuo.com/downloads/VOICEGUARD-0.3.0-macOS-arm64.dmg",
+          "label": "下载 macOS 版 (.dmg) ↓",
+          "primary": true
+        }
+      ]
     },
     {
       "slug": "armg",

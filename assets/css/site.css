@@ -187,6 +187,17 @@ button{font:inherit;color:inherit}
   width:auto;padding:0 18px;letter-spacing:.16em;white-space:nowrap;
 }
 .btn--ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
+/* quick links row (optional, from project.topLinks) */
+.quicklinks{display:flex;flex-wrap:wrap;gap:10px;margin:-6px 0 28px}
+.quicklinks a{
+  display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;
+  border:1px solid var(--line-strong);font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink);transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)
+}
+.quicklinks a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.quicklinks a.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.quicklinks a.primary:hover{background:transparent;color:var(--ink)}
+@media (max-width:560px){.quicklinks a{flex:1 1 100%}}
 .p-actions{display:flex;flex-direction:column;gap:10px;margin-top:28px}
 .p-actions .btn{margin-top:0}
 .p-actions .ghost{

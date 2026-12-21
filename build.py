@@ -142,8 +142,21 @@ def project_page(p: dict, next_p: dict | None) -> str:
         actions.append(f'<a class="ghost" href="{esc_attr(links["github"])}" target="_blank" rel="noopener">GITHUB 源码 ↗</a>')
     if links.get("page") and links.get("page") != links.get("download"):
         page_label = links.get("pageLabel") or "项目介绍页 →"
-        actions.append(f'<a class="ghost" href="{esc_attr(links["page"])}">{e(page_label)}</a>')
+        page_target = ' target="_blank" rel="noopener"' if links.get("pageNewTab") else ""
+        actions.append(f'<a class="ghost" href="{esc_attr(links["page"])}"{page_target}>{e(page_label)}</a>')
+    for extra in links.get("extra") or []:
+        href = extra.get("href", "")
+        target = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+        actions.append(f'<a class="ghost" href="{esc_attr(href)}"{target}>{e(extra.get("label", "Open ↗"))}</a>')
     actions_html = "\n      ".join(actions)
+
+    quick_links = []
+    for item in p.get("topLinks") or []:
+        href = item.get("href", "")
+        target = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+        cls = "primary" if item.get("primary") else ""
+        quick_links.append(f'<a class="{cls}" href="{esc_attr(href)}"{target}>{e(item.get("label", "Open ↗"))}</a>')
+    quick_html = f'<div class="quicklinks" role="group" aria-label="主要链接">{"".join(quick_links)}</div>' if quick_links else "" 
 
     note = f'<p class="note">{e(p["note"])}</p>' if p.get("note") else ""
     gallery_html = ""
@@ -184,6 +197,7 @@ def project_page(p: dict, next_p: dict | None) -> str:
 {topbar("")}
 <main class="detail">
   <div class="crumbs"><a href="/index.html">INDEX</a><span>/</span><span>{e(p['slug'])}</span></div>
+  {quick_html}
   <div class="detail__grid">
     <div class="media">
       <div class="stage"><img id="stage" src="/{esc_attr(p['cover'])}" alt="{e(p['name'])} 界面截图"></div>
