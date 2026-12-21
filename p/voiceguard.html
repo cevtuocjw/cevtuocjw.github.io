@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>VOICEGUARD — CEVTUOGRND APPS</title>
+<meta name="description" content="只标不改的反 AI 腔写作校读：以你自己的旧句为标尺，附工作台、扩散引擎与可选模型 API。"/>
+<link rel="icon" href="/assets/favicon.png"/>
+<meta property="og:title" content="VOICEGUARD — CEVTUOGRND APPS"/>
+<meta property="og:description" content="只标不改的反 AI 腔写作校读：以你自己的旧句为标尺，附工作台、扩散引擎与可选模型 API。"/>
+<meta property="og:image" content="/assets/shots/voiceguard-site.jpg"/>
+<link rel="stylesheet" href="/assets/css/site.css"/>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__in">
+    <nav class="topbar__side topbar__side--left" aria-label="Primary">
+      <a href="/index.html">INDEX</a>
+      <a href="/stats.html">STATS</a>
+    </nav>
+    <a class="wordmark" href="/index.html" aria-label="CEVTUOGRND APPS home"><img src="/assets/favicon.png" alt="" aria-hidden="true"><span>CEVTUOGRND APPS</span></a>
+    <nav class="topbar__side topbar__side--right" aria-label="Elsewhere">
+      <a class="mobile-stats" href="/stats.html">STATS</a>
+      <a href="https://github.com/cevtuocjw" target="_blank" rel="noopener">GITHUB ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="detail">
+  <div class="crumbs"><a href="/index.html">INDEX</a><span>/</span><span>voiceguard</span></div>
+  <div class="detail__grid">
+    <div class="media">
+      <div class="stage"><img id="stage" src="/assets/shots/voiceguard-site.jpg" alt="VOICEGUARD 界面截图"></div>
+      <div class="thumbs" role="group" aria-label="截图"><button class="thumb" type="button" data-src="/assets/shots/voiceguard-site.jpg" aria-current="true" aria-label="查看第 1 张截图"><img src="/assets/shots/voiceguard-site.jpg" alt="" loading="lazy"></button><button class="thumb" type="button" data-src="/assets/shots/voiceguard-margin.jpg" aria-current="false" aria-label="查看第 2 张截图"><img src="/assets/shots/voiceguard-margin.jpg" alt="" loading="lazy"></button><button class="thumb" type="button" data-src="/assets/shots/voiceguard-echo.jpg" aria-current="false" aria-label="查看第 3 张截图"><img src="/assets/shots/voiceguard-echo.jpg" alt="" loading="lazy"></button><button class="thumb" type="button" data-src="/assets/shots/voiceguard-voiceprint.jpg" aria-current="false" aria-label="查看第 4 张截图"><img src="/assets/shots/voiceguard-voiceprint.jpg" alt="" loading="lazy"></button><button class="thumb" type="button" data-src="/assets/shots/voiceguard-studio.jpg" aria-current="false" aria-label="查看第 5 张截图"><img src="/assets/shots/voiceguard-studio.jpg" alt="" loading="lazy"></button><button class="thumb" type="button" data-src="/assets/shots/voiceguard-guide.jpg" aria-current="false" aria-label="查看第 6 张截图"><img src="/assets/shots/voiceguard-guide.jpg" alt="" loading="lazy"></button><button class="thumb" type="button" data-src="/assets/shots/voiceguard-demo.jpg" aria-current="false" aria-label="查看第 7 张截图"><img src="/assets/shots/voiceguard-demo.jpg" alt="" loading="lazy"></button></div>
+    </div>
+    <aside class="info">
+      <img class="p-logo" src="/assets/logos/voiceguard.png" alt="VOICEGUARD 标识">
+      <p class="p-cat">WRITING · LOCAL-FIRST · MACOS / WEB · 2026-12-21</p>
+      <h1 class="p-title">VOICEGUARD</h1>
+      <p class="p-cn">语感守卫 · 本地写作声纹校读</p>
+      <p class="p-tagline">只标不改的反 AI 腔写作校读：以你自己的旧句为标尺，附工作台、扩散引擎与可选模型 API。</p>
+      <div class="p-body"><p>VOICEGUARD（语感守卫）是本地优先的写作声纹工具：从你自己写过的文字学习 31 项文风度量的分布，逐句标出哪一句不像你，只给 ≤10 字的短语小笺，不代写。名字里的 voice 指“作者的声音 / 文风”，不处理语音。</p><p>它包含八个 App 分区：The Margin 校读台、The Flattening Mirror 抹平镜、The Studio 草稿工作台与修订、The Voiceprint 声纹仪表盘、The Grammar 文法星盘、The Lexicon 词库与收集、The Echo 旧句检索与扩散、The Archive 与隐私金库。</p><p>引擎 v0.3.0 带来本地/模型工作台变换、词/句/观点/联想四类扩散（Leap 跳跃度、Shuffle、Swap）、混合检索 BM25 + trigram、可拆卸的 personal 功能包让普通用户在标准模式下只用自己的 My Library 文本学声纹；DeepSeek / OpenAI 兼容 / Anthropic 模型 API 与每日 token 预算均为可选。</p><p>分发页位于 voiceguard.cevtuo.com，按 martinfoucaut.com 的索引网格语法做成 12 章完整说明，逐章介绍每个分区、算法、模型 API、REST / CLI / MCP 接口与使用指南，并可在站内打开 v8 Web 原型预览。</p></div>
+      <ul class="p-features"><li><b>只标不改</b><span>8 类中文语调标签 + 8 个英文规则族；先例豁免、≤10 字小笺、Voice fit 0–100。</span></li><li><b>工作台与修订</b><span>整理 / Unflatten / 收紧 / 分段 / 标点 + 5 种模型变换；每稿 40 版历史与两稿 A→B 对比。</span></li><li><b>主动扩散</b><span>换词、换设想、换观点、换联想四类候选；Leap 0–1、整批 Shuffle 与逐条 Swap。</span></li><li><b>声纹与语法</b><span>31 项度量 / 7 组权重 / 7 维雷达 / 5 套个人声纹；标准模式只保留你的 mix。</span></li><li><b>可选模型层</b><span>OpenAI 兼容与 Anthropic，Judge ✦ / Model ✦ / LLM 扩散，Key 加密、每日 80k token 预算。</span></li><li><b>本地优先</b><span>SQLite + Fernet 加密金库、127.0.0.1 REST、12 个 MCP 工具、CLI 与一键归档导出。</span></li></ul>
+      <table class="p-meta">
+        <tr><th>平台</th><td>macOS / Web</td></tr>
+        <tr><th>版本</th><td>0.3.0</td></tr>
+        <tr><th>更新</th><td>2026-12-21</td></tr>
+        <tr><th>状态</th><td>已发布</td></tr>
+      </table>
+      <div class="p-actions">
+      <a class="btn" href="https://voiceguard.cevtuo.com/" target="_blank" rel="noopener">打开分发页 ↗</a>
+      <a class="ghost" href="/voiceguard/" target="_blank" rel="noopener">站内镜像 ↗</a>
+      </div>
+      <p class="note">macOS 14+（Apple Silicon，自用构建未公证）· Web 原型预览 · 本页为公开分发说明，不含私人语料或密钥。</p>
+    </aside>
+  </div>
+  <section class="gallery">
+  <h2>SCREENS</h2>
+  <div class="gallery-grid"><figure><img src="/assets/shots/voiceguard-site.jpg" alt="VOICEGUARD 截图 1" loading="lazy"><figcaption>VOICEGUARD · 01</figcaption></figure><figure><img src="/assets/shots/voiceguard-margin.jpg" alt="VOICEGUARD 截图 2" loading="lazy"><figcaption>VOICEGUARD · 02</figcaption></figure><figure><img src="/assets/shots/voiceguard-echo.jpg" alt="VOICEGUARD 截图 3" loading="lazy"><figcaption>VOICEGUARD · 03</figcaption></figure><figure><img src="/assets/shots/voiceguard-voiceprint.jpg" alt="VOICEGUARD 截图 4" loading="lazy"><figcaption>VOICEGUARD · 04</figcaption></figure><figure><img src="/assets/shots/voiceguard-studio.jpg" alt="VOICEGUARD 截图 5" loading="lazy"><figcaption>VOICEGUARD · 05</figcaption></figure><figure><img src="/assets/shots/voiceguard-guide.jpg" alt="VOICEGUARD 截图 6" loading="lazy"><figcaption>VOICEGUARD · 06</figcaption></figure><figure><img src="/assets/shots/voiceguard-demo.jpg" alt="VOICEGUARD 截图 7" loading="lazy"><figcaption>VOICEGUARD · 07</figcaption></figure></div>
+</section>
+  <section class="next">
+  <a href="/p/armg.html">
+    <span>NEXT PROJECT</span>
+    <b>CEVTUO ARMG</b>
+    <i>轨道吊远程自动化系统 →</i>
+  </a>
+</section>
+</main>
+<footer class="footer">
+  <div>© 2026 CEVTUOGRND APPS</div>
+  <div class="fine">apps.cevtuogrnd.com · 所有软件由 CEVTUO 独立构建</div>
+  <div><a href="/index.html">APPS</a> &nbsp;·&nbsp; <a href="/stats.html">STATS</a> &nbsp;·&nbsp; <a href="/privacy.html">PRIVACY</a></div>
+</footer>
+<script src="/assets/js/project.js" defer></script>
+</body>
+</html>

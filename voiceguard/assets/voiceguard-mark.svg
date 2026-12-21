@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="VOICEGUARD">
+
+<defs>
+  <linearGradient id="bezel" x1="14%" y1="2%" x2="86%" y2="98%">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="0.12" stop-color="#E8EDF4"/>
+    <stop offset="0.28" stop-color="#A9B6C8"/>
+    <stop offset="0.42" stop-color="#F5F8FB"/>
+    <stop offset="0.58" stop-color="#8B99AD"/>
+    <stop offset="0.72" stop-color="#C9D2DE"/>
+    <stop offset="0.88" stop-color="#6C7A8F"/>
+    <stop offset="1" stop-color="#95A2B4"/>
+  </linearGradient>
+  <linearGradient id="bezelEdge" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/>
+    <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.15"/>
+    <stop offset="1" stop-color="#2A3240" stop-opacity="0.45"/>
+  </linearGradient>
+  <radialGradient id="field" cx="50%" cy="38%" r="72%">
+    <stop offset="0" stop-color="#2B313C"/>
+    <stop offset="0.55" stop-color="#171A21"/>
+    <stop offset="1" stop-color="#0B0D12"/>
+  </radialGradient>
+  <radialGradient id="fieldGlow" cx="50%" cy="56%" r="44%">
+    <stop offset="0" stop-color="#B23A47" stop-opacity="0.28"/>
+    <stop offset="0.6" stop-color="#7A1F2B" stop-opacity="0.07"/>
+    <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="burgundy" x1="18%" y1="6%" x2="82%" y2="96%">
+    <stop offset="0" stop-color="#C0454F"/>
+    <stop offset="0.35" stop-color="#8E2432"/>
+    <stop offset="0.7" stop-color="#5C1220"/>
+    <stop offset="1" stop-color="#33070F"/>
+  </linearGradient>
+  <linearGradient id="card" x1="8%" y1="0%" x2="92%" y2="100%">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="0.30" stop-color="#F2F6FA"/>
+    <stop offset="0.58" stop-color="#DCE6F1"/>
+    <stop offset="0.80" stop-color="#C6D3E4"/>
+    <stop offset="1" stop-color="#AEBED3"/>
+  </linearGradient>
+  <linearGradient id="cardRim" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+    <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.25"/>
+    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.55"/>
+  </linearGradient>
+  <linearGradient id="inkBar" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0" stop-color="#3D4859"/>
+    <stop offset="0.45" stop-color="#1D2531"/>
+    <stop offset="1" stop-color="#10151D"/>
+  </linearGradient>
+  <linearGradient id="underline" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0" stop-color="#A8323F"/>
+    <stop offset="1" stop-color="#6E1926"/>
+  </linearGradient>
+  <radialGradient id="stamp" cx="35%" cy="30%" r="75%">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="0.4" stop-color="#D6DEE9"/>
+    <stop offset="0.8" stop-color="#95A3B7"/>
+    <stop offset="1" stop-color="#6A778B"/>
+  </radialGradient>
+  <filter id="icBlur24" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+  <filter id="icBlur10" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="icBlur5" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+  <clipPath id="fieldClip"><rect x="132" y="132" width="760" height="760" rx="170"/></clipPath>
+</defs>
+
+<!-- liquid-silver bezel (squircle plate) -->
+<rect x="64" y="64" width="896" height="896" rx="201" fill="url(#bezel)"/>
+<rect x="66" y="66" width="892" height="892" rx="199" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="4"/>
+<rect x="78" y="78" width="868" height="868" rx="189" fill="none" stroke="#323B4A" stroke-opacity="0.35" stroke-width="5"/>
+<rect x="128" y="128" width="768" height="768" rx="172" fill="url(#bezelEdge)"/>
+<!-- deep ink inset field -->
+<rect x="132" y="132" width="760" height="760" rx="170" fill="url(#field)"/>
+<rect x="132" y="132" width="760" height="760" rx="170" fill="url(#fieldGlow)"/>
+<rect x="136" y="136" width="752" height="752" rx="166" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="10" filter="url(#icBlur5)"/>
+<g clip-path="url(#fieldClip)">
+  <!-- burgundy lacquer plate peeking behind the page -->
+  <g transform="translate(512 560) rotate(45)">
+    <rect x="-170" y="-170" width="340" height="340" rx="70" fill="#1A0509" opacity="0.55" filter="url(#icBlur24)"/>
+    <rect x="-164" y="-164" width="328" height="328" rx="66" fill="#2A060D" transform="translate(0 12)"/>
+    <rect x="-164" y="-164" width="328" height="328" rx="66" fill="url(#burgundy)"/>
+    <rect x="-160" y="-160" width="320" height="320" rx="63" fill="none" stroke="#F2B4BC" stroke-opacity="0.35" stroke-width="5"/>
+    <ellipse cx="-70" cy="-84" rx="96" ry="46" fill="#FFFFFF" opacity="0.28" filter="url(#icBlur10)" transform="rotate(-20 -70 -84)"/>
+  </g>
+  <!-- frosted pearl page, tilted like a floating document -->
+  <g transform="translate(512 512) rotate(-13)">
+    <rect x="-158" y="-176" width="316" height="352" rx="42" fill="#05070B" opacity="0.65" filter="url(#icBlur24)" transform="translate(14 30)"/>
+    <rect x="-158" y="-176" width="316" height="352" rx="42" fill="#5A677C" opacity="0.7" transform="translate(5 13)"/>
+    <rect x="-158" y="-176" width="316" height="352" rx="42" fill="url(#card)"/>
+    <rect x="-152" y="-170" width="304" height="340" rx="37" fill="none" stroke="url(#cardRim)" stroke-width="6"/>
+    <path d="M-140 120 L-20 -164 L70 -164 L-100 150 Z" fill="#FFFFFF" opacity="0.30" filter="url(#icBlur10)"/>
+    <!-- three ink bars (one line carries the burgundy margin mark) -->
+    <g>
+      <rect x="-110" y="-104" width="220" height="36" rx="18" fill="#0B1017" opacity="0.30" transform="translate(0 4)"/>
+      <rect x="-110" y="-104" width="220" height="36" rx="18" fill="url(#inkBar)"/>
+      <rect x="-98" y="-98" width="190" height="8" rx="4" fill="#FFFFFF" opacity="0.22" filter="url(#icBlur5)"/>
+
+      <rect x="-110" y="-44" width="184" height="36" rx="18" fill="#0B1017" opacity="0.30" transform="translate(0 4)"/>
+      <rect x="-110" y="-44" width="184" height="36" rx="18" fill="url(#inkBar)"/>
+      <rect x="-98" y="-38" width="154" height="8" rx="4" fill="#FFFFFF" opacity="0.22" filter="url(#icBlur5)"/>
+
+      <rect x="-110" y="16" width="132" height="36" rx="18" fill="#0B1017" opacity="0.30" transform="translate(0 4)"/>
+      <rect x="-110" y="16" width="132" height="36" rx="18" fill="url(#inkBar)"/>
+      <rect x="-98" y="22" width="104" height="8" rx="4" fill="#FFFFFF" opacity="0.22" filter="url(#icBlur5)"/>
+      <!-- burgundy underline: the Margin mark -->
+      <rect x="-110" y="66" width="152" height="11" rx="5.5" fill="url(#underline)"/>
+      <rect x="-104" y="68" width="132" height="4" rx="2" fill="#FFFFFF" opacity="0.25"/>
+    </g>
+    <!-- V seal stamp at the foot of the page -->
+    <g transform="translate(100 118)">
+      <circle r="37" fill="#0B0E14" opacity="0.35" filter="url(#icBlur10)" transform="translate(0 6)"/>
+      <circle r="34" fill="url(#stamp)"/>
+      <circle r="32" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="2.5"/>
+      <circle r="27" fill="none" stroke="#4A5669" stroke-opacity="0.45" stroke-width="2"/>
+    </g>
+    <g transform="translate(100 118) scale(0.10) translate(-512 -522)"><path d="M326 320 L436 320 L512 594 L588 320 L698 320 L562 724 L462 724 Z" fill="#222A36"/></g>
+  </g>
+</g>
+</svg>

@@ -8,6 +8,71 @@
   },
   "projects": [
     {
+      "slug": "voiceguard",
+      "name": "VOICEGUARD",
+      "cn": "语感守卫 · 本地写作声纹校读",
+      "category": "WRITING · LOCAL-FIRST · MACOS / WEB",
+      "date": "2026-12-21",
+      "version": "0.3.0",
+      "platform": "macOS / Web",
+      "status": "released",
+      "statusLabel": "已发布",
+      "logo": "assets/logos/voiceguard.png",
+      "cover": "assets/shots/voiceguard-site.jpg",
+      "gallery": [
+        "assets/shots/voiceguard-site.jpg",
+        "assets/shots/voiceguard-margin.jpg",
+        "assets/shots/voiceguard-echo.jpg",
+        "assets/shots/voiceguard-voiceprint.jpg",
+        "assets/shots/voiceguard-studio.jpg",
+        "assets/shots/voiceguard-guide.jpg",
+        "assets/shots/voiceguard-demo.jpg"
+      ],
+      "tagline": "只标不改的反 AI 腔写作校读：以你自己的旧句为标尺，附工作台、扩散引擎与可选模型 API。",
+      "body": [
+        "VOICEGUARD（语感守卫）是本地优先的写作声纹工具：从你自己写过的文字学习 31 项文风度量的分布，逐句标出哪一句不像你，只给 ≤10 字的短语小笺，不代写。名字里的 voice 指“作者的声音 / 文风”，不处理语音。",
+        "它包含八个 App 分区：The Margin 校读台、The Flattening Mirror 抹平镜、The Studio 草稿工作台与修订、The Voiceprint 声纹仪表盘、The Grammar 文法星盘、The Lexicon 词库与收集、The Echo 旧句检索与扩散、The Archive 与隐私金库。",
+        "引擎 v0.3.0 带来本地/模型工作台变换、词/句/观点/联想四类扩散（Leap 跳跃度、Shuffle、Swap）、混合检索 BM25 + trigram、可拆卸的 personal 功能包让普通用户在标准模式下只用自己的 My Library 文本学声纹；DeepSeek / OpenAI 兼容 / Anthropic 模型 API 与每日 token 预算均为可选。",
+        "分发页位于 voiceguard.cevtuo.com，按 martinfoucaut.com 的索引网格语法做成 12 章完整说明，逐章介绍每个分区、算法、模型 API、REST / CLI / MCP 接口与使用指南，并可在站内打开 v8 Web 原型预览。"
+      ],
+      "features": [
+        [
+          "只标不改",
+          "8 类中文语调标签 + 8 个英文规则族；先例豁免、≤10 字小笺、Voice fit 0–100。"
+        ],
+        [
+          "工作台与修订",
+          "整理 / Unflatten / 收紧 / 分段 / 标点 + 5 种模型变换；每稿 40 版历史与两稿 A→B 对比。"
+        ],
+        [
+          "主动扩散",
+          "换词、换设想、换观点、换联想四类候选；Leap 0–1、整批 Shuffle 与逐条 Swap。"
+        ],
+        [
+          "声纹与语法",
+          "31 项度量 / 7 组权重 / 7 维雷达 / 5 套个人声纹；标准模式只保留你的 mix。"
+        ],
+        [
+          "可选模型层",
+          "OpenAI 兼容与 Anthropic，Judge ✦ / Model ✦ / LLM 扩散，Key 加密、每日 80k token 预算。"
+        ],
+        [
+          "本地优先",
+          "SQLite + Fernet 加密金库、127.0.0.1 REST、12 个 MCP 工具、CLI 与一键归档导出。"
+        ]
+      ],
+      "links": {
+        "download": "https://voiceguard.cevtuo.com/",
+        "downloadLabel": "打开分发页 ↗",
+        "github": "",
+        "page": "/voiceguard/",
+        "pageLabel": "站内镜像 ↗",
+        "pageNewTab": true
+      },
+      "href": "/p/voiceguard.html",
+      "note": "macOS 14+（Apple Silicon，自用构建未公证）· Web 原型预览 · 本页为公开分发说明，不含私人语料或密钥。"
+    },
+    {
       "slug": "armg",
       "name": "CEVTUO ARMG",
       "cn": "轨道吊远程自动化系统",

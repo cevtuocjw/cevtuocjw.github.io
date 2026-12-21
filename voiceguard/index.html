@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOICEGUARD — Local-first writing voice guard · 语感守卫</title>
+<meta name="description" content="VOICEGUARD（语感守卫）是反 AI 腔的本地优先写作指纹工具：只标不改的校读台、抹平镜、草稿工作台与修订、扩散引擎（换词 / 换设想 / 换观点 / 换联想）、可选模型 API 与可拆卸功能包。">
+<meta name="theme-color" content="#696969">
+<link rel="icon" type="image/svg+xml" href="assets/voiceguard-mark.svg">
+<meta property="og:title" content="VOICEGUARD — Local-first writing voice guard">
+<meta property="og:description" content="A local-first writing voice guard. Only flag, never rewrite — with a workbench, divergence engine and optional model API.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://voiceguard.cevtuo.com/">
+<meta property="og:image" content="https://voiceguard.cevtuo.com/assets/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://voiceguard.cevtuo.com/">
+<style>
+:root{
+  --bg:#696969; --panel:#000; --special:#242424; --ink:#efefef; --muted:#b9b9b9; --faint:#8a8a8a;
+  --gap:clamp(1px,.12vw,2px); --gap2:clamp(3px,.25vw,5px);
+  --rail:clamp(38px,3vw,56px); --bar:clamp(40px,3vw,54px); --radius:.5vw;
+  --font:Arial,"Helvetica Neue",Helvetica,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;overflow:hidden;-webkit-font-smoothing:antialiased;cursor:default}
+a{color:inherit;text-decoration:none}
+::selection{background:#efefef;color:#000}
+button{font:inherit;color:inherit}
+
+/* fixed top bar */
+.topbar{position:fixed;z-index:20;top:0;left:0;right:0;height:var(--bar);display:grid;
+  grid-template-columns:1.5fr 1.5fr 1.5fr repeat(6,.92fr);gap:var(--gap2);padding:var(--gap) var(--gap) 0;background:var(--bg)}
+.topcell{background:var(--panel);border-radius:var(--radius);display:flex;align-items:center;padding:0 clamp(9px,1.05vw,18px);
+  font-size:clamp(11px,.9vw,15px);color:#cfcfcf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;border:0;text-align:left;min-width:0}
+.topcell.brand{font-weight:700;color:#fff;letter-spacing:.02em}
+.topcell.static{cursor:default}
+.topcell:hover{background:#efefef;color:#000}
+.topcell.active{background:#efefef;color:#000;font-weight:700}
+.topcell.static:hover{background:var(--panel);color:#cfcfcf}
+
+/* fixed side rails */
+.rail{position:fixed;z-index:15;top:calc(var(--bar) + var(--gap2));bottom:calc(var(--bar) + var(--gap2));width:var(--rail);display:flex;flex-direction:column;gap:var(--gap2)}
+.rail.left{left:var(--gap)}
+.rail.right{right:var(--gap)}
+.railcell{flex:1;background:var(--panel);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;color:#e2e2e2}
+.railcell.tall{flex:1.45}.railcell.short{flex:.58}.railcell.small{flex:.8}
+.railcell .rot{white-space:nowrap;font-size:clamp(10px,.86vw,14px);letter-spacing:.01em;line-height:1}
+.rail.left .railcell .rot{writing-mode:vertical-rl;transform:rotate(180deg)}
+.rail.right .railcell .rot{writing-mode:vertical-rl}
+.railcell a.rot:hover{color:#fff;text-decoration:underline}
+.railcell.link:hover{background:#efefef;color:#000}
+.railcell.link:hover .rot{color:#000}
+.clock{display:flex;flex-direction:column;gap:.35vw;align-items:center;transform:rotate(-90deg);white-space:nowrap;font-size:clamp(10px,.86vw,14px)}
+.clock b{font-weight:400}
+
+/* fixed bottom bar */
+.bottombar{position:fixed;z-index:20;left:calc(var(--rail) + var(--gap2));right:calc(var(--rail) + var(--gap2));bottom:var(--gap);
+  height:var(--bar);display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr 1fr;gap:var(--gap2)}
+.bottombar div{background:var(--panel);border-radius:var(--radius);display:flex;align-items:center;padding:0 clamp(9px,1vw,16px);
+  font-size:clamp(10.5px,.86vw,14px);color:#d6d6d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* scrollable mix viewport */
+.viewport{position:fixed;z-index:1;left:calc(var(--rail) + var(--gap2));right:calc(var(--rail) + var(--gap2));
+  top:calc(var(--bar) + var(--gap2));bottom:calc(var(--bar) + var(--gap2));overflow-y:auto;overflow-x:hidden;
+  display:flex;flex-direction:column;gap:var(--gap2);padding:var(--gap);scrollbar-width:thin;scrollbar-color:#2a2a2a #696969}
+.viewport::-webkit-scrollbar{width:8px}
+.viewport::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:4px}
+.mix{display:flex;flex-direction:column;gap:var(--gap2);flex:0 0 auto;padding-bottom:var(--gap2)}
+.mix.hidden{display:none}
+.mix.chapter{min-height:calc(100vh - var(--bar) * 2 - 20px)}
+#top{min-height:calc(100vh - var(--bar) * 2 - 20px)}
+
+/* first screen grid */
+.row{display:grid;gap:var(--gap2)}
+.row.intro{grid-template-columns:1fr 1fr}
+.row.invert{grid-template-columns:1fr 1fr;flex:1}
+.row.four{grid-template-columns:repeat(4,1fr);flex:1}
+.cell{background:var(--panel);border-radius:var(--radius);padding:clamp(12px,1.05vw,20px) clamp(13px,1.15vw,22px);color:#d4d4d4;
+  font-size:clamp(12px,.84vw,14.5px);line-height:1.68;display:flex;flex-direction:column;gap:.5vw;min-width:0}
+.cell h4{margin:0;font-size:clamp(12.5px,.94vw,16px);font-weight:700;color:#fff;line-height:1.3}
+.cell p{margin:0}
+.cell ul,.cell ol{margin:.05vw 0 0;padding-left:1.15em;display:flex;flex-direction:column;gap:.3vw}
+.cell li::marker{color:#8f8f8f}
+.cell b,.cell strong{color:#fff}
+.cell code{font:clamp(10.5px,.76vw,12.5px)/1.5 var(--mono);background:#1b1d21;padding:.08em .38em;border-radius:.25em;color:#efe4cc;word-break:break-word}
+.cell a{border-bottom:1px solid rgba(239,239,239,.28)}
+.cell a:hover{border-bottom-color:#fff;color:#fff}
+.cell.wide{grid-column:span 2}
+.cell.full{grid-column:1/-1}
+.intro-cell{justify-content:space-between;min-height:clamp(150px,11vw,230px);gap:.9vw}
+.intro-text{font-size:clamp(16px,1.42vw,27px);line-height:1.22;font-weight:700;color:#f3f3f3;letter-spacing:-.005em}
+.intro-zh{font-size:clamp(11.5px,.86vw,14px);line-height:1.75;color:#b9b9b9;max-width:62em}
+.intro-foot{display:flex;align-items:center;gap:10px;font-size:clamp(10.5px,.78vw,13px);color:#9d9d9d}
+.intro-foot img{width:22px;height:22px;border-radius:5px}
+.invite{font-size:clamp(12.5px,.95vw,16px);font-weight:700;line-height:1.55;color:#f0f0f0}
+.subgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap2)}
+.list{display:flex;flex-direction:column;gap:.34vw}
+.list a,.list .li{display:block;line-height:1.55}
+.list .li small{color:#8f8f8f;margin-left:.35em}
+.list a:hover{color:#fff}
+
+/* chapter slide */
+.slide-head{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap2)}
+.slide-title{background:var(--panel);border-radius:var(--radius);padding:clamp(10px,.62vw,14px) clamp(13px,1.05vw,20px);
+  font-size:clamp(16px,1.32vw,25px);font-weight:700;color:#f5f5f5;line-height:1.15;letter-spacing:-.005em}
+.slide-sub{background:var(--panel);border-radius:var(--radius);padding:clamp(8px,.46vw,11px) clamp(13px,1.05vw,20px);
+  font-size:clamp(11.5px,.9vw,15px);font-weight:700;color:#e3e3e3;line-height:1.3}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gap2)}
+.tile{position:relative;aspect-ratio:1/1.04;background:#101216;border-radius:var(--radius);overflow:hidden;
+  padding:clamp(10px,.82vw,16px);color:#e6e6e6;font-size:clamp(10px,.72vw,12.5px);line-height:1.45;display:flex;flex-direction:column;gap:.42vw;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px),radial-gradient(circle at 85% 8%,rgba(255,255,255,.085),transparent 46%);
+  background-size:26px 26px,26px 26px,auto}
+.t-kicker{font-size:clamp(8.5px,.58vw,10.5px);letter-spacing:.14em;text-transform:uppercase;color:#8e949d}
+.t-title{font-size:clamp(12px,.94vw,16px);font-weight:700;color:#fff;line-height:1.25}
+.t-p{margin:0;color:#c6c6c6;font-size:clamp(9.5px,.7vw,12px);line-height:1.55}
+.t-chips{display:flex;flex-wrap:wrap;gap:.25vw;margin-top:.1vw}
+.t-chip{display:inline-block;padding:.14vw .48vw;border:1px solid #3a3f48;border-radius:999px;font-size:clamp(8.5px,.6vw,10.5px);color:#d8d8d8;white-space:nowrap}
+.t-chip.red{border-color:#7d2632;background:#2b0d13;color:#f2b9c0}
+.t-chip.green{border-color:#2d5a3a;background:#0e2415;color:#b7e7c5}
+.t-lines{display:flex;flex-direction:column;gap:.35vw;margin-top:.2vw}
+.t-lines i{display:block;height:.32vw;min-height:3px;background:#282c34;border-radius:999px}
+.t-quote{border-left:2px solid #4a4f58;padding-left:.55vw;font-family:Georgia,"Songti SC",serif;color:#dcdcdc;font-size:clamp(9.5px,.76vw,13px);line-height:1.55}
+.t-quote span{display:block;margin-top:.25vw;font-family:var(--font);font-size:clamp(8.5px,.6vw,10.5px);color:#8d8d8d}
+.t-matched{font-size:clamp(9px,.64vw,11px);color:#a9a9a9;border-bottom:1px dotted #666;padding-bottom:.2vw}
+.t-patch{font-size:clamp(9px,.64vw,11px);color:#e6d6b4;background:#1c1a15;border-radius:.35vw;padding:.4vw .5vw;line-height:1.45}
+.t-actions{font-size:clamp(8.5px,.62vw,10.5px);color:#c9c9c9;letter-spacing:.04em;border-top:1px solid #25282e;padding-top:.35vw;margin-top:auto}
+.t-svg{width:100%;height:auto;flex:1;min-height:0;display:block}
+.t-big{font-size:clamp(20px,2vw,36px);font-weight:700;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
+.t-big span{font-size:.35em;font-weight:400;color:#9a9a9a;margin-left:.2em}
+.t-mark{font-size:clamp(10px,.78vw,13px);line-height:1.9;color:#cfcfcf;background:#16181c;border-radius:.35vw;padding:.55vw;font-family:Georgia,"Songti SC",serif}
+.t-mark .red{text-decoration:underline;text-decoration-color:#b84452;text-underline-offset:3px;background:rgba(184,68,82,.16)}
+.t-mark .grey{border-bottom:1px dotted #777}
+.t-diff{font-size:clamp(9px,.68vw,11.5px);line-height:1.65;color:#cfcfcf;background:#15171b;border-radius:.35vw;padding:.45vw}
+.t-diff del{color:#f0aab2;background:#2b0d13;text-decoration:line-through;padding:0 .15em}
+.t-diff ins{color:#b7e7c5;background:#0e2415;text-decoration:none;border-bottom:1px solid #6aa57c;padding:0 .15em}
+.t-meter,.t-range{height:.42vw;min-height:5px;background:#25282e;border-radius:999px;overflow:hidden;margin:.3vw 0}
+.t-meter i,.t-range i{display:block;height:100%;background:#efefef;border-radius:999px}
+.t-range{position:relative;overflow:visible;background:#25282e}
+.t-range i{position:relative}
+.t-range::after{content:"";position:absolute;right:0;top:50%;width:8px;height:8px;border-radius:50%;background:#efefef;transform:translate(50%,-50%)}
+.t-list{display:flex;flex-direction:column;gap:.28vw;font-size:clamp(9px,.68vw,11.5px);color:#c9c9c9}
+.t-list div{border-bottom:1px solid #20232a;padding-bottom:.22vw}
+.t-kv{display:grid;grid-template-columns:auto 1fr;gap:.15vw .7vw;font-size:clamp(9px,.68vw,11.5px);color:#c9c9c9}
+.t-kv b{color:#fff;font-weight:700}
+.t-code{font:clamp(8.5px,.62vw,10.5px)/1.6 var(--mono);color:#d9d2c0;background:#15171b;border-radius:.35vw;padding:.5vw;white-space:nowrap;overflow:hidden}
+.t-input{border-bottom:1px solid #555;color:#9a9a9a;font-size:clamp(9px,.68vw,11.5px);padding:.35vw 0}
+.t-bars{display:flex;flex-direction:column;gap:.28vw;font-size:clamp(8.5px,.62vw,10.5px);color:#b8b8b8}
+.t-bars div{display:flex;align-items:center;gap:.45vw}
+.t-bars span{width:3.2em;flex:none}
+.t-bars i{display:block;height:.35vw;min-height:4px;background:#cfcfcf;border-radius:999px}
+.t-flow{display:flex;flex-wrap:wrap;align-items:center;gap:.28vw;font-size:clamp(8.5px,.64vw,11px);color:#c9c9c9}
+.t-flow span{border:1px solid #343841;border-radius:999px;padding:.12vw .4vw}
+.t-flow b{color:#777;font-weight:400}
+
+/* detail cells */
+.detail{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap2);align-items:stretch;flex:1}
+.detail .cell{background:var(--panel)}
+.detail .cell.full{background:#000}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:.15vw .9vw}
+.kv dt{color:#8f8f8f}.kv dd{margin:0}
+.tbl-wrap{overflow-x:auto;overflow-y:visible;margin-top:.25vw;scrollbar-width:thin;scrollbar-color:#333 #000}
+.cell pre{margin:.15vw 0 0;background:#101216;border:1px solid #202329;border-radius:.4vw;padding:.7vw .85vw;
+  font:clamp(10px,.72vw,12.5px)/1.6 var(--mono);color:#d9d2c0;overflow:auto;white-space:pre;scrollbar-width:thin;scrollbar-color:#333 #000}
+.cell pre b{color:#fff}
+table.ep{width:100%;border-collapse:collapse;font-size:clamp(9.5px,.67vw,11.5px);line-height:1.45}
+table.ep th{text-align:left;color:#8f8f8f;font-weight:700;border-bottom:1px solid #2a2a2a;padding:.28vw .3vw;position:sticky;top:0;background:#000}
+table.ep td{border-bottom:1px solid #1b1b1b;padding:.28vw .3vw;vertical-align:top}
+table.ep code{font-size:.94em}
+
+/* meta row */
+.meta-row{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr 1fr;gap:var(--gap2);margin-top:auto}
+.meta-row div{background:var(--panel);border-radius:var(--radius);padding:clamp(8px,.58vw,12px) clamp(10px,1vw,16px);
+  min-height:clamp(34px,2.7vw,52px);display:flex;align-items:center;font-size:clamp(10.5px,.86vw,14px);color:#e3e3e3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.meta-row div:first-child{font-weight:700;color:#fff}
+.meta-row a:hover{color:#fff;text-decoration:underline}
+
+/* footer line inside access */
+.foot-inline{color:#9a9a9a;font-size:clamp(10.5px,.76vw,12.5px);padding:.2vw .2vw 0}
+
+/* responsive */
+@media (max-width:1100px){
+  .topbar{grid-template-columns:1.2fr 1.4fr repeat(3,1fr) auto auto auto;overflow-x:auto;scrollbar-width:none}
+  .topbar::-webkit-scrollbar{display:none}
+  .topcell:nth-child(2){display:none}
+  .detail{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:820px){
+  :root{--rail:0px;--bar:44px;--radius:8px}
+  body{overflow:auto;height:auto}
+  .rail{display:none}
+  .topbar{height:44px;display:flex;align-items:center;padding:4px;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .topbar::-webkit-scrollbar{display:none}
+  .topcell{flex:0 0 auto;font-size:12px;padding:0 12px;min-height:36px}
+  .topcell.static{display:none}
+  .viewport{position:static;overflow:visible;padding:52px 6px calc(var(--bar) + 20px);gap:6px;left:auto;right:auto;top:auto;bottom:auto}
+  .bottombar{left:6px;right:6px;bottom:6px;height:40px;grid-template-columns:repeat(3,1fr);gap:4px;display:none}
+  .mix.chapter,#top{min-height:0}
+  .row.intro,.row.invert,.row.four{grid-template-columns:1fr}
+  .subgrid3{grid-template-columns:1fr}
+  .slide-head{grid-template-columns:1fr}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .tile{aspect-ratio:1/1.12;padding:12px;font-size:11px}
+  .tile .t-kicker{font-size:9px}.tile .t-title{font-size:14px}.tile .t-p{font-size:11px}
+  .detail{grid-template-columns:1fr}
+  .cell.wide{grid-column:auto}
+  .meta-row{grid-template-columns:1fr 1fr;gap:6px}
+  .meta-row div{font-size:12px;min-height:38px;padding:8px 10px}
+  .cell{font-size:14px;line-height:1.75;padding:14px}
+  .cell h4{font-size:15px}
+  .cell code{font-size:11.5px}
+  .intro-text{font-size:21px}
+  .intro-zh{font-size:13px}
+  .slide-title{font-size:20px;padding:12px 14px}
+  .slide-sub{font-size:13px;padding:9px 14px}
+  .tbl-wrap{max-height:none}
+  table.ep{font-size:11px}
+}
+</style>
+</head>
+<body>
+<header class="topbar" aria-label="VOICEGUARD index controls">
+  <a class="topcell brand" href="#top">VOICEGUARD</a>
+  <div class="topcell static">Local-first · writing voice guard</div>
+  <button class="topcell active" type="button" data-filter="all">All chapters</button><button class="topcell" type="button" data-filter="write">Write</button><button class="topcell" type="button" data-filter="voice">Voice</button><button class="topcell" type="button" data-filter="engine">Engine</button><button class="topcell" type="button" data-filter="model">Model</button><button class="topcell" type="button" data-filter="access">Access</button><button class="topcell" type="button" data-filter="guide">Guide</button>
+</header>
+
+<aside class="rail left" aria-label="Quick links">
+  <div class="railcell tall"><div class="clock"><span>Local time:</span><b id="clockTime">00 : 00</b></div></div>
+  <a class="railcell link" href="#guide" aria-label="Guide"><span class="rot">Guide · 使用说明</span></a>
+  <a class="railcell link" href="demo/" aria-label="Web preview"><span class="rot">Web preview /demo/</span></a>
+  <div class="railcell small"><span class="rot">© 2026 all rights reserved</span></div>
+</aside>
+
+<aside class="rail right" aria-label="System labels">
+  <div class="railcell"><span class="rot">VOICEGUARD v0.3.0</span></div>
+  <div class="railcell"><span class="rot">Local-first · No telemetry</span></div>
+  <div class="railcell"><span class="rot">macOS 14+ · Web preview</span></div>
+  <div class="railcell"><span class="rot">CEVTUO · 2026</span></div>
+</aside>
+
+<main class="viewport" id="viewport">
+
+<section class="mix" id="top" data-cat="all">
+  <div class="row intro">
+    <div class="cell intro-cell">
+      <div class="intro-text">VOICEGUARD is a local-first writing voice guard for people who want to keep sounding like themselves. It learns the statistical shape of your own writing, flags only the sentences that drift into template speech, and returns phrase-level patches — then a workbench, a divergence engine and an optional model API help you edit, reshape and expand without losing your voice.</div>
+      <div class="intro-zh">VOICEGUARD（语感守卫）是反 AI 腔的写作指纹工具：它不代写、不处理语音，只以你自己写过的旧句为标尺，逐句标出哪一句不像你，并给出短语级小笺；再以工作台、扩散引擎与可选模型 API 帮你整理、变换与扩展，同时守住“像你”这件事。名字里的 voice 指“作者的声音 / 文风”，不是语音。</div>
+      <div class="intro-foot"><img src="assets/voiceguard-mark.svg" alt=""> VOICEGUARD v0.3.0 · LOCAL-FIRST · WRITING VOICE GUARD</div>
+    </div>
+    <div></div>
+  </div>
+  <div class="row invert">
+    <div class="cell">
+      <div class="invite">For writers who want to keep their own voice —<br>read the full system below, open the guide, or try the web prototype.</div>
+      <p style="color:#b0b0b0">Use the top filter bar to move between Write · Voice · Engine · Model · Access · Guide. Each chapter below has five visual tiles, detailed notes and a six-column index row. Everything stays on this page; nothing loads remotely or tracks you.</p>
+      <div class="t-actions" style="border-top-color:#2a2a2a"><a href="#guide">§11 Guide →</a> &nbsp;·&nbsp; <a href="#access">§12 Access →</a> &nbsp;·&nbsp; <a href="demo/">Web preview /demo/ →</a> &nbsp;·&nbsp; <a href="https://apps.cevtuogrnd.com/p/voiceguard.html" target="_blank" rel="noopener">CEVTUOGRND project page ↗</a></div>
+    </div>
+    <div class="subgrid3">
+      <div class="cell"><h4>System / Info</h4>
+        <div class="list"><div>VOICEGUARD v0.3.0</div><div>Engine 0.3.0 · App build 12</div><div>macOS 14+ · Apple Silicon</div><div>Local vault ~/.voiceguard</div><div>English UI · 中文内容</div></div>
+      </div>
+      <div class="cell"><h4>Surfaces</h4>
+        <div class="list"><div>8 App sections</div><div>Web prototype v8</div><div>CLI · REST · MCP</div><div>Optional Model API</div><div>Skill-friendly Voice Card</div></div>
+      </div>
+      <div class="cell"><h4>Modes</h4>
+        <div class="list"><div>Personal pack (5 voiceprints)</div><div>Standard mode (1 mix)</div><div>Offline by default</div><div>No telemetry</div><div>Detachable packs</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="row four">
+    <div class="cell"><h4>The 8 surfaces</h4><div class="t-kicker" style="font-size:clamp(8.5px,.62vw,11px);letter-spacing:.12em;text-transform:uppercase;color:#8d8d8d">App sidebar · ⌘1–8</div><div class="list"><div class="li">01 The Margin<small>校读台 — only flag, never rewrite</small></div><div class="li">02 The Flattening Mirror<small>抹平镜 — see template speech pulled out</small></div><div class="li">03 The Studio<small>草稿库 + Workbench + Revisions</small></div><div class="li">04 The Voiceprint<small>声纹仪表盘 · Voice Fit · Voice Card</small></div><div class="li">05 The Grammar<small>文法星盘 · 规则 · 符号 · 配额</small></div><div class="li">06 The Lexicon<small>My Library · 语义库 · 收集</small></div><div class="li">07 The Echo<small>旧句检索 · Seeds · Divergence</small></div><div class="li">08 The Archive<small>白名单 · 演化 · 终检 · Packs · Export</small></div></div></div><div class="cell"><h4>Core methods</h4><div class="t-kicker" style="font-size:clamp(8.5px,.62vw,11px);letter-spacing:.12em;text-transform:uppercase;color:#8d8d8d">engine · v0.3.0</div><div class="list"><div class="li">K1 · measures<small>31 measures in 7 groups (rhythm / lex / func / punct / structure / tone / coined)</small></div><div class="li">K2 · voiceprint<small>per-metric mean · std · p10 · p90; 5 personal variants or 1 standard mix</small></div><div class="li">K3 · lint<small>13 ZH + 8 EN tone rules, precedent exemption, ≤10-char patches, abstain under 80 units</small></div><div class="li">Flattening mirror<small>8 template-tone operators + shift + word-level diff</small></div><div class="li">Workbench<small>organise · unflatten · tighten · paragraph · punctuate (+ model modes)</small></div><div class="li">Revisions<small>40 encrypted versions per draft, compare / restore, any two drafts A→B</small></div><div class="li">Divergence<small>new words · sentences · viewpoints · associations, Leap 0–1, Shuffle, Swap</small></div><div class="li">Retrieval<small>BM25 (CJK unigram+bigram, Latin words) + trigram Jaccard + substring boost</small></div></div></div><div class="cell"><h4>Engine & interfaces</h4><div class="t-kicker" style="font-size:clamp(8.5px,.62vw,11px);letter-spacing:.12em;text-transform:uppercase;color:#8d8d8d">local only</div><div class="list"><div class="li">Runtime<small>Python 3 standard library + cryptography + PyYAML</small></div><div class="li">Vault<small>SQLite + Fernet-encrypted text columns, key 0600 in ~/.voiceguard</small></div><div class="li">REST<small>127.0.0.1:17650 · loopback CORS · optional X-VG-Token</small></div><div class="li">MCP<small>stdio JSON-RPC · 12 tools vg_*</small></div><div class="li">CLI<small>scripts/vg — init / ingest / lint / diffuse / packs / llm / …</small></div><div class="li">Bundle<small>PyInstaller onefile vg-engine (~12 MB) inside the macOS App</small></div><div class="li">Model API<small>OpenAI-compatible or Anthropic · off by default · key encrypted</small></div><div class="li">Tests<small>engine 27 · v8↔REST live UI 119 · app bundle 42 · privacy gate PASS</small></div></div></div><div class="cell"><h4>Access</h4><div class="t-kicker" style="font-size:clamp(8.5px,.62vw,11px);letter-spacing:.12em;text-transform:uppercase;color:#8d8d8d">2026-12-21</div><div class="list"><div class="li"><b>Web preview</b> <span><a href="demo/">v8 prototype /demo/ →</a></span></div><div class="li"><b>Apps page</b> <span><a href="https://apps.cevtuogrnd.com/p/voiceguard.html">apps.cevtuogrnd.com/p/voiceguard.html ↗</a></span></div><div class="li">This site<small>voiceguard.cevtuo.com · mirror /voiceguard/ on apps site</small></div><div class="li"><b>Guide</b> <span><a href="#guide">§11 How to use · 使用说明</a></span></div><div class="li"><b>GitHub</b> <span><a href="https://github.com/cevtuocjw" target="_blank" rel="noopener">github.com/cevtuocjw ↗</a></span></div><div class="li">Version<small>v0.3.0 · engine 0.3.0 · App build 12</small></div></div></div>
+  </div>
+</section>
+
+<section class="mix chapter" id="margin" data-cat="write voice">
+  <div class="slide-head"><div class="slide-title">01 · The Margin</div><div></div></div>
+  <div class="slide-head"><div class="slide-sub">Only flag, never rewrite · 校读台</div><div></div></div>
+  <div class="tiles"><div class="tile "><div class="t-kicker">Annotation</div><div class="t-title">拔高 · Meaning inflation</div><div class="t-chip red">拔高</div><p class="t-p">意义拔高：句尾把话抬高到抽象层面</p><div class="t-matched">Matched: “彰显了思维的深度与力量”</div><div class="t-patch">Patch · change “彰显了思维的深度与力量” → “也就够了”</div><div class="t-actions">Adopt · Skip</div></div><div class="tile "><div class="t-kicker">Precedent</div><div class="t-title">先例豁免</div><span class="t-chip">先例</span><p class="t-p">你自己这样写过 — 不告警</p><div class="t-quote">「……不是一条直线，而是……土地」<span>Precedent ✓ · sim 0.62 · count 4</span></div></div><div class="tile "><div class="t-kicker">Marked view</div><div class="t-title">Red = tone rule<br>Grey dots = precedent</div><div class="t-mark">然而，在这个<u class="red">信息爆炸的时代</u>，<span class="grey">不是一条直线</span>…</div><div class="t-lines"><i style="width:84%"></i><i style="width:66%"></i><i style="width:72%"></i></div></div><div class="tile "><div class="t-kicker">Voice Fit</div><div class="t-title">7 dimensions</div><svg viewBox="0 0 100 100" class="t-svg" aria-hidden="true"><polygon points="50.0,38.8 58.8,43.0 60.9,52.5 54.9,60.1 45.1,60.1 39.1,52.5 41.2,43.0" fill="none" stroke="rgba(239,239,239,0.12)" stroke-width="0.5"/><polygon points="50.0,27.6 67.5,36.0 71.9,55.0 59.7,70.2 40.3,70.2 28.1,55.0 32.5,36.0" fill="none" stroke="rgba(239,239,239,0.12)" stroke-width="0.5"/><polygon points="50.0,16.0 76.6,28.8 83.1,57.6 64.8,80.6 35.2,80.6 16.9,57.6 23.4,28.8" fill="none" stroke="rgba(239,239,239,0.28)" stroke-width="0.5"/><polygon points="50.0,22.1 70.5,33.7 79.8,56.8 63.1,77.3 37.5,76.0 39.7,52.3 23.7,29.0" fill="rgba(239,239,239,.14)" stroke="#efefef" stroke-width="0.9"/></svg></div><div class="tile "><div class="t-kicker">Echo</div><div class="t-title">实时旧句回声</div><div class="t-quote">「旧句回声……」<span>doc · date · sim 0.42</span></div><div class="t-actions">Copy · New draft</div></div></div>
+  <div class="detail"><div class="cell "><h4>它做什么</h4>
+<p>校读台是 VOICEGUARD 的入口：左边写草稿，停 <b>450 ms</b> 自动 <code>POST /lint</code>；右边是逐条批注。它只做两件事——<b>指出哪一句不像你</b>，以及给出<b>短语级小笺</b>（中文 ≤10 字，英文 ≤6 词）。它不会替你重写整段，也不会自动改稿。</p>
+<ul>
+<li><b>Editor / Marked</b>：Marked 用 AttributedString 直接在原文上画线——红色实线 = 规则命中，灰色虚点 = 先例豁免。</li>
+<li><b>批注栏</b>：按中文语调标签统计 chips（可点筛选）、<code>✓ adopted / skipped / stamped</code>、<b>Step by step</b> 一次看一条（← →）、迷你 7 维雷达。</li>
+<li><b>FindingCard</b>：编号 · 语调 chip · 英文类别 · 处置 · 理由 · 命中片段 · Evidence 旧句 · Precedent 先例 · Patch（Adopt / Skip）· Explain · 这亦是我的笔法 → 入册白名单。</li>
+<li><b>工具条</b>：2018 / 2020 / 2026 声纹切换（标准模式隐藏）、<code>Save to The Studio</code>（⌘S）、<b>Judge ✦</b>、Voice fit 大数字。</li>
+<li><b>drift drivers</b>：草稿下方列出偏离最大的 4 项指标（z / sim），告诉你分数为什么变化。</li>
+<li><b>abstain</b>：草稿 &lt; 80 units 或声纹 readiness 不足时不下总分，只给 micro-habits；空金库/标准模式无声纹时进入 <code>rules-only</code>，规则照常工作。</li>
+</ul></div><div class="cell "><h4>判定流程</h4>
+<ol>
+<li><b>保护 span</b>：署名标记、下划线造词、省音撇号、URL、Markdown 链接、代码、数字、邮箱、白名单短语——命中的区域一律不碰。</li>
+<li><b>AI-tone 规则库</b>：中文 13 条（意义拔高 / 套话开头 / 空泛总结 / 机械连接 / 先例候选「不是…而是…」/ 递进拔高 / 空泛大词 / 标点轰炸 / 套话垫话 / 宏大归因 / 口号倡议 / 套话过渡 / 机械罗列）；英文 8 条（meaning inflation / cliché opening / vague summary / mechanical connectors / not only…but also / AI-favoured lexis / AI filler / landscape lexis）。</li>
+<li><b>先例豁免</b>：同一条规则在你的旧句里命中 ≥2 次，或与本句相似度 ≥0.5（「不是…而是…」命中 ≥1 次即算）→ 视为你的合法风格，处置改为 <code>precedent_exempt</code>、severity=info，并附先例出处。</li>
+<li><b>短语小笺</b>：成对替换 / 删除，保证长度约束且不碰保护 span；每条批注最多 3 个；单段最多 3 条。</li>
+<li><b>证据检索</b>：用混合检索找出最相近的旧句（doc / date / source / similarity）。</li>
+<li><b>可选语义评委</b>：只有点击 <b>Judge ✦</b> 才发送（见 Model API 章节）。</li>
+</ol></div><div class="cell "><h4>语调标签 · 9 种</h4>
+<p><b>拔高</b>（意义拔高）、<b>套话</b>（时代背景 / 垫话 / 口号）、<b>空泛</b>（总结套话）、<b>连接词</b>（首先其次 / 此外 / 换句话说 / 第一第二）、<b>先例</b>（「不是…而是…」候选，常被豁免）、<b>递进</b>（不仅…更…）、<b>大词</b>（赋能 / 抓手 / 宏大归因）、<b>标点</b>（破折号 / 引号轰炸）、<b>语义</b>（模型评委补充）。</p>
+<p>Score 0–100：对 31 项度量逐项求 z-score → <code>exp(-|z| / 2.2)</code> → 按 7 组权重（节律 .20 / 词汇 .15 / 虚词 .15 / 标点 .15 / 结构 .10 / 语气 .10 / 造词 .15）加权平均 ×100。句子级同样计算，用于排序。</p></div><div class="cell "><h4>示例：一次真实批注</h4>
+<div class="t-quote">「然而，在这个信息爆炸的时代，表达能力不仅提升了沟通效率，更彰显了思维的深度与力量。」<span>草稿句</span></div>
+<ul>
+<li><b>套话开头</b> · 「在这个…时代」→ 小笺：改成「如今」。</li>
+<li><b>递进拔高</b> · 「不仅…更…」→ 若你过去写过同句式，自动先例豁免。</li>
+<li><b>意义拔高</b> · 「彰显了思维的深度与力量」→ 小笺：「也就够了」。</li>
+<li>点 <b>Explain</b> 看规则命中与最近旧句；点 <b>入册</b> 后该短语进入白名单，以后不再告警（底部 toast 可撤销）。</li>
+</ul></div><div class="cell wide"><h4>联动地图 · 快捷键</h4>
+<ul>
+<li><b>⇧⌘S / Save to The Studio</b> → 草稿进入 The Studio；编辑器底部显示字数、段落、约句数。</li>
+<li><b>Open in The Flattening Mirror</b> → 把当前草稿复制到抹平镜对照 shift 与 diff。</li>
+<li><b>Echo 旧句回声</b> → 每条批注或编辑器下方出现的相近旧句，可 Copy / New draft / Use as seed。</li>
+<li><b>This is my style → 入册</b> → 短语进入 The Archive 白名单，toast 可撤销；立即重跑 lint。</li>
+<li><b>Semantic lexicon</b> → 批注里出现下划线造词时，可查看 active / candidate 或接受新词。</li>
+<li><b>⌘K</b> 打开命令面板并搜索旧句 / 草稿 / My Library；<b>⌘1–8</b> 在 App 八个分区之间切换。</li>
+</ul></div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>Lint · Precedent · Patches</div><div>v0.3.0</div><div><a href="margin">#margin</a></div><div>Voice fit · Notes</div><div>Personal · Standard</div></div>
+</section>
+
+<section class="mix chapter" id="mirror" data-cat="write engine">
+  <div class="slide-head"><div class="slide-title">02 · The Flattening Mirror</div><div></div></div>
+  <div class="slide-head"><div class="slide-sub">Watch template speech pulled out of your text · 抹平镜</div><div></div></div>
+  <div class="tiles"><div class="tile "><div class="t-kicker">Your draft</div><div class="t-title">原稿</div><div class="t-quote">「今天走得很慢，其实路挺长，不过风很轻。」<span>colloquial · short clauses</span></div></div><div class="tile "><div class="t-kicker">After flattening</div><div class="t-title">模板腔</div><p class="t-p">在当今快节奏的时代里，今天走得很慢。同时，路挺长——风很轻。</p><p class="t-p">综上所述，这样的表达不仅清晰，更具有重要的意义。</p></div><div class="tile "><div class="t-kicker">Word diff</div><div class="t-title">red = swept · green = inserted</div><div class="t-diff"><del>其实</del> <ins>然而</ins> · <del>不过</del> <ins>然而</ins> · <ins>在当今快节奏的时代里，</ins></div></div><div class="tile "><div class="t-kicker">Shift</div><div class="t-title">0.151</div><div class="t-meter"><i style="width:15%"></i></div><p class="t-p">natural range 0.05 – 0.11 (zh) · 0.08 – 0.16 (en)</p></div><div class="tile "><div class="t-kicker">Calibration</div><div class="t-title">E-03 / E-08</div><p class="t-p">6/6 真实章节被抹平后都能触发 ≥1 条 block / review。</p><div class="t-chips"><span class="t-chip">recall 100%</span><span class="t-chip">shift 0.151</span></div></div></div>
+  <div class="detail"><div class="cell "><h4>它是什么</h4>
+<p>抹平镜把同一段文字按 8 类「模板腔」算子反着改写一遍，让你亲眼看到：<b>哪一些痕迹被抹掉了</b>、哪一些新腔调被塞了进来。它不是给你改写结果，而是一个<b>校准器</b>——帮助你（和回归测试）确认规则真的能分辨“像你”与“像模板”。</p>
+<ul>
+<li><b>模板腔算子</b>（中文 9 种）：模板开头（“在当今快节奏的时代里，”）→ 口头禅替换 / 删除 → 连接词标准化 → 引号风格（「」→“”）→ 引号轰炸（给短句加引号）→ 破折号（逗号改 ——）→ 四字格提升（“也就够了”→“恰到好处”）→ 句法平滑（长句插入“。同时，”）→ 结尾升华（“综上所述……不仅清晰，更具有重要的意义。”）。英文对应模板开头、连接词、撇号、引号轰炸、结尾升华 5 种。</li>
+<li><b>shift(original, rewritten)</b>：0（完全相同）… 1（最大异化），按 7 组度量加权 + 长度变化得出。</li>
+<li><b>自然位移区间</b>：中文 0.05–0.11，英文 0.08–0.16；落在区间内说明抹平“像模板”但没变形过度。</li>
+<li><b>词级 diff 双栏</b>：左栏红底删除线 = 被抹掉；右栏绿底下划线 = 新增。</li>
+<li><b>联动</b>：一键 <code>Use The Margin draft</code> 把当前草稿送入；App 中工具栏显示 Wiped / shift / natural range 与维度 chips。</li>
+</ul></div><div class="cell "><h4>为什么重要</h4>
+<p>“不像我”不能只靠正面指标——还需要一个对照组。抹平镜把同一段文字推离你的声纹，验证三件事：</p>
+<ul>
+<li><b>可分辨</b>：引擎能把“你写的”与“模板写的”分开（E-03 要求 ≥80% 的抹平章节至少触发 1 条 block/review）。</li>
+<li><b>可校准</b>：shift 落在自然区间（E-08 要求 changes ≥5 且 0.15 &lt; shift ≤ 1.0）。</li>
+<li><b>可恢复</b>：反过来，The Studio 的 <b>Unflatten</b> 只按已知规则小笺把模板短语换回来，并清理孤立标点——候选可看可选，不覆盖原文。</li>
+</ul>
+<p>全部本地计算（<code>POST /mirror {text}</code>），不触网、不写出文件。</p></div><div class="cell "><h4>与工作台的关系</h4>
+<p>抹平镜展示<b>“被模板化的你”</b>，Workbench 的 <b>Unflatten</b> 则展示<b>“去掉套话后的你”</b>：它调用规则扫描（强制 per-paragraph cap 12），把命中的安全小笺应用到一个副本，再做一次收尾清理——删去首尾孤立逗号、合并重复标点，并同时给出 shift、diff、前后 Voice fit。结果永远只是候选，点 <code>Use candidate</code> 才写回草稿。</p></div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>Flatten · shift · diff</div><div>v0.3.0</div><div><a href="mirror">#mirror</a></div><div>Calibration · Tests</div><div>zh · en</div></div>
+</section>
+
+<section class="mix chapter" id="studio" data-cat="write model">
+  <div class="slide-head"><div class="slide-title">03 · The Studio</div><div></div></div>
+  <div class="slide-head"><div class="slide-sub">Drafts, Workbench and Revisions · 草稿库与工作台</div><div></div></div>
+  <div class="tiles"><div class="tile "><div class="t-kicker">Workbench</div><div class="t-title">Local transforms</div><div class="t-chips"><span class="t-chip">Organise</span><span class="t-chip">Unflatten</span><span class="t-chip">Tighten</span><span class="t-chip">Paragraph</span><span class="t-chip">Punctuate</span></div><div class="t-lines"><i style="width:86%"></i><i style="width:64%"></i><i style="width:74%"></i></div></div><div class="tile "><div class="t-kicker">Model ✦</div><div class="t-title">Voice-aware candidate</div><div class="t-chips"><span class="t-chip">Rewrite</span><span class="t-chip">Expand</span><span class="t-chip">Compress</span><span class="t-chip">Reorganise</span><span class="t-chip">Titles</span></div><p class="t-p">需要开启 Model API；结果带 ✦ model 标记。</p></div><div class="tile "><div class="t-kicker">Candidate</div><div class="t-title">Never auto-overwrite</div><div class="t-kv">shift 0.046 · fit 79.2 → 78.6</div><div class="t-actions">Use candidate · Discard</div></div><div class="tile "><div class="t-kicker">Revisions</div><div class="t-title">40 per draft</div><div class="t-list"><div>v3 · 1,204 chars · before save</div><div>v2 · 1,180 chars</div><div>v1 · 986 chars</div></div><div class="t-actions">Compare · Restore</div></div><div class="tile "><div class="t-kicker">Compare drafts</div><div class="t-title">A → B</div><div class="t-big">+12 <span>− 0</span></div><p class="t-p">similarity 0.38 · fit 79.9 → 79.5</p><div class="t-diff"><ins>另外加了一句新的收尾。</ins></div></div></div>
+  <div class="detail"><div class="cell "><h4>草稿库</h4>
+<p>The Studio 是加密的草稿空间：左侧列表（标题 / 字数 / 时间 / + New），右侧标题与正文编辑器，<b>1.2 s 自动保存</b>；草稿内容用 Fernet 加密后写入 <code>drafts</code> 表。底部显示字数 · 段落数 · 约句数，并提供 <code>Save draft</code>、<code>Open in The Margin</code>、<code>Open in The Flattening Mirror</code>、<code>Revisions</code>、<code>Compare drafts</code>、<code>Delete</code>。</p>
+<ul>
+<li>在 The Margin 按 ⌘S 或点 <code>Save to The Studio</code> 可把当前草稿存入 Studio。</li>
+<li>空草稿自动命名 <code>Untitled · YYYY-MM-DD HH:MM</code>；标题可在编辑器顶部直接改。</li>
+<li>每次更新保存时，如果正文有变化，上一版会先写入 <code>draft_revisions</code>（每稿保留最近 40 版）。</li>
+</ul></div><div class="cell "><h4>Workbench · 本地模式</h4>
+<p>不经模型、完全离线的整理与变换工具，全部返回候选对象（<code>output</code> / <code>changes</code> / <code>outline</code> / <code>shift</code> / <code>fit before→after</code>）：</p>
+<ul>
+<li><b>Organise</b>：去行尾空白、合并 3+ 空行、清理 CJK 与标点间多余空格、合并重复标点、拆分超过阈值的超长段落、提取大纲（# 标题 / 编号 / 短行）、列出重复句；可选 <code>Dedupe</code> 去重。</li>
+<li><b>Unflatten</b>：按规则小笺反向清理模板短语（首先/其次/此外/综上所述/值得注意的是/众所周知/换句话说… 与英文对应短语），并删除删词后残留的孤立逗号；<code>tighten</code> 还会做保守的赘词压缩（进行思考→思考、in order to→to 等）。</li>
+<li><b>Tighten</b>：在上述基础上清理重复语气词与多余空格/重复标点。</li>
+<li><b>Paragraph</b>：按句边界把长段落拆成约 180 字一组的段落（可传 <code>para_limit</code>）。</li>
+<li><b>Punctuate</b>：只做标点规范化（合并重复标点、去标点两侧空格）。</li>
+</ul></div><div class="cell "><h4>Workbench · Model ✦ 模式</h4>
+<p>只有当 Model API 已开启时可用；未开启会返回 400 + <code>code: "llm_disabled"</code> 并附本地 unflatten 作为 fallback：</p>
+<ul>
+<li><b>Rewrite</b>：按你的声纹摘要把文字改得更像你自己的语气，保持含义、语言与长度接近；</li>
+<li><b>Expand</b>：在相同语气下补 1–2 句具体内容，不引入新套话；</li>
+<li><b>Compress</b>：压到约 60% 长度，保留最锋利的细节；</li>
+<li><b>Reorganise</b>：重排段落顺序，可给短 Markdown 标题，保留原句；</li>
+<li><b>Titles</b>：返回 5 个候选标题（仅 JSON 解析）。</li>
+</ul>
+<p>系统提示明确禁止 AI 腔（意义拔高 / 套话 / 首先其次 / 空泛大词），要求不编造事实，结果永远只是候选，不自动覆盖原文。</p></div><div class="cell "><h4>Revisions 与两稿对比</h4>
+<ul>
+<li><b>Revisions</b>：<code>GET /drafts/revisions?id=</code> 列出历史版本（preview + 全文 + 时间 + note）。<code>Compare</code> 展示增删字数、相似度、shift、fit before/after 与逐条 `+ / −` 差异样本；<code>Restore</code> 恢复前会把当前稿再存一版，因此永远可反悔。</li>
+<li><b>Compare drafts</b>：<code>POST /drafts/compare_pairs {a, b}</code> 对比任意两篇已保存草稿 A → B，含两边 fit 与 delta；App Studio 面板与 v8 Drafts sheet 都可操作。</li>
+<li><b>加密</b>：草稿与修订正文都在金库里加密存储，随 Export & wipe / Restore 一并进出。</li>
+</ul></div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>Organise · Transform · Revisions</div><div>v0.3.0</div><div><a href="studio">#studio</a></div><div>Candidates only</div><div>Local · Model ✦</div></div>
+</section>
+
+<section class="mix chapter" id="echo" data-cat="voice write">
+  <div class="slide-head"><div class="slide-title">04 · The Echo & Divergence</div><div></div></div>
+  <div class="slide-head"><div class="slide-sub">Old sentences, seeds, and active word / idea generation · 旧句与扩散</div><div></div></div>
+  <div class="tiles"><div class="tile "><div class="t-kicker">Retrieval</div><div class="t-title">BM25 + trigram + substring</div><div class="t-meter"><i style="width:72%"></i></div><p class="t-p">CJK unigrams + bigrams · Latin words · k1 1.4 · b 0.65</p></div><div class="tile "><div class="t-kicker">Words 换词</div><div class="t-title">慢的褶皱 · 慢之后 · 半个慢</div><div class="t-chips"><span class="t-chip">慢的褶皱</span><span class="t-chip">慢之后</span><span class="t-chip">半个慢</span><span class="t-chip">不慢</span><span class="t-chip">暗慢</span></div></div><div class="tile "><div class="t-kicker">Sentences 换设想</div><div class="t-title">我一直以为慢是……</div><p class="t-p">后来才发现，它其实是……</p><div class="t-kicker">FRAME · CONTRAST</div></div><div class="tile "><div class="t-kicker">Viewpoints 换观点</div><div class="t-title">8 angles</div><div class="t-chips"><span class="t-chip">反例</span><span class="t-chip">代价</span><span class="t-chip">边界</span><span class="t-chip">尺度</span><span class="t-chip">溯源</span><span class="t-chip">换域</span><span class="t-chip">追问</span><span class="t-chip">亲历</span></div></div><div class="tile "><div class="t-kicker">Associations 换联想</div><div class="t-title">Leap 0.50 · medium</div><div class="t-range"><i></i></div><div class="t-chips"><span class="t-chip">物件 · 旧钟</span><span class="t-chip">身体 · 掌心</span><span class="t-chip">声音 · 翻纸</span><span class="t-chip">反面 · 急</span></div></div></div>
+  <div class="detail"><div class="cell "><h4>旧句检索 & Seeds</h4>
+<p>The Echo 的检索完全本地：<b>BM25</b>（中文按单字 + 二元组建索引，英文按词；k1=1.4，b=0.65）+ 字符 trigram Jaccard + 子串增强，单字与符号（下划线 / &amp; / ^ / 编号标记）也能命中。结果按相似度排序，显示出处、日期、来源与相似度。</p>
+<ul>
+<li><b>旧句</b>：可 <code>Copy</code>、<code>New draft</code>、<code>Use as seed</code>（送入 Margin）或 <code>Seed 发散</code>。</li>
+<li><b>Seeds</b>：从你的个人笔记里按问题/长度/关键词与周次哈希打分选出的种子句；标准模式下从 My Library 句子派生。</li>
+<li><b>统一搜索 <code>POST /search</code></b>：范围 <code>sentences / drafts / library / all</code>；App 的 ⌘K 命令面板输入 ≥2 字（220 ms 防抖）即可搜旧句、草稿与 My Library 文本。</li>
+</ul></div><div class="cell "><h4>Diffusion · 四类候选</h4>
+<p>The Echo 的 Divergence（扩散）从一个种子出发，主动给出可以被采纳的新方向。所有候选都<b>绝不自动写入草稿、语义库或声纹</b>。</p>
+<ul>
+<li><b>Words 换词</b>：个人模式走造词配额与模板；标准模式用通用模板（GEN-C1…C5）；中文按种子碎片组合（「X 的抽象名词」「形容词 X」「半个 X」「X 之后」「不 X」）。</li>
+<li><b>Sentences 换设想</b>：同语言 12 个句架（对比 / 类比 / 重新定义 / 放慢 / 追问 / 代价 / 反例 / 缩小 / 缺席 / 物件化 / 回望 / 偷听）。</li>
+<li><b>Viewpoints 换观点</b>：反例、代价、边界、尺度、溯源、换域、追问、亲历 8 个角度，各带标题、主张模板与追问句。</li>
+<li><b>Associations 换联想</b>：物件、身体、声音、地方、天气、颜色、反面、错位 8 个镜头，各自从池中取具体意象。</li>
+<li><b>Echoes</b>：同时附上与你种子最相近的 3 条旧句，作为锚点证据。</li>
+</ul></div><div class="cell "><h4>Leap 跳跃度 · Shuffle · Swap</h4>
+<p><b>Leap</b> 滑块 0–1（默认 0.5）控制跳得多远：</p>
+<ul>
+<li><b>0 – 0.34 稳妥</b>：常见配色与模板、近距离角度与联想；LLM 温度约 0.35–0.60。</li>
+<li><b>0.34 – 0.67 中等</b>：加入更多模板、更多角度与联想镜头；LLM 温度约 0.60–0.85。</li>
+<li><b>0.67 – 1 大胆</b>：罕见配色、截断词、三重复合、反例 / 错位 / 远域转移；LLM 温度升到约 1.10（公式 <code>0.35 + 0.75 × leap</code>）。</li>
+</ul>
+<p><b>Shuffle ↻（再换一批）</b>：batch + 1，并把已显示的候选全部作为 <code>exclude</code> 传回引擎，不会原样重复。<b>每条 ↻ 换一个（Swap）</b>：只对当前这一条换新候选，同样带 exclude。换完后可以直接 <code>Copy</code>、词加为语义库候选（<code>action:"candidate"</code>）、句/联想送入 Margin、观点新建 Studio 草稿。</p></div><div class="cell "><h4>接口与确定性</h4>
+<p><code>POST /diffuse {seed, kinds?, n?, topic?, era?, voice?, use_llm?, style_hint?, leap?, batch?, exclude?}</code>：本地候选由 seed + topic + leap 分档 + batch 确定性地生成（同参数同结果），因此“换一批”永远可复现且可排除重复；<code>use_llm:true</code> 且 Model API 开启时，模型按 JSON 返回 words / sentences / viewpoints / associations，结果带 <code>source:"llm"</code> 与 ✦ 标记。响应包含 <code>leap</code>、<code>batch</code>、<code>counts</code>、<code>llm{used, provider, model, sent_chars, added}</code> 与 <code>echoes</code>。</p></div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>Retrieval · Seeds · Divergence</div><div>v0.3.0</div><div><a href="echo">#echo</a></div><div>Words · Ideas · Links</div><div>Local · Model ✦</div></div>
+</section>
+
+<section class="mix chapter" id="voiceprint" data-cat="voice">
+  <div class="slide-head"><div class="slide-title">05 · The Voiceprint</div><div></div></div>
+  <div class="slide-head"><div class="slide-sub">The statistical shape of how you write · 声纹仪表盘</div><div></div></div>
+  <div class="tiles"><div class="tile "><div class="t-kicker">Voice Fit</div><div class="t-title">79.6</div><div class="t-big">79.6<span>/100</span></div><p class="t-p">exp(−|z| / 2.2) · weighted 7 groups</p></div><div class="tile "><div class="t-kicker">7 dimensions</div><div class="t-title">Voice fit by dimension</div><svg viewBox="0 0 100 100" class="t-svg" aria-hidden="true"><polygon points="50.0,38.8 58.8,43.0 60.9,52.5 54.9,60.1 45.1,60.1 39.1,52.5 41.2,43.0" fill="none" stroke="rgba(239,239,239,0.12)" stroke-width="0.5"/><polygon points="50.0,27.6 67.5,36.0 71.9,55.0 59.7,70.2 40.3,70.2 28.1,55.0 32.5,36.0" fill="none" stroke="rgba(239,239,239,0.12)" stroke-width="0.5"/><polygon points="50.0,16.0 76.6,28.8 83.1,57.6 64.8,80.6 35.2,80.6 16.9,57.6 23.4,28.8" fill="none" stroke="rgba(239,239,239,0.28)" stroke-width="0.5"/><polygon points="50.0,25.2 71.3,33.0 78.5,56.5 63.3,77.6 37.5,76.0 40.1,52.3 23.7,29.0" fill="rgba(239,239,239,.14)" stroke="#efefef" stroke-width="0.9"/></svg></div><div class="tile "><div class="t-kicker">Variants</div><div class="t-title">5 personal · 1 standard</div><div class="t-chips"><span class="t-chip">cipher</span><span class="t-chip">cipher_zh</span><span class="t-chip">refraction</span><span class="t-chip">marginalia</span><span class="t-chip">mix</span></div><p class="t-p">标准模式：仅 mix（来自 My Library）</p></div><div class="tile "><div class="t-kicker">Long-term history</div><div class="t-title">Throttled 5 min / Δ2</div><svg viewBox="0 0 100 30" class="t-svg" preserveAspectRatio="none" aria-hidden="true"><polyline points="2.0,24.0 14.0,21.0 26.0,27.0 38.0,18.0 50.0,12.0 62.0,15.0 74.0,6.0 86.0,9.0 98.0,3.0" fill="none" stroke="#efefef" stroke-width="1.1"/></svg></div><div class="tile "><div class="t-kicker">Voice Card</div><div class="t-title">json · md · skill · prompt</div><div class="t-code">{ "format": "voice-card/v1",<br>"variant": "mix",<br>"metrics": { … },<br>"redacted": true }</div></div></div>
+  <div class="detail"><div class="cell "><h4>K1 度量 · K2 声纹</h4>
+<p>声纹不是“文风描述”，而是 31 项可计算度量的分布：</p>
+<ul>
+<li><b>7 组</b>：节律 rhythm（句长均值 / 中位数 / p90 / 变异系数 / 短句比 / 长句比）、词汇 lex（TTR / hapax / MATTR）、虚词 func（中文虚词比 / 第一人称 / 英文功能词频率 / 小写 i 比）、标点 punct（各标点每千字频率）、结构 structure（段落数 / 平均行长 / 空行比）、语气 tone（然而因此 / 不是而是 / 不仅更 / 问号 / 全大写）、造词 coined（下划线词 / &amp; / ^ / 封蜡标记）。</li>
+<li><b>每个指标</b>记录 mean / std / p10 / p90；文档层面按整篇 + 片段采样，保证方差有意义。</li>
+<li><b>Voice Fit</b>：对每项求 z = (x − mean) / max(std, 余量)，sim = <code>exp(−|z| / 2.2)</code>，按组权重（.20/.15/.15/.15/.10/.10/.15）加权平均 ×100。</li>
+<li><b>readiness</b>：ZH 文档 ≥3 且 units ≥300 / EN 文档 ≥3 且 units ≥1500 → good；≥6 且 ≥4000 → strong；文档 ≥3 → fair；否则 weak（校读 abstain）。</li>
+</ul></div><div class="cell "><h4>5 套个人声纹 + 标准模式</h4>
+<ul>
+<li><b>cipher</b>：2017–2018 英文作品（约 106 篇 / 8.8 万 units）；<b>cipher_zh</b>：中文翻译/中文写作（15 篇）；<b>refraction</b>：2020 中文随笔 6 篇；<b>marginalia</b>：Notion THOUGHT 块（540 个片段 / 约 3.8 万 units）；<b>mix</b> = refraction × 0.6 + marginalia × 0.4（默认）。</li>
+<li><b>标准模式</b>：拆下 personal 功能包后只保留一个 <code>mix</code>，仅从 My Library 中你自己加入的文本学习；没有个人语料时为空，校读降级为 rules-only。</li>
+<li><b>My Library 自动并入</b>：新增文本（<code>source='user'</code>）自动进入声纹与证据检索；移除后重算。</li>
+</ul></div><div class="cell "><h4>仪表盘与趋势</h4>
+<ul>
+<li>6 张 StatCard（Voice fit / Notes now / Session / Corpus / Mix version / Lexicon）、大 7 维雷达 + 数值条、会话趋势 Sparkline。</li>
+<li><b>长期 fit 历史</b>：<code>GET /history?days=</code>；lint 自动记录，同一 voice 5 分钟内且 |Δfit| &lt; 2 节流；Voiceprint drift 对比最近两版（metrics before/after/delta/z、lexicon 增减、docs/readiness 变化）。</li>
+<li><b>Voiceprints 表</b>：每行 <code>Use in Margin</code> 直接切换 Margin 的声纹（cipher / cipher_zh → 2018，mix / refraction → 2020，marginalia → 2026）。</li>
+<li><b>Add current draft to My Library</b>：把当前 Margin 草稿加密入库并重建声纹。</li>
+<li><b>Weekly digest</b>：<code>POST /report/weekly {days}</code> 汇总每篇草稿的 fit / 命中 / 语调，可导出 .md / .pdf；<b>Save review (.md/.pdf)</b> 用 CoreText A4 分页（无第三方依赖）。</li>
+</ul></div><div class="cell "><h4>Voice Card · Coinage · AI-tone 词汇表</h4>
+<ul>
+<li><b>Voice Card</b>：<code>POST /card {format, variant, include_whitelist}</code>，format 支持 json / md / skill / prompt；默认不含任何旧句原文，只含统计量、规则计数与白名单数量；勾选白名单才附短语。</li>
+<li><b>Coinage 造词</b>：按年代配额约束（2017-10 最多 8、2018-01 最多 1、2020-zh 为 0）；标准模式无配额走通用模板。续17 起有 <b>Leap 跳跃度</b>滑块与 <b>Shuffle ↻</b>，按批次与 exclude 生成不重复候选。</li>
+<li><b>AI-tone 词汇表</b>：<code>GET /tone</code> 列出每条规则的中文语调标签、英文类别、severity 与解释。</li>
+</ul></div><div class="cell wide"><h4>怎么读 Voice Fit 与漂移</h4>
+<ul>
+<li><b>单指标</b>：z 越小越像你；sim = exp(−|z|/2.2) 把差距映射到 0–1。|z|=1 → sim≈0.64，|z|=2 → sim≈0.40，|z|=3 → sim≈0.26。</li>
+<li><b>综合</b>：先按 7 组权重汇总再 ×100。个人模式下 65–85 是常见舒适区，短稿或体裁切换会造成正常波动；所以历史点有 <b>5 分钟 / Δfit &lt; 2</b> 节流，避免噪声刷屏。</li>
+<li><b>drift drivers</b>：The Margin 和 Voiceprint 都列出偏离最大的 4 项（指标名 / z / sim），例如“句长变异系数 z=1.8”，让你知道该往哪里改，而不是只看一个总数。</li>
+<li><b>readiness / abstain</b>：少于 80 units 不给 Voice fit，仅给 micro-habits；声纹文档不足或标准模式没有自写文本时，Lint 以 rules-only 运行并明确标注。</li>
+<li><b>历史与版本</b>：声纹每次重建（接受造词、增删 My Library、切换 personal 包、rollback）都会记录版本与 digest，drift 对比最近两版；snapshot 可回滚。</li>
+</ul></div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>Voice Fit · Drift · Card</div><div>v0.3.0</div><div><a href="voiceprint">#voiceprint</a></div><div>31 metrics · 7 groups</div><div>5 variants · mix</div></div>
+</section>
+
+<section class="mix chapter" id="grammar" data-cat="voice">
+  <div class="slide-head"><div class="slide-title">06 · The Grammar</div><div></div></div>
+  <div class="slide-head"><div class="slide-sub">A private grammar made visible — and clickable · 文法星盘</div><div></div></div>
+  <div class="tiles"><div class="tile "><div class="t-kicker">Grammar Plate</div><div class="t-title">M0 – M10</div><svg viewBox="0 0 100 100" class="t-svg"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(239,239,239,.18)" stroke-width=".6"/><circle cx="50" cy="50" r="28" fill="none" stroke="rgba(239,239,239,.12)" stroke-width=".6"/><circle cx="50" cy="50" r="12" fill="#161616" stroke="#d5c58f" stroke-width=".8"/><line x1="50" y1="50" x2="88.0" y2="50.0" stroke="rgba(239,239,239,.35)" stroke-width=".5"/><line x1="50" y1="50" x2="82.0" y2="70.5" stroke="rgba(239,239,239,.35)" stroke-width=".5"/><line x1="50" y1="50" x2="65.8" y2="84.6" stroke="rgba(239,239,239,.35)" stroke-width=".5"/><line x1="50" y1="50" x2="44.6" y2="87.6" stroke="rgba(239,239,239,.35)" stroke-width=".5"/><line x1="50" y1="50" x2="25.1" y2="78.7" stroke="rgba(239,239,239,.35)" stroke-width=".5"/><line x1="50" y1="50" x2="13.5" y2="60.7" stroke="rgba(239,239,239,.35)" stroke-width=".5"/><line x1="50" y1="50" x2="13.5" y2="39.3" stroke="rgba(239,239,239,.35)" stroke-width=".5"/><line x1="50" y1="50" x2="25.1" y2="21.3" stroke="rgba(239,239,239,.35)" stroke-width=".5"/><line x1="50" y1="50" x2="44.6" y2="12.4" stroke="rgba(239,239,239,.35)" stroke-width=".5"/><line x1="50" y1="50" x2="65.8" y2="15.4" stroke="rgba(239,239,239,.35)" stroke-width=".5"/><line x1="50" y1="50" x2="82.0" y2="29.5" stroke="rgba(239,239,239,.35)" stroke-width=".5"/><text x="50" y="53" text-anchor="middle" font-size="7" fill="#d5c58f">V</text></svg></div><div class="tile "><div class="t-kicker">Modules</div><div class="t-title">11 modules · click for rules</div><div class="t-chips"><span class="t-chip">M0 meta</span><span class="t-chip">M1 orthography</span><span class="t-chip">M2 coinage</span><span class="t-chip">M3 symbols</span><span class="t-chip">M4 punctuation</span><span class="t-chip">M5 layout</span><span class="t-chip">M6 syntax</span><span class="t-chip">M7 rhetoric</span><span class="t-chip">M8 thinking</span><span class="t-chip">M9 silence</span><span class="t-chip">M10 time</span></div></div><div class="tile "><div class="t-kicker">Symbol events</div><div class="t-title">searchable in old sentences</div><div class="t-bars"><div><span>SEAL</span><i style="width:60%"></i></div><div><span>SERIES</span><i style="width:42%"></i></div><div><span>APOS</span><i style="width:82%"></i></div><div><span>_</span><i style="width:96%"></i></div><div><span>^</span><i style="width:28%"></i></div><div><span>&amp;</span><i style="width:50%"></i></div></div></div><div class="tile "><div class="t-kicker">Quotas</div><div class="t-title">click an era to forge</div><div class="t-list"><div>2017-10 · 8</div><div>2018-01 · 1</div><div>2020-zh · 0</div><div>2026-note · 1</div></div><div class="t-actions">Forge →</div></div><div class="tile "><div class="t-kicker">Templates</div><div class="t-title">7 house patterns</div><div class="t-list"><div>R-C1 content compound</div><div>R-C2 gerund compound</div><div>R-C3 function glue</div><div>R-C4 tail truncation</div><div>R-C5 inner cut</div><div>R-C6 one suffix</div><div>R-C7 palette</div></div></div></div>
+  <div class="detail"><div class="cell "><h4>Grammar Plate 与模块</h4>
+<p>The Grammar 把私有写作语法变成可看、可点的星盘：深色 Canvas 画布上有 M0–M10 十一个模块刻度、同心圆、中心 V 蜡封与金色符号事件射线；右侧图例给出每种事件的数量。</p>
+<ul>
+<li><b>点击模块卡</b>：下方展开该模块的 <code>rule_list</code>（规则 id / 名称 / 说明），不再是只读数字。</li>
+<li><b>M0</b> 元规则与体裁切换；<b>M1</b> 正字法与拼写；<b>M2</b> 造词（模板 + 配额）；<b>M3</b> 符号；<b>M4</b> 标点；<b>M5</b> 版式；<b>M6</b> 句法；<b>M7</b> 修辞意象；<b>M8</b> 思考方式；<b>M9</b> 克制/禁词；<b>M10</b> 年代生命周期。</li>
+<li><b>符号事件条</b>：SEAL / SERIES / TRUNCATION_APOS / UNDERSCORE / CARET / AMP。点击任意一条直接调用 <code>POST /search</code> 搜索旧句并展示结果，可再 <code>Seed 发散</code>。</li>
+<li><b>配额条</b>：按年代显示允许的造词上限；点击 <code>Forge</code> 直接跳到 Voiceprint 的 Coinage 并预设年代。</li>
+<li><b>演化年轮</b>：显示最近 12 次版本构建 / 接受提案记录。</li>
+</ul></div><div class="cell "><h4>标准模式</h4>
+<p>普通用户拆下 personal 包后，The Grammar 显示独立的 <b>Standard mode</b> 面板：0 个私有模块，改为通用模板（GEN-C1…C5、ZH-A/B）+ 从 My Library 学到的 <code>mix</code> 指纹条 + AI-tone 词汇表 + Attach 入口。这样既保留了“语法可视化”的理解入口，也不暴露个人/私有设置；个人文档仍加密留在金库，装回后重建 5 套声纹。</p></div><div class="cell "><h4>符号与语法如何进入校读</h4>
+<ul>
+<li>受保护的符号 span（下划线造词、省音撇号、脱字符、封蜡、编号标记）在校读时永远不会被规则改写或标记。</li>
+<li>符号事件计数参与 <code>coined</code> 维度（占 Voice Fit 15%）：下划线词频率、&amp;、^ 与封蜡计数。</li>
+<li>吸收笔记（The Archive → Notes &amp; Evolution）会在新造词跨 ≥2 篇出现 ≥3 次时生成 proposal；接受后进入语义库 active 并让 mix 声纹升版，可随时 rollback 到旧快照。</li>
+</ul></div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>Grammar Plate · Symbols · Quotas</div><div>v0.3.0</div><div><a href="grammar">#grammar</a></div><div>11 modules · 6 event types</div><div>Personal · Standard</div></div>
+</section>
+
+<section class="mix chapter" id="lexicon" data-cat="voice write">
+  <div class="slide-head"><div class="slide-title">07 · The Lexicon</div><div></div></div>
+  <div class="slide-head"><div class="slide-sub">My Library, your own words, and capture from anywhere · 你的词库与收集</div><div></div></div>
+  <div class="tiles"><div class="tile "><div class="t-kicker">My Library</div><div class="t-title">3+ texts to learn a voice</div><p class="t-p">添加自己的文本，加密存储；自动并入声纹、证据与 Echo 检索。</p><div class="t-actions">Add · Import .txt/.md</div></div><div class="tile "><div class="t-kicker">Auto candidates</div><div class="t-title">underscore words → candidates</div><div class="t-chips"><span class="t-chip">silver_vein</span><span class="t-chip">moon_ledger</span><span class="t-chip">candidate</span></div></div><div class="tile "><div class="t-kicker">Manual word</div><div class="t-title">add your own active word</div><div class="t-input">Add your own word or phrase…</div><div class="t-actions">Add word</div><p class="t-p">立即 active 并重算声纹。</p></div><div class="tile "><div class="t-kicker">Capture</div><div class="t-title">Services · Clipboard · Menu bar</div><div class="t-list"><div>Right-click → Services</div><div>Menu bar → Send clipboard</div><div>Paste clipboard → My Library</div></div></div><div class="tile "><div class="t-kicker">Preview & Seed</div><div class="t-title">Open / Seed 发散</div><div class="t-actions">Open in The Margin · New Studio draft · Seed 发散</div><p class="t-p">每个 active 词都可以直接当扩散种子。</p></div></div>
+  <div class="detail"><div class="cell "><h4>My Library · 你的文本</h4>
+<p>The Lexicon 管理你自己加入的文本（<code>source='user'</code>）：</p>
+<ul>
+<li><b>添加文本</b>：标题（可空）+ 正文 TextEditor → <code>Add to My Library</code>；也支持 <code>Import files (.txt/.md)</code> 多选导入，以及三种外部收集：</li>
+<li><b>三种收集</b>：任意 App 选中文字右键 → 服务 → Send to VOICEGUARD Library；点菜单栏 VOICEGUARD 图标 → Send clipboard to VOICEGUARD Library；The Lexicon 点 <code>Paste clipboard → My Library</code>（或 v8 My Library 粘贴）。收文后自动重建声纹并刷新校读。</li>
+<li><b>My texts 表</b>：显示标题 / 日期 / 语言 / 字数；每行 <code>Open</code> 可拉取正文预览（<code>GET /library/text?id=</code>），再一键 <code>Open in The Margin</code> 或 <code>New Studio draft</code>；<code>Remove</code> 移除并重算声纹。</li>
+<li>所有正文用 Fernet 加密写入 <code>doc_text</code>，不会离开这台 Mac。</li>
+</ul></div><div class="cell "><h4>语义库 · 词的主动控制</h4>
+<ul>
+<li><b>自动提取</b>：加入文本时，下划线造词（如 <code>silver_vein</code>）自动成为 <b>candidate</b>；添加带下划线词的新文本也会累积 docs 计数。</li>
+<li><b>Accept / Remove</b>：candidate 可接受为 <b>active</b>（并入声纹并升版）或移除；active 可移除并重算。</li>
+<li><b>手动加词</b>：Semantic lexicon 顶部输入框输入任何词/短语 → <code>Add word</code>（<code>POST /lexicon {action:"add"}</code>），立刻成为 active 并重算声纹。</li>
+<li><b>Seed 发散</b>：每个 active 词旁的一键把词设为 The Echo → Divergence 的种子；扩散出的新词也可以 <code>Add to lexicon (candidate)</code> 回收入库。</li>
+<li>语义库的 active 词也参与 mix 声纹 digest 与 Voiceprint drift 的 lexicon 变化记录。</li>
+</ul></div><div class="cell "><h4>普通用户怎么开始</h4>
+<p>不需要导入任何人的语料：在 The Lexicon 放 <b>3 篇以上</b>你自己的文字（短文、笔记、旧稿都可以），引擎就会在标准模式下学出唯一的 <code>mix</code> 声纹；到达 fair/good readiness 后，The Margin 开始给出 Voice fit 与 7 维雷达。没有加文本之前，校读仍能以 <code>rules-only</code> 模式给出规则批注，不会报错。</p></div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>Library · Lexicon · Capture</div><div>v0.3.0</div><div><a href="lexicon">#lexicon</a></div><div>Encrypted · Local</div><div>User texts · manual</div></div>
+</section>
+
+<section class="mix chapter" id="archive" data-cat="engine access">
+  <div class="slide-head"><div class="slide-title">08 · The Archive & Privacy</div><div></div></div>
+  <div class="slide-head"><div class="slide-sub">Whitelist, evolution, final checks, packs, export / wipe · 金库与边界</div><div></div></div>
+  <div class="tiles"><div class="tile "><div class="t-kicker">Whitelist</div><div class="t-title">This is my style</div><div class="t-chips"><span class="t-chip">不是……而是……</span><span class="t-chip">在这个……时代</span><span class="t-chip">saved phrases</span></div><p class="t-p">入册即保护，改动即重 lint。</p></div><div class="tile "><div class="t-kicker">Evolution</div><div class="t-title">Absorb → Propose → Accept / Rollback</div><div class="t-flow"><span>notes</span><b>→</b><span>≥3× / ≥2 docs</span><b>→</b><span>proposal</span><b>→</b><span>snapshot</span></div></div><div class="tile "><div class="t-kicker">Final check</div><div class="t-title">hidden chars · placeholders · secrets · links</div><div class="t-list"><div>hidden_char · U+200B</div><div>placeholder · TODO</div><div>secret · sk-…</div><div>broken_link · ……</div></div></div><div class="tile "><div class="t-kicker">Export & wipe</div><div class="t-title">JSON archive</div><div class="t-actions">Save my archive · Save & remove · Restore</div><p class="t-p">替换式恢复有二次确认。</p></div><div class="tile "><div class="t-kicker">Vault</div><div class="t-title">SQLite + Fernet</div><div class="t-chips"><span class="t-chip">meta</span><span class="t-chip">documents</span><span class="t-chip">doc_text</span><span class="t-chip">blocks</span><span class="t-chip">voiceprints</span><span class="t-chip">drafts</span><span class="t-chip">draft_revisions</span><span class="t-chip">lexicon</span><span class="t-chip">proposals</span><span class="t-chip">audit</span><span class="t-chip">fit_history</span></div></div></div>
+  <div class="detail"><div class="cell "><h4>Whitelist & Notes</h4>
+<ul>
+<li><b>Whitelist 白名单</b>：校读里点「这亦是我的笔法 → 入册」或直接在 Archive 添加短语；该短语成为保护 span，规则不再标记。支持移除与撤销，改动立即重 lint。</li>
+<li><b>Notes &amp; Evolution</b>：粘贴新笔记 → <code>POST /absorb</code> 找出跨 ≥2 篇出现 ≥3 次的新造词 → 生成 proposal；<code>Accept</code> 写入 lexicon active 并把 mix 声纹升版、写入 <code>snapshots</code> 与 <code>evolution</code>；旧快照可 <code>Rollback</code>。</li>
+<li><b>Final check</b>：<code>POST /final-check</code> 检查隐藏字符（零宽 / 方向控制符 / BOM）、占位符（TODO / TBD / lorem ipsum / 待补）、疑似密钥（常见 token 前缀 / 私钥头 / 本机配置路径）、Markdown 坏链（可传 <code>base_dir</code>）。有问题时 CLI 退出码 2。</li>
+</ul></div><div class="cell "><h4>Export & wipe · 可携带</h4>
+<ul>
+<li><b>Save my archive…</b>：导出 <code>voiceguard-export/v1</code> JSON——文档、Notion 块、草稿、草稿修订、声纹、白名单、语义库、提案、演化、收藏、快照、fit 历史。</li>
+<li><b>Save &amp; remove from this Mac</b>：先导出，再清空本机金库内容（NSAlert 二次确认）。</li>
+<li><b>Restore from archive…</b>：选择 JSON → 确认 → <code>POST /vault/import</code> 替换式恢复（文档 / 块 / 草稿 / 修订 / 白名单 / 语义库 / 提案 / 收藏 / fit 历史）并重建声纹。</li>
+<li><b>备份/恢复</b>：CLI <code>vg backup</code> / <code>vg restore --key --home</code> 支持整库加密备份与用 <code>vault.key</code> 恢复。</li>
+</ul></div><div class="cell "><h4>可拆卸功能包 · 两种模式</h4>
+<ul>
+<li><b>personal 包</b>（金库里有个人语料时默认附着，空金库默认拆下）：5 套历史声纹、私有语法 / 造词配额 / 符号事件、个人种子与吸收均只在附着时可用。</li>
+<li><b>Detach 后 → 标准模式</b>：<code>GET /voiceprint</code> 只剩 <code>mix</code>（从 My Library 学）；<code>corpus_sentences</code> 只用 <code>source='user'</code>；<code>grammar_visual</code> 返回通用模板；<code>coin</code> 走通用模板；<code>seeds</code> 从用户库句子派生。个人文档仍加密留在金库，装回即重建。</li>
+<li><b>llm 包</b>：对应模型 API 开关（默认关）。</li>
+</ul></div><div class="cell "><h4>隐私边界 · 硬规则</h4>
+<ul>
+<li><b>本地金库</b>：<code>~/.voiceguard/vault.db</code>（SQLite）+ <code>vault.key</code>（0600）；正文列 Fernet 加密；<code>meta</code> 里的模型配置与用量账本也加密。</li>
+<li><b>无遥测 / 无云端 / 无分享链接</b>；REST 只监听 127.0.0.1，CORS 仅 loopback，可选 <code>X-VG-Token</code>。</li>
+<li><b>对外产物闸门</b> <code>scripts/verify_no_personal.py</code>：扫描个人标记、禁路径、语料中文 14 字 / 英文 7 词 n-gram、token；违规 exit 2；本分发站与 v8 / brand 均通过闸门。</li>
+<li><b>模型 API 最小化</b>：默认关闭；只有点击 Judge ✦ / Model ✦ / 勾选 use Model API 才外发必要片段；Key 加密只存本机，接口只回传末 4 位；每日 token 预算本地拦截。</li>
+<li><b>App 打包</b>：内置引擎的 onefile 二进制在本机自用构建中内嵌私有语法；对外分发只发布通过闸门的目录，不发布私人语法或语料。</li>
+</ul></div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>Whitelist · Evolution · Packs · Export</div><div>v0.3.0</div><div><a href="archive">#archive</a></div><div>Local encrypted vault</div><div>No cloud · No telemetry</div></div>
+</section>
+
+<section class="mix chapter" id="model" data-cat="model engine">
+  <div class="slide-head"><div class="slide-title">09 · Model API</div><div></div></div>
+  <div class="slide-head"><div class="slide-sub">Optional semantic layer & studio — off by default · 可选模型能力</div><div></div></div>
+  <div class="tiles"><div class="tile "><div class="t-kicker">Providers</div><div class="t-title">OpenAI-compatible · Anthropic</div><div class="t-chips"><span class="t-chip">openai</span><span class="t-chip">deepseek</span><span class="t-chip">ollama</span><span class="t-chip">anthropic</span></div><p class="t-p">Base URL 可改，兼容任意 OpenAI 格式端点。</p></div><div class="tile "><div class="t-kicker">Judge ✦</div><div class="t-title">Minimal snippet ≤ 1200 chars</div><div class="t-quote">verdict: review · confidence .82<span>+ semantic note · dismiss note</span></div></div><div class="tile "><div class="t-kicker">Model ✦</div><div class="t-title">Transforms</div><div class="t-chips"><span class="t-chip">Rewrite</span><span class="t-chip">Expand</span><span class="t-chip">Compress</span><span class="t-chip">Reorganise</span><span class="t-chip">Titles</span></div><p class="t-p">带 ✦ model 标记，候选不覆盖原文。</p></div><div class="tile "><div class="t-kicker">Divergence</div><div class="t-title">temperature = 0.35 + 0.75 × leap</div><div class="t-range"><i style="width:60%"></i></div><p class="t-p">leap 0 → 0.35 · leap 1 → 1.10</p></div><div class="tile "><div class="t-kicker">Usage & budget</div><div class="t-title">Daily token limit 80,000</div><div class="t-kv"><span>calls</span><b>1</b><span>total tokens</span><b>23</b><span>limit</span><b>80,000</b></div><div class="t-actions">Save · Test · Reset usage</div></div></div>
+  <div class="detail"><div class="cell "><h4>接入方式</h4>
+<p>在 <b>The Archive → Packs & Model</b>（v8：⌘K → Feature packs &amp; Model API）配置：</p>
+<ul>
+<li><b>provider</b>：<code>openai</code>（任意 OpenAI 兼容接口）、<code>deepseek</code>、<code>anthropic</code>、<code>ollama</code>；</li>
+<li><b>base_url</b>、<b>model</b>、<b>api_key</b>、<b>enabled</b>、<b>temperature</b>、<b>max_tokens</b>、<b>timeout</b>、<b>daily_token_limit</b>；</li>
+<li><b>Save settings</b> / <b>Test connection</b>（只发一条 “ok” 探针）。Key 加密存入 vault <code>meta.llm_config</code>，任何接口都不返回 Key，只显示 <code>key saved ••••末 4 位</code>。</li>
+<li>OpenAI 侧走 <code>/chat/completions</code>（json_mode 时带 response_format）；Anthropic 走 <code>/messages</code> + <code>x-api-key</code> + <code>anthropic-version: 2023-06-01</code>。</li>
+<li>已实测：DeepSeek <code>deepseek-chat</code> 真实调用成功（连通、Judge、五种 Model 变换、LLM 扩散）；Anthropic 仅本地 mock 验证协议。</li>
+</ul></div><div class="cell "><h4>三处使用点</h4>
+<ul>
+<li><b>The Margin → Judge ✦</b>：只发送规则命中的句子（去重，上限约 1200 字）+ 规则 finding 摘要 + 声纹维度；返回 <code>overall{verdict, confidence, note}</code>、最多 3 条 <code>additional</code> 语义批注（span 必须是原文精确子串）、<code>dismiss</code> 对规则 finding 的备注。<b>不覆盖规则结论</b>；与规则 span 重叠的补充会被去重；失败自动降级为普通规则结果。</li>
+<li><b>The Studio → Model ✦</b>：Rewrite / Expand / Compress / Reorganise / Titles；系统提示写入你的度量风格摘要（个人模式）并禁止套话；失败时返回本地 unflatten fallback。</li>
+<li><b>Divergence → use Model API</b>：在本地候选之外追加模型 JSON 候选（words / sentences / viewpoints / associations），带 <code>source:"llm"</code>；温度随 Leap 升高。</li>
+</ul></div><div class="cell "><h4>用量账本 & 每日预算</h4>
+<ul>
+<li>每次调用按 <code>kind</code>（<code>test</code> / <code>judge</code> / <code>transform:rewrite|titles|…</code> / <code>diffuse</code>）记入本地加密账本（保留 30 天 / 最近 300 条）：calls、ok / failed、prompt / completion / total tokens、耗时信息、错误摘要。</li>
+<li><b>GET /llm/usage</b> 返回今日 calls / tokens / 上限 / 是否触顶 / recent；<b>POST /llm/usage {action:"reset"}</b> 清零并写 audit。</li>
+<li>当今日已用 tokens ≥ <code>daily_token_limit</code>（默认 80,000；0 = 不限）时，<code>chat</code> 在发网络请求前直接返回 <code>code:"llm_budget_exceeded"</code>，不会偷偷继续扣费。</li>
+<li>App 与 v8 的 Packs &amp; Model 面板都显示今日 calls / tokens / limit（触顶高亮），可改上限、Save、Reset usage；模型启用时 Divergence 自动勾选 use Model API。</li>
+</ul></div><div class="cell "><h4>失败与安全</h4>
+<ul>
+<li>请求失败（HTTP 错误 / 网络 / 非 JSON）都会记录失败并返回明确 error/code；调用方继续走本地逻辑，不阻塞校读或草稿编辑。</li>
+<li>macOS python.org Python 3.13 默认 CA 路径可能不存在；<code>vg/llm.py</code> 按 <code>SSL_CERT_FILE → /etc/ssl/cert.pem → certifi → 默认</code> 选择存在的 CA bundle，修复经系统代理时的证书链错误。</li>
+<li><code>vg/llm.py</code> 是 <code>vg/</code> 中唯一出网模块；E-13 断言禁用 socket 时核心功能照常可用、默认关闭时 chat 不发请求。</li>
+</ul></div><div class="cell wide"><h4>配置示例与调用契约</h4>
+<p><b>POST /llm/config</b> 保存以下字段（省略字段保留默认值）；<code>GET /llm/config</code> 只回传 <code>has_key</code> 与末 4 位，绝不回传 Key：</p>
+<pre>{
+  "enabled": true,
+  "provider": "deepseek",
+  "base_url": "https://api.deepseek.com/v1",
+  "model": "deepseek-chat",
+  "api_key": "&lt;your-key&gt;",
+  "temperature": 0.4,
+  "max_tokens": 900,
+  "timeout": 45,
+  "judge": false,
+  "use_for_divergence": true,
+  "daily_token_limit": 80000
+}</pre>
+<ul>
+<li><b>Provider 默认值</b>：openai → https://api.openai.com/v1 · gpt-4o-mini；deepseek → https://api.deepseek.com/v1 · deepseek-chat；anthropic → https://api.anthropic.com/v1；ollama → http://127.0.0.1:11434/v1。base_url / model 为空时取默认。</li>
+<li><b>temperature 默认 0.4</b>（Judge 用更低温；扩散按 <code>0.35 + 0.75 × leap</code> 覆盖）；max_tokens 默认 900；timeout 45 s。</li>
+<li><b>请求格式</b>：OpenAI 兼容 <code>POST {base_url}/chat/completions</code>（json_mode 可带 <code>response_format</code>）；Anthropic <code>POST {base_url}/messages</code> + <code>x-api-key</code> + <code>anthropic-version: 2023-06-01</code>。</li>
+<li><b>返回解析</b>：<code>parse_json()</code> 容忍 ```json 代码围栏与前后解释文字，提取第一个 JSON 对象；解析失败或 HTTP 错误转为明确 error/code，调用方回退到本地结果。</li>
+<li><b>用量字段</b>：response.usage（prompt / completion / total tokens）；Anthropic 的 input / output tokens 会映射为同一口径。</li>
+</ul></div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>Judge · Transforms · Diffusion · Budget</div><div>v0.3.0</div><div><a href="model">#model</a></div><div>Minimal snippet · encrypted key</div><div>Opt-in · Off default</div></div>
+</section>
+
+<section class="mix chapter" id="engine" data-cat="engine">
+  <div class="slide-head"><div class="slide-title">10 · The Engine & Interfaces</div><div></div></div>
+  <div class="slide-head"><div class="slide-sub">Python core, REST, CLI, MCP and the bundled binary · 引擎与接口</div><div></div></div>
+  <div class="tiles"><div class="tile "><div class="t-kicker">Modules</div><div class="t-title">Python stdlib core</div><div class="t-list"><div>vault.py · SQLite + Fernet</div><div>corpus.py · ingest / census</div><div>metrics.py · K1 / K2 / shift</div><div>retrieval.py · BM25 hybrid</div><div>engine.py · lint / mirror / CRUD</div><div>packs.py · llm.py · workbench.py · diffuse.py</div><div>interfaces.py · REST / MCP / CLI</div></div></div><div class="tile "><div class="t-kicker">REST</div><div class="t-title">127.0.0.1:17650</div><div class="t-big">46<span> endpoints</span></div><p class="t-p">loopback CORS · optional X-VG-Token · ThreadingHTTPServer</p></div><div class="tile "><div class="t-kicker">CLI</div><div class="t-title">scripts/vg</div><div class="t-chips"><span class="t-chip">init</span><span class="t-chip">ingest</span><span class="t-chip">lint</span><span class="t-chip">mirror</span><span class="t-chip">diffuse</span><span class="t-chip">organize</span><span class="t-chip">transform</span><span class="t-chip">search</span><span class="t-chip">packs</span><span class="t-chip">llm</span><span class="t-chip">card</span><span class="t-chip">evolve</span><span class="t-chip">serve</span><span class="t-chip">mcp</span></div></div><div class="tile "><div class="t-kicker">MCP</div><div class="t-title">12 tools over stdio</div><div class="t-chips"><span class="t-chip">vg_check_voice</span><span class="t-chip">vg_explain</span><span class="t-chip">vg_get_voiceprint</span><span class="t-chip">vg_search_precedent</span><span class="t-chip">vg_get_seeds</span><span class="t-chip">vg_flatten</span><span class="t-chip">vg_final_check</span><span class="t-chip">vg_organize</span><span class="t-chip">vg_transform</span><span class="t-chip">vg_diffuse</span><span class="t-chip">vg_search</span><span class="t-chip">vg_packs</span></div></div><div class="tile "><div class="t-kicker">Bundle</div><div class="t-title">vg-engine onefile · ~12 MB</div><p class="t-p">Python 3.13 运行时 + cryptography + PyYAML，内置进 macOS App；支持 --port / --mcp / --ingest / --print-voiceprints / --census / --version。</p></div></div>
+  <div class="detail"><div class="cell "><h4>模块与数据</h4>
+<ul>
+<li><b>vault.py</b>：SQLite + Fernet；表：<code>meta</code>、<code>documents</code>、<code>doc_text</code>、<code>blocks</code>、<code>voiceprints</code>、<code>voiceprint_history</code>、<code>snapshots</code>、<code>whitelist</code>、<code>lexicon</code>、<code>proposals</code>、<code>audit</code>、<code>evolution</code>、<code>wishlist</code>、<code>drafts</code>、<code>draft_revisions</code>、<code>fit_history</code>；备份覆盖全部表。</li>
+<li><b>corpus.py</b>：ingest（manifest + 文本 + Notion 块）、去重 / 损坏判定、census、docs。</li>
+<li><b>metrics.py</b>：K1 度量、K2 profile（mean/std/p10/p90）、similarity_scores、shift。</li>
+<li><b>retrieval.py</b>：BM25 + trigram + substring 的本地索引。</li>
+<li><b>engine.py</b>：lint / flatten / final_check / seeds / coin / evolution / card / library / grammar_visual / fingerprint / drafts / weekly / diff / export / import / search_sentences。</li>
+<li><b>packs.py / llm.py / workbench.py / diffuse.py</b>：功能包、模型层、工作台与修订、扩散。</li>
+<li><b>interfaces.py</b>：REST（ThreadingHTTPServer）、MCP stdio JSON-RPC、CLI argparse。</li>
+</ul></div><div class="cell "><h4>CLI 与 MCP</h4>
+<p><b>CLI</b>（<code>python3 scripts/vg …</code> 或内置 <code>vg-engine</code>）：<code>init</code> · <code>ingest</code> · <code>census</code> · <code>print</code> · <code>lint</code> · <code>final-check</code> · <code>card</code> · <code>grammar</code> · <code>evolve</code> · <code>absorb</code> · <code>seeds</code> · <code>whitelist</code> · <code>forget</code> · <code>backup</code> · <code>restore</code> · <code>organize</code> · <code>transform</code> · <code>diffuse</code> · <code>search</code> · <code>packs</code> · <code>llm</code> · <code>mcp</code> · <code>serve</code>。</p>
+<p><b>12 个 MCP 工具</b>：vg_check_voice · vg_explain · vg_get_voiceprint · vg_search_precedent · vg_get_seeds · vg_flatten · vg_final_check · vg_organize · vg_transform · vg_diffuse · vg_search · vg_packs。</p>
+<p><b>内置 vg-engine 模式</b>：<code>--port N [--token]</code>、<code>--mcp</code>、<code>--ingest &lt;corpus dir&gt;</code>、<code>--print-voiceprints</code>、<code>--census</code>、<code>--version</code>。</p></div><div class="cell "><h4>测试与构建</h4>
+<ul>
+<li><b>verify_engine.py</b>：27 PASS（E-01…E-27，含 mock OpenAI 兼容与 Anthropic、功能包装卸、用量预算、两稿对比等）。</li>
+<li><b>verify_live_ui.py</b>：119 PASS（v8 原型 ↔ REST 端到端，无头 Chrome；需本地 8161 静态服务 + 临时引擎）。</li>
+<li><b>verify_app_bundle.py</b>：42 PASS（把 .app 拷到临时目录，用副本自带 vg-engine 跑完整回归 + MCP + 检查 bundle 无内容图片）。</li>
+<li><b>verify_no_personal.py</b>：隐私闸门自检 + 对外分发目录扫描 PASS。</li>
+<li><b>构建</b>：<code>scripts/build_engine_bin.sh</code>（PyInstaller onefile）→ <code>scripts/build_macos.sh</code>（swiftc + 拷资源 + ad-hoc 签名 + lsregister / Dock 刷新）。</li>
+</ul></div><div class="cell full"><h4>完整 REST 端点表</h4><div class="tbl-wrap"><table class="ep"><thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead><tbody><tr><td><code>GET</code></td><td><code>/health</code></td><td>健康检查 {ok, version, vault}（唯一不校验 token）</td></tr><tr><td><code>GET</code></td><td><code>/voiceprint</code></td><td>variant 摘要（version / digest / readiness / docs / units）</td></tr><tr><td><code>GET</code></td><td><code>/fingerprint?variant=</code></td><td>按组返回 K2 度量 p10/mean/p90（约 29 条）</td></tr><tr><td><code>GET</code></td><td><code>/voiceprint/diff?variant=</code></td><td>最近两版声纹漂移（metrics / lexicon / docs / readiness）</td></tr><tr><td><code>POST</code></td><td><code>/lint {text, voice, era?, options?}</code></td><td>校读：voice_fit · 7 维 dimensions · findings · drivers · summary；可选 use_llm</td></tr><tr><td><code>POST</code></td><td><code>/mirror {text}</code></td><td>抹平镜：flattened · changes · shift · natural_range</td></tr><tr><td><code>POST</code></td><td><code>/final-check {text, base_dir?}</code></td><td>隐藏字符 / 占位符 / 密钥 / 坏链</td></tr><tr><td><code>POST</code></td><td><code>/precedent/search {query, limit}</code></td><td>旧句混合检索</td></tr><tr><td><code>POST</code></td><td><code>/search {query, scope?, limit?}</code></td><td>统一搜索 sentences / drafts / library / all</td></tr><tr><td><code>POST</code></td><td><code>/explain {sentence}</code></td><td>句级规则命中 + 最近旧句</td></tr><tr><td><code>POST</code></td><td><code>/workbench/organize {text, options?}</code></td><td>整理：排版 / 标点 / 分段 / 大纲 / 重复句 / dedupe</td></tr><tr><td><code>POST</code></td><td><code>/workbench/transform {text, mode, voice?, options?}</code></td><td>变换：本地 unflatten/tighten/paragraph/punctuate 或模型 rewrite/expand/compress/reorganize/titles</td></tr><tr><td><code>POST</code></td><td><code>/diffuse {seed, kinds?, n?, leap?, batch?, exclude?, use_llm?}</code></td><td>扩散：words / sentences / viewpoints / associations + echoes</td></tr><tr><td><code>POST</code></td><td><code>/grammar/coin {era, topic?, n?, leap?, batch?, exclude?}</code></td><td>造词候选（配额 / 通用模板）</td></tr><tr><td><code>GET</code></td><td><code>/tone</code></td><td>AI-tone 规则词汇表（21 条，带中文语调）</td></tr><tr><td><code>GET</code></td><td><code>/grammar</code></td><td>语法可视化数据：模块 + rule_list / 符号事件 / 模板 / 配额 / 语义库 / 演化</td></tr><tr><td><code>GET</code></td><td><code>/seeds</code></td><td>旧句种子（个人：Notion 笔记；标准：My Library）</td></tr><tr><td><code>GET</code></td><td><code>/library</code></td><td>My Library 文档 + 语义库 active/candidates + proposals</td></tr><tr><td><code>GET</code></td><td><code>/library/text?id=</code></td><td>读取 My Library 单篇明文（本机解密）</td></tr><tr><td><code>POST</code></td><td><code>/library/add {title, text}</code></td><td>加入 My Library，自动提取候选并重建声纹</td></tr><tr><td><code>POST</code></td><td><code>/library/remove {id}</code></td><td>移除 My Library 文档并重建声纹</td></tr><tr><td><code>POST</code></td><td><code>/lexicon {word, action}</code></td><td>accept / remove / candidate / add（手动 active）</td></tr><tr><td><code>GET/POST</code></td><td><code>/drafts</code></td><td>草稿列表</td></tr><tr><td><code>POST</code></td><td><code>/drafts/save {id?, title, text, voice}</code></td><td>新建 / 更新草稿；更新时旧版入修订</td></tr><tr><td><code>POST</code></td><td><code>/drafts/delete {id}</code></td><td>删除草稿及其修订</td></tr><tr><td><code>GET/POST</code></td><td><code>/drafts/revisions {id}</code></td><td>修订列表</td></tr><tr><td><code>POST</code></td><td><code>/drafts/restore {id, rev_id}</code></td><td>恢复修订（先快照当前）</td></tr><tr><td><code>POST</code></td><td><code>/drafts/compare {id, rev_id, voice?}</code></td><td>当前稿 vs 修订：diff / fit / sample</td></tr><tr><td><code>POST</code></td><td><code>/drafts/compare_pairs {a, b, voice?}</code></td><td>任意两篇草稿 A→B 对比</td></tr><tr><td><code>GET/POST</code></td><td><code>/whitelist</code></td><td>白名单列表 / 添加</td></tr><tr><td><code>POST</code></td><td><code>/whitelist/remove {phrase}</code></td><td>移除白名单短语</td></tr><tr><td><code>GET</code></td><td><code>/census</code></td><td>语料 census（documents / chars / Notion blocks / dates）</td></tr><tr><td><code>POST</code></td><td><code>/absorb {notes}</code></td><td>吸收笔记 → 生成 lexicon proposals</td></tr><tr><td><code>GET</code></td><td><code>/evolve</code></td><td>proposals + snapshots + mix version</td></tr><tr><td><code>POST</code></td><td><code>/evolve/accept {id}</code></td><td>接受提案 → active 语义库 + 声纹升版</td></tr><tr><td><code>POST</code></td><td><code>/evolve/rollback {version, variant?}</code></td><td>回滚声纹快照</td></tr><tr><td><code>POST</code></td><td><code>/card {format, variant, include_whitelist?}</code></td><td>Voice Card：json / md / skill / prompt</td></tr><tr><td><code>GET</code></td><td><code>/history?days=</code></td><td>长期 fit 历史</td></tr><tr><td><code>GET/POST</code></td><td><code>/report/weekly {days?}</code></td><td>周报汇总（草稿 fit / 命中 / 语调 + 历史统计）</td></tr><tr><td><code>POST</code></td><td><code>/vault/extract {forget?}</code></td><td>导出全部 JSON；forget=true 清除本机内容</td></tr><tr><td><code>POST</code></td><td><code>/vault/import {export}</code></td><td>从 voiceguard-export/v1 替换式恢复并重建声纹</td></tr><tr><td><code>GET/POST</code></td><td><code>/wishlist {item, on?}</code></td><td>收藏列表 / 设置</td></tr><tr><td><code>GET/POST</code></td><td><code>/packs {id, enabled?}</code></td><td>功能包状态 / 切换（personal、llm）</td></tr><tr><td><code>GET/POST</code></td><td><code>/llm/config</code></td><td>模型配置（不回传 key）</td></tr><tr><td><code>POST</code></td><td><code>/llm/test</code></td><td>极短连通性探测（计入用量账本）</td></tr><tr><td><code>GET/POST</code></td><td><code>/llm/usage {action?}</code></td><td>今日用量 / 每日上限；action=reset 清零</td></tr></tbody></table></div></div><div class="cell full"><h4>接口示例</h4>
+<p><b>启动引擎</b>（或由 App 自动拉起）：<code>scripts/vg serve --port 17650</code>；若配置了 token，在请求头加 <code>X-VG-Token</code>。</p>
+<pre># 校读（voice 默认 mix；如用 cipher 则传 "cipher"）
+curl -s http://127.0.0.1:17650/lint -H 'Content-Type: application/json' \
+  -d '{"text":"然而，在这个信息爆炸的时代，我们不仅提升了效率，更彰显了深度。","voice":"mix"}'
+
+# 扩散：Leap 0.7，换一批时带上已排除的候选
+curl -s http://127.0.0.1:17650/diffuse -H 'Content-Type: application/json' \
+  -d '{"seed":"慢","kinds":["words","sentences","viewpoints","associations"],"leap":0.7,"batch":1,"n":3}'
+
+# 模型配置（不会回传 key） / 探活 / 今日用量
+curl -s http://127.0.0.1:17650/llm/config
+curl -s -X POST http://127.0.0.1:17650/llm/test
+curl -s http://127.0.0.1:17650/llm/usage
+
+# 功能包：拆下 personal → 标准模式
+curl -s -X POST http://127.0.0.1:17650/packs -H 'Content-Type: application/json' \
+  -d '{"id":"personal","enabled":false}'</pre>
+<p><b>MCP</b>：<code>scripts/vg mcp</code> 或 <code>vg-engine --mcp</code>，标准输入输出 JSON-RPC，列出 12 个 <code>vg_*</code> 工具，可接入任何 MCP host。<b>隐私</b>：只绑定 127.0.0.1，不提供公网监听参数。</p></div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>REST · CLI · MCP · Bundle</div><div>v0.3.0</div><div><a href="engine">#engine</a></div><div>27 / 119 / 42 tests</div><div>Localhost only</div></div>
+</section>
+
+<section class="mix chapter" id="guide" data-cat="guide access">
+  <div class="slide-head"><div class="slide-title">11 · How To Use</div><div></div></div>
+  <div class="slide-head"><div class="slide-sub">A reading order for the whole product · 使用说明</div><div></div></div>
+  <div class="tiles"><div class="tile "><div class="t-kicker">1 · 2 · 3</div><div class="t-title">Start here</div><div class="t-list"><div>① The Lexicon → add 3+ texts</div><div>② The Margin → write &amp; get notes</div><div>③ The Studio → organise / transform</div><div>④ The Echo → Divergence</div></div></div><div class="tile "><div class="t-kicker">Standard mode</div><div class="t-title">For everyone</div><p class="t-p">拆下 personal 包：通用规则 + 用你自己的 My Library 学声纹，不需要任何私有设置。空金库默认即标准模式。</p></div><div class="tile "><div class="t-kicker">Leap</div><div class="t-title">0 — 1</div><div class="t-range"><i style="width:50%"></i></div><div class="t-list"><div>0–0.34 safe</div><div>0.34–0.67 medium</div><div>0.67–1 wild</div></div></div><div class="tile "><div class="t-kicker">⌘K</div><div class="t-title">Palette + search</div><div class="t-input">旧句 / 草稿 / My Library…</div><p class="t-p">输入 ≥2 字自动搜索；↑↓ 选择，⏎ 运行，esc 关闭。</p></div><div class="tile "><div class="t-kicker">Shortcuts</div><div class="t-title">⌘1–8 · ⌘S</div><div class="t-list"><div>⌘K 快速跳转与搜索</div><div>⌘1…⌘8 切换八个分区</div><div>⌘S 保存草稿 / 存入 Studio</div></div></div></div>
+  <div class="detail"><div class="cell "><h4>五分钟上手</h4>
+<ol>
+<li><b>学声纹</b>：打开 The Lexicon，在「Add your own text」粘贴 3 篇以上你以前写的东西（或 Import files / 用 Services、菜单栏、剪贴板收集）。标准模式只需要你的文本；个人模式已有语料时默认 5 套历史声纹可用。</li>
+<li><b>写与校读</b>：到 The Margin 写草稿，停 450 ms 自动校读。右侧每条批注看语调、理由、命中、证据；有小笺时 Adopt / Skip；Explain 看规则与旧句；This is my style → whitelist 以后不再告警。点 <b>Judge ✦</b> 可额外跑语义评委（需模型）。</li>
+<li><b>整理与变换</b>：到 The Studio 写长稿；Workbench 用 Organise 整理、Unflatten 去套话、Tighten 收紧、Paragraph 分段、Punctuate 标点；开启模型后可用 Rewrite / Expand / Compress / Reorganise / Titles。候选只在点 Use candidate 后才写回。Revisions 可 Compare / Restore；Compare drafts 可对任意两稿 A→B 对比。</li>
+<li><b>换词、换设想、换观点、换联想</b>：到 The Echo → Divergence 输入种子；调 Leap 改变跳跃度；点 Generate 或 Shuffle ↻ 换一批；每条点 ↻ Swap 换一个。候选可 Copy、进语义库候选、送入 Margin 或新建 Studio 草稿。</li>
+</ol></div><div class="cell "><h4>每个分区做什么</h4>
+<ul>
+<li><b>01 The Margin</b>：校读台；只标不改；Adopt / Skip / Explain / 入册 / Judge ✦ / drift drivers / 旧句回声。</li>
+<li><b>02 The Flattening Mirror</b>：把文字抹平成模板腔并对照词级 diff，校准 shift。</li>
+<li><b>03 The Studio</b>：草稿库 + Workbench + Revisions + Compare drafts。</li>
+<li><b>04 The Voiceprint</b>：吻合度、7 维雷达、趋势、漂移、Voice Card、Coinage（Leap + Shuffle）、周报与 PDF。</li>
+<li><b>05 The Grammar</b>：文法星盘；点模块看规则、点符号条搜旧句、点配额 Forge。</li>
+<li><b>06 The Lexicon</b>：添加 / 导入文本、手动加词、接受候选、Seed 发散、Open 预览送 Margin/Studio。</li>
+<li><b>07 The Echo</b>：旧句检索、Seeds、Divergence（换词/换设想/换观点/换联想）。</li>
+<li><b>08 The Archive</b>：White List、Notes &amp; Evolution、Final check、Packs &amp; Model、Export &amp; wipe。</li>
+</ul></div><div class="cell "><h4>常见问题</h4>
+<ul>
+<li><b>为什么吻合度显示 — 或批注很少？</b> 稿件 &lt; 80 字或声纹 readiness 不足会 abstain（先写满再校读）；标准模式还没有声纹时显示 rules-only 规则批注，先加 3 篇以上文本即可。</li>
+<li><b>为什么某条被标「先例豁免」？</b> 你自己过去写过同样句式（命中 ≥2 或高度相似），引擎认定这是你的合法风格，不告警。</li>
+<li><b>为什么 Judge ✦ / Model ✦ 没反应？</b> 模型 API 默认关闭；到 The Archive → Packs &amp; Model 配置并开启，Test connection 通过后再用；也可检查今日 token 是否触顶。</li>
+<li><b>想给普通用户用、不带个人功能？</b> 在 Packs &amp; Model 点 personal 包的 Detach 即进入标准模式；对方在空 vault 上默认就是标准模式。</li>
+<li><b>如何加自己的词？</b> The Lexicon → Semantic lexicon 输入框 Add word（active）；候选可 Accept / Remove；点 Seed 发散可拿它当扩散种子。</li>
+<li><b>换了词想找回来？</b> The Studio → Revisions 看历史版本、Compare 或 Restore（恢复前当前稿会再存一版）。</li>
+<li><b>名字里 voice 是语音吗？</b> 不是。这里的 voice 指“作者的声音 / 文风”（writer's voice），产品不处理语音识别或语音合成。</li>
+</ul></div><div class="cell full"><h4>四种常见工作流</h4>
+<div class="list">
+<div><b>A · 新用户从零开始（标准模式）</b>：The Lexicon 加 3+ 篇旧文 → Voiceprint 看 readiness 变为 fair/good → The Margin 写新稿校读 → 把想保留的句式入册白名单 → 用够了再考虑开启模型 API。</div>
+<div><b>B · 改一篇长稿</b>：The Studio 新建 / 粘贴长稿 → Workbench 依次 Organise → Unflatten → Tighten → Paragraph（每次先看候选与 fit 变化，再 Use candidate）→ Revisions 对比历史 → Compare drafts 与上一版比较。</div>
+<div><b>C · 找新角度 / 卡住时</b>：The Echo 输入种子 → Leap 调到 0.5–0.8 → Generate → 不满意的条目逐一 ↻ Swap，或整批 Shuffle ↻ → 看 Echoes 旧句锚点 → 把可用的词加为 lexicon 候选，句 / 观点 / 联想送 Margin 或新草稿。</div>
+<div><b>D · 校准与自检</b>：把一段文字送 The Flattening Mirror 看模板腔如何被抽出与 shift → 用 Final check 查隐藏字符 / 占位符 / 密钥 / 坏链 → 导出 archive 备份后再试用 Save &amp; remove 或在另一台 Mac restore。</div>
+</div></div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>Quickstart · Surfaces · FAQ</div><div>v0.3.0</div><div><a href="guide">#guide</a></div><div>5 min onboarding</div><div>Personal · Standard</div></div>
+</section>
+
+<section class="mix chapter" id="access" data-cat="access guide">
+  <div class="slide-head"><div class="slide-title">12 · Distribution & Access</div><div></div></div>
+  <div class="slide-head"><div class="slide-sub">Where to open it, what is honest about availability, and known boundaries · 分发与边界</div><div></div></div>
+  <div class="tiles"><div class="tile "><div class="t-kicker">Web preview</div><div class="t-title">v8 prototype</div><p class="t-p">单文件 HTML + 资产；无引擎时展示内置样例，连上本机 17650 即可实时校读。</p><div class="t-actions">Open /demo/ →</div></div><div class="tile "><div class="t-kicker">macOS App</div><div class="t-title">v0.3.0 · build 12</div><div class="t-list"><div>macOS 14+ · arm64</div><div>内置 vg-engine 0.3.0</div><div>app 内零图片资源</div><div>ad-hoc 签名，未公证</div></div></div><div class="tile "><div class="t-kicker">CEVTUOGRND</div><div class="t-title">apps.cevtuogrnd.com</div><p class="t-p">项目详情页 /p/voiceguard.html 与镜像 /voiceguard/。</p><div class="t-actions">Open project page ↗</div></div><div class="tile "><div class="t-kicker">History</div><div class="t-title">续5 → 续20</div><div class="t-chips"><span class="t-chip">logo</span><span class="t-chip">v8</span><span class="t-chip">App 8 tabs</span><span class="t-chip">Voice Card</span><span class="t-chip">PDF</span><span class="t-chip">drift</span><span class="t-chip">⌘K</span><span class="t-chip">Workbench</span><span class="t-chip">Divergence</span><span class="t-chip">Model API</span><span class="t-chip">Leap</span><span class="t-chip">Usage budget</span><span class="t-chip">Compare drafts</span></div></div><div class="tile "><div class="t-kicker">Boundaries</div><div class="t-title">Known limits</div><div class="t-list"><div>No sentence embeddings</div><div>v8 not Next.js yet</div><div>Not notarized</div><div>Anthropic real-key untested</div><div>No browser extension</div></div></div></div>
+  <div class="detail"><div class="cell "><h4>获取方式（如实说明）</h4>
+<ul>
+<li><b>Web 原型 / 预览</b>：本页右上 <code>Web</code> 或 <a href="demo/">/demo/</a> 可直接打开 v8（极简单页 + ⌘K sheets）。它默认指向本机 <code>127.0.0.1:17650</code> 引擎；没有本地引擎时展示内置样例并在 1.6 s 后显示离线提示，不会上传任何内容。</li>
+<li><b>macOS App v0.3.0</b>：本地构建的自用版本（macOS 14+，arm64，build 12，内置约 12 MB 的 onefile <code>vg-engine</code>）。<b>当前未提供公开签名 / 公证安装包</b>——按项目分发策略，不含私有语法/个人设置的 App 构建与公证尚未对外发布；请勿把本地自用构建当作公开安装包。</li>
+<li><b>站点镜像</b>：<code>voiceguard.cevtuo.com</code>（本页）与 <code>apps.cevtuogrnd.com/voiceguard/</code>；CEVTUOGRND 项目页：<code>apps.cevtuogrnd.com/p/voiceguard.html</code>。</li>
+<li><b>源码与更新</b>：GitHub <a href="https://github.com/cevtuocjw" target="_blank" rel="noopener">github.com/cevtuocjw</a>；本页版本 v0.3.0（2026-12-21）。</li>
+</ul></div><div class="cell "><h4>版本与迭代摘要</h4>
+<ul>
+<li><b>续5–10</b>：本地引擎、声纹、校读、抹平镜、Voice Card、语义库、语法可视化、雷达与指纹条。</li>
+<li><b>续11–15</b>：App 扩展为 8 分区；草稿库、周报、长期历史、语音版面归档恢复、声纹漂移、⌘K、Services 收文、Dock 图标。</li>
+<li><b>续16</b>：引擎 v0.3.0——工作台、扩散（词/句/观点）、可选模型 API、可拆卸个人/标准模式、混合检索、草稿修订；v8 四个新 sheets。</li>
+<li><b>续17</b>：VOICE 四区全面可交互（Leap、Shuffle、每条 Swap、联想、模块规则、符号搜索、手动词、打开库文本、Use in Margin）；中文使用说明。</li>
+<li><b>续18</b>：真实 DeepSeek API 实测；TLS CA 路径修复；语义批注去重；自动勾选 use Model API。</li>
+<li><b>续19</b>：模型用量账本 + 每日 80k token 预算 + Reset；App ⌘K 全库检索。</li>
+<li><b>续20</b>：任意两稿对比；菜单栏 / 剪贴板收文。</li>
+<li><b>续21</b>：全站统一为 macOS Dropover 式图标；本分发页 <code>voiceguard.cevtuo.com</code> 与 apps.cevtuogrnd.com 接入。</li>
+</ul></div><div class="cell "><h4>已知边界与技术债</h4>
+<ul>
+<li><b>检索</b>：BM25 + trigram 混合，没有句向量 / embedding 语义重排。</li>
+<li><b>模型</b>：DeepSeek 真实 Key 已验证；Anthropic 仅 mock 协议验证；有每日 token 上限但尚未做费用估算（美元）提示。</li>
+<li><b>前端</b>：v8 是单文件原型，不是 Next.js / 无构建链；390 宽移动端细节未逐屏回归。</li>
+<li><b>素材</b>：v8 的参考图来自公开摄影作品（页脚保留署名）；未替换为实拍素材。</li>
+<li><b>App 分发</b>：无沙盒、无公证、无自动更新；本地自用构建不对外分发。</li>
+<li><b>收集</b>：已有 Services / 剪贴板 / 菜单栏；浏览器插件尚未实现。</li>
+<li><b>历史文档</b>：阅读站与内部 docs 含私有细节，仅本机自用，不随本页发布。</li>
+</ul></div><div class="cell "><h4>版权与声明</h4>
+<p>VOICEGUARD（语感守卫）· © 2026 CEVTUO。页面版式参考 <a href="https://www.martinfoucaut.com/" target="_blank" rel="noopener">martinfoucaut.com</a> 的索引网格语法重新实现；页面文字、图标与视觉均属本项目。本页不含任何个人语料、私有语法或 API Key；所有示例为构造样例。</p></div><div class="cell full"><h4>本页 12 章导览</h4>
+<div class="list">
+<div><a href="#margin"><b>01 · The Margin</b></a> — 校读台：只标不改、先例豁免、短语小笺、语调标签、0–100 打分、快捷键与联动。</div>
+<div><a href="#mirror"><b>02 · The Flattening Mirror</b></a> — 抹平镜：模板腔算子、shift、词级 diff、自然区间与回归测试。</div>
+<div><a href="#studio"><b>03 · The Studio</b></a> — 草稿库、Workbench 本地 / 模型模式、40 版修订与两稿对比。</div>
+<div><a href="#echo"><b>04 · The Echo &amp; Divergence</b></a> — 混合检索、种子、四类扩散、Leap 分档、Shuffle 与 Swap。</div>
+<div><a href="#voiceprint"><b>05 · The Voiceprint</b></a> — 31 项度量、7 维 Voice Fit、5+1 声纹、趋势 / 漂移、Voice Card、周报。</div>
+<div><a href="#grammar"><b>06 · The Grammar</b></a> — 文法星盘、11 模块规则、符号搜索、配额 Forge、标准模式面板。</div>
+<div><a href="#lexicon"><b>07 · The Lexicon</b></a> — My Library、自动候选、手动 active 词、Seed 发散、Services / 菜单栏 / 剪贴板收集。</div>
+<div><a href="#archive"><b>08 · The Archive &amp; Privacy</b></a> — 白名单、演化与回滚、终检、功能包装卸、导出 / 清除 / 恢复、隐私硬规则。</div>
+<div><a href="#model"><b>09 · Model API</b></a> — 接入、Judge ✦、Model ✦、LLM 扩散、用量账本与每日 80k 预算、失败降级。</div>
+<div><a href="#engine"><b>10 · The Engine &amp; Interfaces</b></a> — 模块、数据表、完整 REST 表、CLI、MCP、打包与测试基线。</div>
+<div><a href="#guide"><b>11 · How To Use</b></a> — 五分钟上手、每个分区做什么、常见问题、四种工作流。</div>
+<div><a href="#access"><b>12 · Distribution &amp; Access</b></a> — 获取方式、版本摘要、已知边界、版权声明。</div>
+</div></div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>Access · History · Boundaries</div><div>v0.3.0</div><div><a href="access">#access</a></div><div>Site · App · Demo</div><div>Local-first</div></div>
+</section>
+<p class="foot-inline">VOICEGUARD · 语感守卫 · v0.3.0 · 2026-12-21 · voiceguard.cevtuo.com · mirror: apps.cevtuogrnd.com/voiceguard/ · 版式参考 martinfoucaut.com</p>
+</main>
+
+<footer class="bottombar" aria-label="Column labels">
+  <div>Section(s) / Module(s)</div>
+  <div>Method(s)</div>
+  <div>Version(s)</div>
+  <div>Link(s)</div>
+  <div>Signal(s)</div>
+  <div>Mode(s)</div>
+</footer>
+<script>
+(function(){
+  // live local clock in the left rail
+  var clock = document.getElementById('clockTime');
+  function tick(){
+    if(!clock) return;
+    var d = new Date();
+    var hh = String(d.getHours()).padStart(2,'0');
+    var mm = String(d.getMinutes()).padStart(2,'0');
+    clock.textContent = hh + ' : ' + mm;
+  }
+  tick(); setInterval(tick, 15000);
+
+  // category filters (fixed top bar)
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.topcell[data-filter]'));
+  var chapters = Array.prototype.slice.call(document.querySelectorAll('.mix.chapter'));
+  var all = document.getElementById('top');
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      buttons.forEach(function(b){ b.classList.toggle('active', b === btn); });
+      var f = btn.dataset.filter;
+      chapters.forEach(function(ch){
+        var cats = (ch.dataset.cat || '').split(/\s+/);
+        var show = f === 'all' || cats.indexOf(f) >= 0;
+        ch.classList.toggle('hidden', !show);
+      });
+      var vp = document.getElementById('viewport');
+      if(vp) vp.scrollTo({top: 0, behavior: 'smooth'});
+    });
+  });
+
+  // smooth anchors inside the scrollable viewport
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href').slice(1);
+      if(!id) return;
+      var el = document.getElementById(id);
+      if(!el) return;
+      e.preventDefault();
+      var ch = el.closest ? el.closest('.chapter') : null;
+      if(ch && ch.classList.contains('hidden')){
+        var allBtn = document.querySelector('.topcell[data-filter="all"]');
+        if(allBtn) allBtn.click();
+      }
+      el.scrollIntoView({behavior: 'smooth', block: 'start'});
+    });
+  });
+
+  // deep link: #margin etc. lives inside the inner scroll viewport
+  function jumpToHash(){
+    if(!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    var vp = document.getElementById('viewport');
+    if(el && vp){
+      var prev = vp.style.scrollBehavior;
+      vp.style.scrollBehavior = 'auto';
+      var delta = el.getBoundingClientRect().top - vp.getBoundingClientRect().top;
+      vp.scrollTop = Math.max(0, vp.scrollTop + delta - 1);
+      vp.style.scrollBehavior = prev;
+    }
+  }
+  setTimeout(jumpToHash, 80);
+  window.addEventListener('hashchange', jumpToHash);
+
+  // keyboard: esc -> all chapters, j/k next chapter
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      var allBtn = document.querySelector('.topcell[data-filter="all"]');
+      if(allBtn) allBtn.click();
+    }
+  });
+})();
+</script>
+</body>
+</html>

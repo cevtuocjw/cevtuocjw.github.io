@@ -1,0 +1,2475 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOICEGUARD — The Private Library</title>
+<link rel="icon" type="image/svg+xml" href="assets/voiceguard-mark.svg">
+<style>
+/* ==========================================================================
+   VOICEGUARD v8 — rebuilt on the real Miu Miu website grammar
+   (researched from miumiu.com HTML/CSS on 2026-12-18):
+   · transparent header over full-bleed hero; Menu / Search left, centred wordmark,
+     Contact us + account / wishlist / bag right; 72px tall; underline-grow hover
+   · Work Sans 14px body, 20px/600 editorial titles, 14px underline text CTAs,
+     58px 6px-radius buttons (white+black border = primary, black = secondary)
+   · immersive full-bleed editorial modules: image + bottom-centre overlay + scrim
+   · PLP product wall: 4/5 tiles on #E7E3DA, 1px gaps, inset 1px black hover outline
+   · vitrine section: real display fixtures (marble niche + shelves, glass vitrine on
+     marble plinth, rug floor + marble block + neon lightbox, arched stair portal)
+   · PDP: greige stage left, info column right, accordions, swatches, CTA
+   ========================================================================== */
+@font-face{font-family:"Work Sans";src:url(assets/fonts/WorkSans-latin.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Anton";src:url(assets/fonts/Anton-latin.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+
+:root{
+  --ink:#191b1c; --ink-2:#4a4c4e; --muted:#757575; --line:#dedede; --line-2:#efefef;
+  --stage:#E7E3DA; --stage-2:#DFDAD0; --plaster:#EFEDE8; --cream:#F4F0E7;
+  --cobalt:#2B3A9E; --butter:#F0CE73; --pink:#F1B6C7; --sage:#254B3B; --burgundy:#7A1F2B; --sky:#9CC3E4;
+  --logo:"Copperplate","Engravers Gothic","Work Sans",serif;
+  --cond:"Anton","Helvetica Neue Condensed Black","Impact",sans-serif;
+  --sans:"Work Sans","Helvetica Neue","PingFang SC",sans-serif;
+  --zh:"PingFang SC","Work Sans",sans-serif;
+  --zh-serif:"Songti SC","Work Sans",serif;
+  --serif:"Didot","Bodoni 72","Bodoni Moda",Georgia,serif;
+  --ease:cubic-bezier(.25,.8,.25,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --hdr-h:72px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#fff}
+body{margin:0;background:#fff;color:var(--ink);font:14px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit}
+img{display:block;max-width:100%}
+::selection{background:#191b1c;color:#fff}
+:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#c9c6be;border-radius:9px;border:2px solid #fff}
+::-webkit-scrollbar-track{background:#fff}
+
+/* ---------- shared bits (Miu Miu measured tokens) ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:58px;padding:11px 25px;min-width:120px;border-radius:6px;background:#fff;color:var(--ink);border:1px solid var(--ink);font:600 14px/1.07 var(--sans);cursor:pointer;transition:background .25s,color .25s,border-color .25s;white-space:nowrap}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.dark:hover{background:#333}
+.ulink{display:inline-block;background:none;border:0;padding:0 0 3px;font:600 14px/1.07 var(--sans);color:inherit;border-bottom:1px solid currentColor;cursor:pointer;transition:opacity .25s}
+.ulink:hover{opacity:.6}
+.rv{opacity:0;transform:translateY(12px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+body.shot .rv{opacity:1!important;transform:none!important}
+body.shot *,body.shot *::before,body.shot *::after{transition:none!important;animation:none!important}
+body.focus .strip,body.focus .foot,body.focus .edit,body.focus .sec,body.focus .coffre,body.focus .hero{display:none}
+body.focus .hdr{position:relative!important;top:0!important;background:#fff;color:var(--ink);border-bottom:1px solid var(--line-2)}
+body.focus.f-editions #editions,
+body.focus.f-comptoir #comptoir,
+body.focus.f-miroir #miroir,
+body.focus.f-coffre #coffre,
+body.focus.f-hero #top{display:block}
+body.focus.f-coffre #coffre{display:flex}
+body.focus #editions,body.focus #comptoir,body.focus #miroir{padding-top:28px}
+
+/* ---------- announcement strip ---------- */
+.strip{position:relative;z-index:60;height:38px;display:block;background:var(--ink);color:#fff;font:500 12px/38px var(--sans);letter-spacing:.04em;text-align:center;padding:0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- header (Miu Miu: transparent over hero → white on scroll) ---------- */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:70;color:#fff;transition:background-color .3s ease-in-out,color .3s ease-in-out,box-shadow .3s ease-in-out}
+.hdr.solid{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line-2)}
+.hdr-in{position:relative;display:flex;align-items:center;height:var(--hdr-h);padding:0 32px}
+.hdr-left,.hdr-right{display:flex;align-items:center;gap:24px;flex:1 1 0;min-width:0}
+.hdr-right{justify-content:flex-end;gap:6px}
+.hbtn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:24px;padding:0;background:none;border:0;font:500 14px/1 var(--sans);color:inherit;cursor:pointer}
+.hbtn::after{content:"";position:absolute;left:0;bottom:-3px;height:1px;width:10%;background:currentColor;opacity:0;transition:all .3s ease-in-out}
+.hbtn:hover::after{width:100%;opacity:1}
+.hbtn svg,.iconbtn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.iconbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;background:none;border:0;color:inherit;cursor:pointer}
+.iconbtn::after{content:"";position:absolute;left:8px;right:8px;bottom:5px;height:1px;background:currentColor;opacity:0;transition:opacity .3s}
+.iconbtn:hover::after{opacity:1}
+.logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;font:400 22px/1 var(--logo);letter-spacing:.32em;padding-left:.32em;color:inherit;white-space:nowrap}
+.logo img{width:34px;height:34px;flex:none;margin-left:-.32em;display:block}
+.hdr .hbtn.contact{margin-right:14px}
+
+/* ---------- hero: immersive full-bleed carousel ---------- */
+.hero{position:relative;height:calc(100vh - 38px);height:calc(100svh - 38px);min-height:660px;overflow:hidden;color:#fff;isolation:isolate}
+.hero .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease-in-out;z-index:-2}
+.hero .slide.is-on{opacity:1}
+.hero .slide img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.02)}
+.hero .slide.is-on img{animation:ken 18s ease-out forwards}
+@keyframes ken{0%{transform:scale(1.02)}100%{transform:scale(1.09)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(180deg,rgba(0,0,0,.46) 0%,rgba(0,0,0,.12) 15%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 52%,rgba(0,0,0,.52) 100%)}
+.hero-copy{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);width:min(92%,640px);text-align:center;display:flex;flex-direction:column;align-items:center;row-gap:0}
+.hero-copy h1{margin:0;font:600 clamp(20px,1.7vw,24px)/1.3 var(--sans);letter-spacing:.01em;color:#fff}
+.hero-copy p{margin:10px 0 0;font:400 14px/1.7 var(--zh);color:rgba(255,255,255,.92)}
+.hero-cta{margin-top:26px;padding:0 0 4px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.85);font:600 14px/1.07 var(--sans);color:#fff;cursor:pointer;transition:opacity .25s}
+.hero-cta:hover{opacity:.65}
+.hero-dots{position:absolute;right:26px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:11px;z-index:3}
+.hero-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.42);cursor:pointer;transition:background .3s,transform .3s}
+.hero-dots button.on{background:#fff;transform:scale(1.25)}
+.hero-hint{position:absolute;left:32px;bottom:34px;font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78);display:flex;align-items:center;gap:10px;z-index:3}
+.hero-hint i{display:inline-block;width:1px;height:26px;background:rgba(255,255,255,.7)}
+.hero-meta{position:absolute;right:32px;bottom:34px;font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78);z-index:3}
+
+/* ---------- section heads (quiet, centred, 20px/600 like Miu Miu editorial titles) ---------- */
+.sec{background:#fff}
+.sec-head{max-width:700px;margin:0 auto;padding:78px 24px 36px;text-align:center}
+.sec-head h2{margin:0;font:600 20px/1.35 var(--sans);letter-spacing:.01em;color:var(--ink)}
+.sec-head p{margin:12px auto 0;max-width:560px;font:400 14px/1.75 var(--zh);color:var(--muted)}
+
+/* ---------- cover artwork (same four covers as v7) ---------- */
+.cover-wrap{position:relative;display:flex;align-items:stretch;filter:drop-shadow(0 20px 22px rgba(0,0,0,.24)) drop-shadow(0 4px 6px rgba(0,0,0,.16));transition:transform .6s var(--ease-out)}
+.spine{width:15px;flex:0 0 15px;border-radius:2px 0 0 2px;display:flex;align-items:center;justify-content:center;overflow:hidden;font:600 5.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;position:relative}
+.spine::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(255,255,255,.18) 40%,rgba(0,0,0,.18));pointer-events:none}
+.sp-cobalt{background:var(--cobalt);color:#fff}
+.sp-butter{background:var(--butter);color:#111}
+.sp-pink{background:var(--pink);color:#111}
+.sp-cream{background:#F3EDE0;color:#111}
+.cover{position:relative;width:214px;height:286px;flex:0 0 auto;border-radius:1px 3px 3px 1px;overflow:hidden;background:#111;color:#fff}
+.cover img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cv-cipher{padding:12px 12px 11px;display:flex;flex-direction:column;background:#0d0c0b}
+.cv-cipher .top{font:600 6.2px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.cv-cipher .ph{position:relative;flex:1;margin-top:8px;overflow:hidden;background:#000}
+.cv-cipher .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.cv-cipher .tt{margin-top:8px;font-family:var(--cond);font-size:35px;line-height:.9;text-transform:uppercase;color:#fff}
+.cv-cipher .ft{margin-top:6px;font:600 5.8px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.cv-refraction{background:#F4F0E7;color:#141414;padding:11px;display:flex;flex-direction:column;align-items:center}
+.cv-refraction::before{content:"";position:absolute;inset:6px;border:1px solid rgba(20,20,20,.55);pointer-events:none}
+.cv-refraction .top{font:600 5.8px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#222}
+.cv-refraction .ph{width:100%;flex:1;margin-top:8px;overflow:hidden;background:#dcd8ce}
+.cv-refraction .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.cv-refraction .tt{margin-top:7px;font-family:var(--serif);font-style:italic;font-size:29px;line-height:1;color:#141414}
+.cv-refraction .zh{margin-top:4px;font:400 7px/1 var(--zh-serif);letter-spacing:.34em;color:#3b3832}
+.cv-refraction .ft{margin-top:5px;font:600 5.4px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#555}
+.cv-marginalia{background:#1c2b44}
+.cv-marginalia img.ph{object-position:50% 46%}
+.cv-marginalia::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,24,.32) 0%,rgba(10,14,24,0) 34%,rgba(10,14,24,.62) 100%)}
+.cv-marginalia .top{position:absolute;left:12px;top:12px;font:600 6px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.9)}
+.cv-marginalia .tt{position:absolute;left:12px;right:10px;bottom:21px;font-family:var(--cond);font-size:33px;line-height:.9;text-transform:uppercase;color:#fff}
+.cv-marginalia .ft{position:absolute;left:12px;bottom:12px;font:600 5.8px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.cv-grammar{background:#1F3D33;color:#EFE7D6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:13px}
+.cv-grammar .top{font:400 7.4px/1 var(--logo);letter-spacing:.32em;padding-left:.34em;color:#D9C9A6}
+.cv-grammar .tt{margin-top:24px;font:400 30px/1.18 var(--logo);letter-spacing:.12em;padding-left:.12em;color:#F3ECDC}
+.cv-grammar .rule{width:34px;height:1px;background:#D9C9A6;margin:11px 0 9px}
+.cv-grammar .sub{font:600 6px/1.6 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:rgba(243,236,220,.78)}
+.cv-grammar .ft{position:absolute;left:13px;right:13px;bottom:16px;font:600 5.2px/1.45 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:rgba(243,236,220,.55)}
+.obi{position:absolute;left:-9px;right:-9px;bottom:44px;height:30px;background:#F4EFE3;color:#111;display:flex;align-items:center;justify-content:center;overflow:hidden;font:700 5.2px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.06)}
+.obi span{padding:0 3px}
+
+/* ---------- ÉDITIONS — PLP product wall (4/5 tile · #E7E3DA · 1px gaps · inset hover ring) ---------- */
+.editions{padding-bottom:24px}
+.ed-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#fff}
+.ed{position:relative;background:#fff;padding:0 0 30px;cursor:pointer;min-width:0}
+.ed-img{position:relative;aspect-ratio:4/5;background:var(--stage);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ed-img::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(25,27,28,0);transition:box-shadow .2s linear;z-index:2}
+.ed:hover .ed-img::after,.ed:focus-visible .ed-img::after{box-shadow:inset 0 0 0 1px var(--ink)}
+.ed-img .cover-wrap{zoom:.86}
+.ed:hover .ed-img .cover-wrap{transform:translateY(-6px) rotate(-1.2deg)}
+.ed-fav{position:absolute;top:12px;right:12px;z-index:3;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.86);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .25s}
+.ed-fav svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:1.4}
+.ed:hover .ed-fav,.ed-fav.on{opacity:1}
+.ed-fav.on svg{fill:var(--ink)}
+.ed-meta{padding:15px 18px 0}
+.ed-name{font:500 14px/1.45 var(--sans);color:var(--ink)}
+.ed-name span{color:var(--ink-2);margin-left:6px;font-weight:400}
+.ed-sub{margin-top:3px;font:400 13px/1.5 var(--sans);color:var(--muted)}
+.ed-dots{display:flex;gap:6px;margin-top:11px}
+.ed-dots i{display:block;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+
+/* ---------- full-bleed editorial module (image + bottom-centre overlay + scrim) ---------- */
+.edit{position:relative;height:min(86vh,760px);min-height:520px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;color:#fff;isolation:isolate}
+.edit .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-2}
+.edit::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,.14) 52%,rgba(0,0,0,.56) 100%)}
+.edit-copy{text-align:center;padding:0 24px 70px;max-width:700px;display:flex;flex-direction:column;align-items:center}
+.edit-copy h2{margin:0;font:600 clamp(20px,1.7vw,24px)/1.3 var(--sans);letter-spacing:.01em;color:#fff}
+.edit-copy p{margin:10px 0 0;max-width:540px;font:400 14px/1.75 var(--zh);color:rgba(255,255,255,.92)}
+.edit-cta{margin-top:26px;padding:0 0 4px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.85);font:600 14px/1.07 var(--sans);color:#fff;cursor:pointer}
+.edit-cta:hover{opacity:.65}
+
+/* ---------- THE MARGIN — manuscript slab + smoked-mirror notes ---------- */
+#comptoir{padding-bottom:96px}
+.atelier{width:calc(100% - 32px);max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.14fr) minmax(380px,.86fr);isolation:isolate;border-radius:6px;overflow:hidden;box-shadow:0 44px 70px -50px rgba(0,0,0,.5),0 0 0 1px var(--line)}
+.slab{position:relative;z-index:1;color:#141311;display:flex;flex-direction:column;min-height:640px;background:#f1ede5;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 1px 0 0 rgba(255,255,255,.55)}
+.slab::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(120% 95% at 42% 44%,rgba(251,249,244,.5) 0%,rgba(251,249,244,.22) 55%,rgba(251,249,244,0) 100%),linear-gradient(116deg,rgba(255,255,255,.4) 0%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 72%,rgba(255,255,255,.16) 100%)}
+.slab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;z-index:2;background:none;box-shadow:inset 0 2px 0 rgba(255,255,255,.3)}
+.slab-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 32px;border-bottom:1px solid rgba(18,18,18,.12);position:relative;z-index:1}
+.fno{font:500 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#6d675e}
+.slab-kind{display:flex;align-items:center;gap:9px;font:500 11px/1 var(--sans);letter-spacing:.1em;color:#8b8478}
+.slab-kind i{display:inline-block;width:18px;height:1px;background:linear-gradient(90deg,#8b8478,rgba(139,132,120,0))}
+.slab-body{padding:40px 52px 58px 54px;position:relative;z-index:1;flex:1;display:flex;flex-direction:column}
+.mn-top{display:flex;align-items:center;gap:12px;font:500 11px/1 var(--sans);letter-spacing:.1em;color:#8b8478;margin-bottom:32px}
+.mn-top i{width:26px;height:1px;background:rgba(40,36,30,.4)}
+.mn-top .mn-hint{margin-left:auto;font:500 11px/1 var(--sans);letter-spacing:.03em;color:#8b8478;white-space:nowrap}
+.ms-text{font:400 20.5px/2.12 var(--zh-serif);color:#151413;max-width:640px;letter-spacing:.012em}
+.ms-text p{margin:0 0 20px}
+.sent{position:relative;cursor:pointer;padding:2px 0;transition:background .35s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sent:hover{background:rgba(43,58,158,.07)}
+.sent.sel{background:rgba(43,58,158,.11)}
+.sent .fn{font:600 9px/1 var(--sans);letter-spacing:.04em;color:var(--cobalt);vertical-align:super;margin-right:3px;margin-left:-3px}
+.sent[data-m="ok"] .fn{color:#8b8478}
+.ms-sign{display:block;margin-top:auto;padding-top:30px;font:italic 400 17px var(--serif);letter-spacing:.1em;color:var(--ink-2)}
+.ms-folio{position:absolute;right:40px;bottom:24px;font:500 10px/1 var(--sans);letter-spacing:.16em;color:#8b8478}
+.mirror-notes{position:relative;z-index:2;color:#f1efe9;display:flex;flex-direction:column;max-height:760px;overflow:hidden;
+  background:
+    linear-gradient(112deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 15%,rgba(255,255,255,.04) 36%,rgba(255,255,255,0) 50%,rgba(255,255,255,.05) 72%,rgba(255,255,255,0) 86%,rgba(255,255,255,.07) 100%),
+    linear-gradient(90deg,rgba(244,240,232,.42) 0px,rgba(244,240,232,.15) 30px,rgba(244,240,232,.05) 84px,rgba(244,240,232,.01) 140px,rgba(244,240,232,0) 190px),
+    linear-gradient(180deg,rgba(36,38,44,.92) 0%,rgba(19,20,24,.95) 34%,rgba(10,11,13,.97) 100%);
+  backdrop-filter:blur(18px) saturate(.88);-webkit-backdrop-filter:blur(18px) saturate(.88);
+  box-shadow:inset 1px 0 0 rgba(255,255,255,.32)}
+.notes-bar{display:flex;align-items:center;gap:14px;padding:16px 24px;border-bottom:1px solid rgba(255,255,255,.14);position:relative;z-index:1;flex-wrap:wrap}
+.eras{display:flex;gap:6px}
+.eras button{background:none;border:1px solid rgba(255,255,255,.34);border-radius:6px;padding:9px 16px;font:600 13px/1 var(--sans);color:rgba(255,255,255,.78);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.eras button:hover{border-color:#fff;color:#fff}
+.eras button.on{background:#fff;color:var(--ink);border-color:#fff}
+.res{display:flex;align-items:baseline;gap:9px;margin-left:auto;font:500 11px/1 var(--sans);letter-spacing:.1em;color:rgba(255,255,255,.55);padding-left:18px;border-left:1px solid rgba(255,255,255,.16)}
+.res b{font:400 26px/1 var(--logo);letter-spacing:.02em;color:#fff}
+.notes{padding:0 24px;overflow:auto;flex:1;position:relative;z-index:1}
+.nh{display:flex;justify-content:space-between;font:500 11px/1 var(--sans);letter-spacing:.1em;color:rgba(255,255,255,.48);padding:14px 2px 11px;border-bottom:1px solid rgba(255,255,255,.14)}
+.note{padding:17px 2px 16px 16px;border-bottom:1px solid rgba(255,255,255,.12);cursor:pointer;transition:opacity .35s,background .35s;position:relative}
+.note:hover{background:rgba(255,255,255,.035)}
+.note::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:2px;background:#F1B6C7;opacity:0;transition:opacity .35s}
+.note.sel::before{opacity:1}
+.note.sel{background:rgba(255,255,255,.06)}
+.n-top{display:flex;align-items:center;gap:8px;font:600 11px/1 var(--sans);letter-spacing:.08em;color:rgba(255,255,255,.88)}
+.n-top .nnum{color:#F1B6C7;letter-spacing:.04em}
+.n-top .conf{margin-left:auto;color:rgba(255,255,255,.45);letter-spacing:.04em;font-weight:500}
+.n-why{margin:9px 0 11px;font:400 13px/1.8 var(--sans);color:rgba(255,255,255,.74)}
+.n-why b{color:#fff;font-weight:500}
+.n-slip{border-left:1px solid rgba(255,255,255,.34);padding:2px 0 2px 12px;font:400 13px/1.75 var(--zh-serif);color:rgba(255,255,255,.88)}
+.n-slip .meta{display:flex;gap:9px;margin-top:7px;font:500 10px/1 var(--sans);letter-spacing:.06em;color:rgba(255,255,255,.46)}
+.n-patch{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:13px}
+.n-patch .pt{flex:1;min-width:120px;font:400 12.5px/1.65 var(--sans);color:rgba(255,255,255,.76)}
+.n-patch .pt b{font-weight:500;color:#fff}
+.n-actions{display:flex;gap:16px;margin-top:13px;align-items:center}
+.mini{background:#fff;color:var(--ink);border:0;border-radius:4px;padding:9px 16px;font:600 12px/1 var(--sans);cursor:pointer;transition:background .25s}
+.mini:hover{background:#e8e6e2}
+.tb{appearance:none;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.4);padding:3px 0;font:600 12px/1 var(--sans);letter-spacing:.04em;cursor:pointer;color:#f1efe9;transition:border-color .25s,color .25s}
+.tb:hover{border-color:#fff;color:#fff}
+.accepted{font:600 12px/1 var(--sans);letter-spacing:.04em;color:#F1B6C7;margin-top:10px}
+.notes-foot{display:flex;align-items:center;gap:16px;padding:14px 24px;border-top:1px solid rgba(255,255,255,.14);font:500 11px/1.5 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.5);flex-wrap:wrap;position:relative;z-index:1}
+.notes-foot .sp{flex:1}
+.notes-foot b{color:rgba(255,255,255,.86);font-weight:500}
+.eng{display:inline-flex;align-items:center;gap:6px;font:500 11px/1 var(--sans);letter-spacing:.03em;color:rgba(255,255,255,.5);white-space:nowrap}
+.eng::before{content:"";width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}
+.eng.on{color:#bfe3c4}
+.eng.on::before{background:#7ddc8a}
+
+/* ---------- THE FLATTENING MIRROR — full-bleed comparison ---------- */
+#miroir{padding-bottom:92px}
+.mirror-stage{position:relative;width:100%;height:min(82vh,760px);min-height:520px;overflow:hidden;--x:50%;cursor:ew-resize;background:#111}
+.m-pane{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat}
+.m-left{background-image:url(assets/mirror-voice.jpg);background-position:50% 42%}
+.m-left::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,7,6,.76) 0%,rgba(8,7,6,.46) 34%,rgba(8,7,6,.1) 62%,rgba(8,7,6,.22) 100%)}
+.m-right{background-image:url(assets/mirror-flat.jpg);background-position:50% 50%;clip-path:inset(0 0 0 var(--x,50%))}
+.m-right::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,245,240,.18) 0%,rgba(247,245,240,.5) 40%,rgba(247,245,240,.34) 100%)}
+.m-text{position:absolute;inset:0;padding:46px clamp(28px,5vw,72px);display:flex;flex-direction:column;justify-content:center;z-index:2;pointer-events:none}
+.m-text .lab{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px}
+.m-text p{font:400 clamp(14px,1.35vw,18px)/2.02 var(--zh-serif);margin:0 0 12px;max-width:min(44%,520px)}
+.m-tl{color:#f6f4ef;text-shadow:0 1px 18px rgba(0,0,0,.85);clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.m-tl .lab{color:rgba(255,255,255,.72)}
+.m-tr{color:#181614;clip-path:inset(0 0 0 var(--x,50%))}
+.m-tr .lab{color:rgba(18,18,18,.6)}
+.m-tr p{margin-left:auto}
+.m-handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:0;z-index:4;pointer-events:none}
+.m-handle::before{content:"";position:absolute;top:0;bottom:0;left:-.5px;width:1px;background:rgba(255,255,255,.9)}
+.m-handle i{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:500 14px var(--sans);font-style:normal;color:var(--ink);background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.1),0 12px 24px -8px rgba(0,0,0,.5)}
+.m-ctrl{display:flex;align-items:center;gap:18px;max-width:760px;margin:26px auto 0;padding:0 24px}
+.m-ctrl span{font:500 12px/1 var(--sans);letter-spacing:.06em;color:var(--ink-2);white-space:nowrap}
+.m-ctrl input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:24px;background:transparent;cursor:ew-resize}
+.m-ctrl input[type=range]::-webkit-slider-runnable-track{height:1px;background:rgba(25,27,28,.4)}
+.m-ctrl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-8.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--ink),0 3px 8px rgba(0,0,0,.22)}
+.m-meta{display:flex;justify-content:center;gap:8px 26px;flex-wrap:wrap;max-width:1100px;margin:18px auto 0;padding:0 24px;font:400 12px/1.8 var(--sans);color:var(--muted)}
+.m-meta b{color:var(--ink-2);font-weight:500}
+.m-meta .b{color:var(--cobalt)}
+
+/* ---------- THE PRIVATE EDITION — full-bleed dark scene + glass showcase ---------- */
+.coffre{position:relative;min-height:780px;overflow:hidden;color:#fff;display:flex;align-items:center;isolation:isolate;padding:80px 0}
+.coffre .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:-2}
+.coffre::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,11,.66) 0%,rgba(10,10,11,.52) 45%,rgba(10,10,11,.74) 100%)}
+.coffre-in{width:100%;max-width:1180px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:56px;align-items:center}
+.coffre .k{font:500 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.coffre h2{margin:16px 0 0;font:600 clamp(22px,2vw,28px)/1.35 var(--sans);color:#fff}
+.coffre p{max-width:440px;margin:16px 0 0;font:400 14px/1.9 var(--zh);color:rgba(255,255,255,.84)}
+.coffre .gram{margin-top:18px;font:500 11px/1.9 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.coffre .acts{display:flex;gap:26px;align-items:center;margin-top:34px;flex-wrap:wrap}
+.coffre .btn{background:#fff;color:var(--ink);border-color:#fff}
+.coffre .btn:hover{background:transparent;color:#fff}
+.coffre .ulink{color:#fff;border-color:rgba(255,255,255,.75)}
+.showcase{position:relative;width:min(340px,82%);margin:0 auto}
+.showcase .case{position:relative;width:86%;height:330px;margin:0 auto;border:1px solid rgba(255,255,255,.55);border-radius:2px;
+  background:linear-gradient(114deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.04) 22%,rgba(255,255,255,0) 40%,rgba(255,255,255,.14) 52%,rgba(255,255,255,0) 62%,rgba(255,255,255,.07) 100%);
+  box-shadow:inset 0 0 34px rgba(255,255,255,.2),0 0 0 1px rgba(0,0,0,.12);display:flex;align-items:flex-end;justify-content:center}
+.showcase .case::before{content:"";position:absolute;left:0;right:0;top:8px;height:1px;background:rgba(255,255,255,.65)}
+.showcase .case .cover-wrap{position:absolute;left:50%;bottom:5%;margin-left:-52px;zoom:.46;cursor:pointer;filter:drop-shadow(0 16px 18px rgba(0,0,0,.55))}
+.showcase .case .cover-wrap:hover{transform:none}
+.showcase .plinth{height:92px;border-radius:1px;background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.1) 10%,rgba(255,255,255,0) 16%),url(assets/tex-marble-veined.jpg) center 40%/cover;box-shadow:0 34px 46px -18px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.6)}
+.showcase .cap{display:block;text-align:center;margin-top:18px;font:500 11px/1.7 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+
+/* ---------- SEEDS — weekly prompts from Notion (loaded from the local engine) ---------- */
+.seeds{padding-bottom:0}
+.seed-list{list-style:none;max-width:980px;margin:0 auto;padding:0 24px 72px}
+.seed-list li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:18px;align-items:baseline;padding:20px 4px;border-top:1px solid var(--line)}
+.seed-list li:last-child{border-bottom:1px solid var(--line)}
+.seed-list .sn{font:600 12px/1.8 var(--sans);letter-spacing:.08em;color:var(--muted)}
+.seed-list .st{font:400 15px/1.9 var(--zh);color:var(--ink)}
+.seed-list .sd{font:500 11px/1.8 var(--sans);letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+
+/* ---------- FOOTER ---------- */
+.foot-cols--min{grid-template-columns:repeat(2,minmax(0,220px));justify-content:center;gap:56px}
+.foot-fine--min{justify-content:center;gap:10px 28px;text-align:center}
+.foot{background:#fff;padding:72px 0 44px;color:var(--ink-2);border-top:1px solid var(--line-2)}
+.foot .logo2{display:flex;align-items:center;justify-content:center;gap:12px;font:400 21px/1 var(--logo);letter-spacing:.34em;padding-left:.34em;color:var(--ink);margin-bottom:42px}
+.foot .logo2 img{width:46px;height:46px;flex:none;margin-left:-.34em;display:block}
+.foot-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:980px;margin:0 auto 40px;padding:0 24px}
+.foot-cols h4{margin:0 0 12px;font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.foot-cols a,.foot-cols button{display:block;padding:5px 0;background:none;border:0;text-align:left;font:400 13px/1.6 var(--sans);color:var(--ink-2);cursor:pointer}
+.foot-cols a:hover,.foot-cols button:hover{color:var(--ink);text-decoration:underline}
+.foot-mid{max-width:980px;margin:0 auto 26px;padding:22px 24px 0;border-top:1px solid var(--line-2);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot-locale{border:1px solid var(--line);border-radius:6px;background:#fff;padding:10px 16px;font:500 13px/1 var(--sans);color:var(--ink);cursor:pointer}
+.foot-locale:hover{border-color:var(--ink)}
+.foot-social{display:flex;gap:14px}
+.foot-social button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.foot-social svg{width:15px;height:15px;stroke:var(--ink);fill:none;stroke-width:1.4}
+.foot-fine{max-width:980px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:400 11px/1.8 var(--sans);letter-spacing:.02em;color:var(--muted)}
+
+/* ---------- PDP ---------- */
+#pdp{position:fixed;inset:0;z-index:88;display:none;background:#fff;overflow:auto}
+#pdp.open{display:block}
+.pdp-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 24px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line-2)}
+.pdp-top .bk,.pdp-top .x{position:relative;display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;font:500 14px/1 var(--sans);color:var(--ink);cursor:pointer;min-height:24px}
+.pdp-top .bk::after,.pdp-top .x::after{content:"";position:absolute;left:0;bottom:-3px;height:1px;width:10%;background:currentColor;opacity:0;transition:all .3s}
+.pdp-top .bk:hover::after,.pdp-top .x:hover::after{width:100%;opacity:1}
+.pdp-top .brand{font:400 17px/1 var(--logo);letter-spacing:.3em;padding-left:.3em}
+.pdp-in{max-width:1360px;margin:0 auto;padding:28px 32px 90px}
+.pdp-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(360px,.82fr);gap:56px;align-items:start}
+.pdp-stage{position:relative;background:var(--stage);aspect-ratio:4/5;overflow:hidden}
+.pg-slide{position:absolute;inset:0;display:none;align-items:center;justify-content:center;overflow:hidden}
+.pg-slide.on{display:flex}
+.pg-slide .cover-wrap{zoom:1.6}
+.pg-slide.detail .cover-wrap{zoom:2.9;margin:-40px 0 0 -30px}
+.pg-slide.photo img{width:100%;height:100%;object-fit:cover}
+.pdp-thumbs{display:flex;gap:10px;margin-top:12px}
+.pdp-thumbs button{position:relative;width:64px;height:80px;padding:0;border:0;border-radius:2px;background:var(--stage);overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px rgba(25,27,28,.08)}
+.pdp-thumbs button.on{box-shadow:0 0 0 1px var(--ink)}
+.pdp-thumbs button .cover-wrap{zoom:.21;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.22))}
+.pdp-thumbs button.photo img{width:100%;height:100%;object-fit:cover}
+.pdp-gallery .cap{margin-top:12px;font:400 11px/1.6 var(--sans);letter-spacing:.04em;color:var(--muted)}
+.pdp-info{padding-top:6px;position:sticky;top:80px}
+.pdp-info .crumb{font:500 12px/1 var(--sans);letter-spacing:.06em;color:var(--muted)}
+.pdp-info h2{margin:16px 0 0;font:600 20px/1.4 var(--sans);letter-spacing:.01em;color:var(--ink)}
+.pdp-info h2 span{display:block;margin-top:4px;font:400 14px/1.6 var(--zh);color:var(--muted);letter-spacing:.02em}
+.pdp-desc{margin:18px 0 0;font:400 14px/1.9 var(--zh);color:var(--ink-2)}
+.pdp-swatches{display:flex;gap:8px;margin-top:26px;align-items:center}
+.pdp-swatches span{font:500 12px/1 var(--sans);letter-spacing:.04em;color:var(--muted);margin-right:8px}
+.pdp-swatches .sw{width:20px;height:20px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);position:relative}
+.pdp-swatches .sw.on::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--ink)}
+.pdp-acts{display:flex;gap:18px;align-items:center;margin-top:26px;flex-wrap:wrap}
+.pdp-acts .btn{flex:1;min-width:200px}
+.acc-list{margin-top:34px;border-bottom:1px solid var(--line)}
+.acc{border-top:1px solid var(--line)}
+.acc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:16px 0;font:600 14px/1.3 var(--sans);color:var(--ink);cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font:400 18px/1 var(--sans);color:var(--ink)}
+.acc[open] summary::after{content:"−"}
+.acc .pdp-rows{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;padding:2px 0 18px}
+.acc .pdp-rows div span{display:block;font:500 11px/1.7 var(--sans);letter-spacing:.06em;color:var(--muted)}
+.acc .pdp-rows div b{display:block;margin-top:1px;font:400 13px/1.6 var(--zh);color:var(--ink)}
+.pdp-quote{margin:2px 0 18px;padding:2px 0 2px 14px;border-left:2px solid var(--pink);font:400 14px/1.85 var(--zh-serif);color:#35322e}
+.acc-p{margin:2px 0 18px;font:400 13px/1.8 var(--zh);color:var(--ink-2)}
+
+/* ---------- MENU overlay (mega-menu mosaic, like Miu Miu new-menu) ---------- */
+#menu{position:fixed;inset:0;z-index:90;display:none;background:#fff;overflow:auto}
+#menu.open{display:block}
+.menu-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 32px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line-2)}
+.menu-top .brand{font:400 20px/1 var(--logo);letter-spacing:.32em;padding-left:.32em}
+.menu-top .close{display:inline-flex;align-items:center;gap:8px;background:none;border:0;font:500 14px/1 var(--sans);cursor:pointer;min-height:24px}
+.menu-top .close svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.4}
+.menu-in{max-width:1240px;margin:0 auto;padding:48px 32px 80px;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:64px}
+.menu-nav a{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line-2);font:500 20px/1.2 var(--sans);color:var(--ink);cursor:pointer}
+.menu-nav a:first-child{border-top:1px solid var(--line-2)}
+.menu-nav a span{font:400 12px/1 var(--sans);color:var(--muted);letter-spacing:.04em}
+.menu-nav a:hover{padding-left:8px;transition:padding .3s var(--ease)}
+.menu-note{margin-top:28px;font:400 12.5px/1.9 var(--zh);color:var(--muted);max-width:340px}
+.menu-mosaic{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:24px;align-content:start}
+.mm-card{cursor:pointer;min-width:0}
+.mm-card .mm-img{position:relative;aspect-ratio:4/5;background:var(--stage);display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:6px}
+.mm-card .mm-img::after{content:"";position:absolute;inset:0;border:1px solid transparent;border-radius:6px;transition:border-color .2s linear;pointer-events:none}
+.mm-card:hover .mm-img::after{border-color:var(--ink)}
+.mm-card .mm-img .cover-wrap{zoom:.62}
+.mm-card .mm-name{padding:12px 0 0;font:600 14px/1.4 var(--sans);color:var(--ink)}
+.mm-card .mm-name span{display:block;margin-top:2px;font:400 12px/1.5 var(--sans);color:var(--muted);font-weight:400}
+
+/* ---------- SEARCH overlay ---------- */
+#search{position:fixed;inset:0;z-index:92;display:none;background:#fff;overflow:auto}
+#search.open{display:block}
+.sr-top{display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 32px;border-bottom:1px solid var(--line-2)}
+.sr-top .brand{font:400 20px/1 var(--logo);letter-spacing:.32em;padding-left:.32em}
+.sr-top .close{display:inline-flex;align-items:center;gap:8px;background:none;border:0;font:500 14px/1 var(--sans);cursor:pointer}
+.sr-box{max-width:820px;margin:0 auto;padding:64px 32px}
+.sr-box input{width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;outline:0;padding:8px 0 16px;font:300 clamp(28px,3.4vw,40px)/1.2 var(--sans);letter-spacing:.01em;color:var(--ink)}
+.sr-box input::placeholder{color:#c6c4be}
+.sr-list{margin-top:24px}
+.sr-g{font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:18px 0 8px}
+.sr-it{display:flex;align-items:center;gap:14px;padding:14px 2px;border-bottom:1px solid var(--line-2);font:500 15px/1.3 var(--sans);cursor:pointer}
+.sr-it:hover{background:#faf9f6}
+.sr-it .k2{margin-left:auto;font:500 11px/1 var(--sans);letter-spacing:.06em;color:var(--muted)}
+
+#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,14px);z-index:95;display:flex;align-items:center;gap:14px;padding:13px 20px;background:var(--ink);color:#fff;border-radius:6px;font:500 13px/1.4 var(--sans);box-shadow:0 20px 50px rgba(0,0,0,.28);opacity:0;transition:.4s var(--ease);pointer-events:none;max-width:calc(100vw - 32px)}
+#toast.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#toast button{background:none;border:0;border-bottom:1px solid rgba(255,255,255,.6);color:#fff;font:600 12px/1 var(--sans);padding:3px 0;cursor:pointer}
+
+/* ---------- SHEET modal (Voice Card / Coinage / Whitelist) ---------- */
+#sheet{position:fixed;inset:0;z-index:94;display:none;background:#fff;overflow:auto}
+#sheet.open{display:block}
+.sheet-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 32px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line-2)}
+.sheet-top .brand{font:400 20px/1 var(--logo);letter-spacing:.32em;padding-left:.32em}
+.sheet-top .close{display:inline-flex;align-items:center;gap:8px;background:none;border:0;font:500 14px/1 var(--sans);cursor:pointer;min-height:24px}
+.sheet-body{max-width:900px;margin:0 auto;padding:44px 32px 80px}
+.sheet-head h2{margin:0;font:600 20px/1.4 var(--sans)}
+.sheet-head p{margin:8px 0 0;font:400 14px/1.8 var(--zh);color:var(--muted)}
+.sheet-tabs{display:flex;gap:8px;margin:28px 0 16px;flex-wrap:wrap}
+.sheet-tabs button{background:#fff;border:1px solid rgba(25,27,28,.3);border-radius:6px;padding:10px 16px;font:600 13px/1 var(--sans);color:var(--ink);cursor:pointer}
+.sheet-tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.sheet-pre{background:#f5f3ee;border-radius:6px;padding:20px 22px;font:12.5px/1.65 "SF Mono",ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow:auto;max-height:52vh;margin:0}
+.sheet-acts{display:flex;gap:18px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.sheet-chk{display:inline-flex;align-items:center;gap:8px;font:400 13px/1 var(--sans);color:var(--ink-2);cursor:pointer;margin-top:18px}
+.sheet-acts .btn{height:44px;padding:8px 18px;font-size:13px;min-width:100px}
+.sheet-form{display:flex;gap:12px;margin:4px 0 18px;flex-wrap:wrap}
+.sheet-form input{flex:1;min-width:180px;border:0;border-bottom:1px solid var(--ink);padding:10px 2px;font:400 15px/1.4 var(--sans);outline:0;background:none}
+.sheet-form .btn{height:44px;padding:8px 18px;font-size:13px;min-width:100px}
+.coin-out{margin-top:8px}
+.coin-note{font:400 13px/1.8 var(--zh);color:var(--muted);margin-bottom:14px}
+.coin-list{display:flex;flex-wrap:wrap;gap:10px}
+.coin-chip{display:inline-flex;align-items:baseline;gap:8px;border:1px solid var(--line);border-radius:6px;padding:12px 16px}
+.coin-chip b{font:500 15px/1.2 var(--sans);color:var(--ink)}
+.coin-chip i{font:400 11px/1 var(--sans);font-style:normal;color:var(--muted)}
+.wl-row{display:flex;align-items:center;gap:14px;padding:14px 2px;border-bottom:1px solid var(--line-2)}
+.wl-row span{flex:1;font:400 14px/1.6 var(--sans);color:var(--ink)}
+.wl-row i{font:400 11px/1 var(--sans);font-style:normal;color:var(--muted)}
+.wl-row .tb{color:var(--ink);border-bottom-color:rgba(25,27,28,.35)}
+.wl-row .tb:hover{color:var(--ink);border-color:var(--ink)}
+.sheet-area{width:100%;min-height:140px;border:1px solid var(--line);border-radius:6px;padding:14px 16px;font:400 14px/1.8 var(--zh);resize:vertical;outline:0;margin:6px 0 14px;color:var(--ink);background:#fff}
+.sheet-area:focus{border-color:var(--ink)}
+.rings{position:relative;margin-top:6px;padding-left:24px}
+.rings::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:1px;background:var(--line)}
+.ring{position:relative;padding:7px 0;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.ring::before{content:"";position:absolute;left:-21px;top:12px;width:9px;height:9px;border-radius:50%;background:#fff;border:1.5px solid var(--ink)}
+.ring.cur::before{background:var(--ink)}
+.ring b{font:600 13px/1 var(--sans);letter-spacing:.02em;min-width:34px}
+.ring span{font:400 12.5px/1.4 var(--sans);color:var(--ink-2)}
+.ring i{font:400 11.5px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--muted);font-style:normal}
+.prop-head{display:flex;align-items:center;gap:10px;margin:26px 0 6px;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.wl-row b{font:500 15px/1.4 var(--sans);color:var(--ink)}
+.wl-row .btn{height:36px;padding:6px 14px;font-size:12px;min-width:72px}
+.vp-row{display:grid;grid-template-columns:110px 86px repeat(4,minmax(0,1fr));gap:10px;align-items:baseline;padding:13px 2px;border-bottom:1px solid var(--line-2);font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.vp-row b{font:600 14px/1.4 var(--sans);color:var(--ink)}
+.vp-row i{font-style:normal;color:var(--muted)}
+.vp-row .good,.vp-row .strong{color:var(--ink)}
+.vp-row .weak{color:var(--burgundy)}
+
+/* ---------- MARGIN (minimal light) ---------- */
+.margin{padding-bottom:0}
+.margin-grid{width:calc(100% - 32px);max-width:1360px;margin:0 auto;padding-bottom:96px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr);gap:22px;align-items:start}
+.margin-bar{display:flex;align-items:center;gap:14px;margin-bottom:12px;flex-wrap:wrap}
+.margin .eras button{background:#fff;border:1px solid rgba(25,27,28,.28);color:var(--ink)}
+.margin .eras button:hover{border-color:var(--ink);color:var(--ink)}
+.margin .eras button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.margin .eng{color:var(--muted)}
+.margin .eng::before{background:rgba(25,27,28,.25)}
+.margin .eng.on{color:#1f6b35}
+.margin .eng.on::before{background:#35a852}
+.margin .res{margin-left:auto;color:var(--muted);border-left:0;padding-left:0;letter-spacing:0;font:500 12px/1 var(--sans)}
+.margin .res b{font:600 28px/1 var(--sans);letter-spacing:0;color:var(--ink)}
+.draft-wrap{position:relative;background:#fff;border:1px solid var(--line);border-radius:6px}
+.draft-wrap:focus-within{border-color:var(--ink)}
+.draft{position:relative;z-index:1;display:block;width:100%;min-height:420px;resize:vertical;border:0;border-radius:6px;padding:24px 26px;font:400 16px/1.95 var(--zh);color:var(--ink);background:transparent;outline:0}
+.draft-hl{position:absolute;inset:0;z-index:0;overflow:hidden;padding:24px 26px;font:400 16px/1.95 var(--zh);color:transparent;white-space:pre-wrap;overflow-wrap:break-word;word-break:break-word;pointer-events:none;border-radius:6px}
+.draft-hl mark{color:transparent;background:rgba(122,31,43,.16);border-radius:2px;box-shadow:0 1.5px 0 var(--burgundy)}
+.draft-hl mark[data-sev="precedent_exempt"]{background:rgba(117,117,117,.10);box-shadow:inset 0 -1px 0 rgba(117,117,117,.55)}
+.draft-hl mark[data-sev="review"]{background:rgba(122,31,43,.10);box-shadow:0 1.5px 0 rgba(122,31,43,.55)}
+.margin-foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px;flex-wrap:wrap;font:400 12px/1.6 var(--sans);color:var(--muted)}
+
+.notes-stats{padding:10px 20px 12px;border-bottom:1px solid var(--line-2);font:500 11.5px/1.6 var(--sans);color:var(--ink-2)}
+.notes-stats .ns-flex{display:flex;gap:14px;align-items:flex-start}
+.notes-stats .ns-left{flex:1;min-width:0}
+.ns-radar{flex:none;width:132px;height:118px}
+.ns-radar svg{display:block;width:100%;height:100%}
+.ns-chip{cursor:pointer;border:0;font-family:var(--sans)}
+.ns-chip.on{background:var(--ink);color:#fff}
+.ns-chip.ex.on{background:var(--muted);color:#fff}
+.m-text del.df-del{background:rgba(122,31,43,.14);text-decoration:line-through;text-decoration-color:var(--burgundy);border-radius:2px;padding:0 1px}
+.m-text ins.df-ins{background:rgba(37,75,59,.15);text-decoration:underline;text-decoration-color:var(--sage);border-radius:2px;padding:0 1px}
+.echo-strip{margin-top:10px;border:1px solid var(--line);border-radius:6px;padding:10px 14px;background:#faf9f6}
+.echo-strip .lab{font:600 10px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.echo-row{display:flex;gap:10px;align-items:baseline;font:400 12.5px/1.7 var(--serif);color:var(--ink-2)}
+.echo-row span{flex:none;font:500 10.5px/1.4 var(--sans);color:var(--muted)}
+.strip-chart svg{display:block;width:100%;height:64px}
+.gm-plate{margin:10px 0 4px;border-radius:8px;overflow:hidden;background:#14161b}
+.gm-plate svg{display:block;width:100%;height:auto}
+.gm-ridges{margin:6px 0 4px;border-radius:8px;overflow:hidden;background:#14161b}
+.gm-ridges svg{display:block;width:100%;height:auto}
+.ns-row{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.ns-chip{padding:1px 8px;border-radius:999px;background:rgba(122,31,43,.08);color:var(--burgundy);font-weight:600;font-size:11px}
+.ns-chip.ex{background:rgba(117,117,117,.1);color:var(--muted)}
+.ns-step{display:flex;align-items:center;gap:10px;margin-top:8px}
+.ns-step .tb{padding:2px 9px;font-size:11.5px}
+.ns-pos{font:600 11.5px/1 var(--sans);color:var(--ink)}
+.ns-acc{margin-left:auto;color:var(--muted)}
+.ns-acc b{color:var(--ink);font-weight:600}
+.notes-panel .note.cur{background:#f2efe7;box-shadow:inset 2px 0 0 var(--ink)}
+.tone-chip{display:inline-block;padding:1px 7px;border-radius:999px;background:rgba(122,31,43,.10);color:var(--burgundy);font:600 10.5px/1.6 var(--sans);letter-spacing:.06em;margin-right:6px}
+.notes-panel .note[data-sev="precedent_exempt"] .tone-chip{background:rgba(117,117,117,.12);color:var(--muted)}
+.lib-stats{font:500 12.5px/1.7 var(--sans);color:var(--ink-2);margin:6px 0 10px}
+.lib-stats b{color:var(--ink);font-weight:600}
+.lib-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.lib-chip{padding:2px 9px;border:1px solid var(--line);border-radius:999px;font:500 11.5px/1.5 var(--sans);color:var(--ink-2);background:#fff}
+.lib-chip.can{border-style:dashed;color:var(--muted)}
+.gm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0 14px}
+.gm-mod{border:1px solid var(--line);border-radius:6px;padding:9px 11px;background:#fff}
+.gm-mod b{display:block;font:600 12px/1.3 var(--sans);letter-spacing:.02em}
+.gm-mod i{font-style:normal;font:400 11px/1.4 var(--sans);color:var(--muted)}
+.gm-mod em{display:block;height:3px;background:var(--ink);opacity:.75;margin-top:7px;border-radius:2px}
+.gm-bars{display:flex;flex-direction:column;gap:6px;margin:6px 0 14px}
+.gm-bar{display:grid;grid-template-columns:110px 1fr 48px;align-items:center;gap:10px;font:500 11.5px/1.4 var(--sans)}
+.gm-bar i{display:block;height:9px;border-radius:2px;background:var(--cobalt);opacity:.78}
+.gm-bar b{text-align:right;font-weight:600}
+.gm-sub{font:600 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.gm-gloss{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font:400 12px/1.6 var(--sans);color:var(--ink-2);margin-top:6px}
+.gm-gloss b{font-weight:600;color:var(--ink);margin-right:6px}
+.notes-panel{background:#faf9f6;border:1px solid var(--line);border-radius:6px;min-height:480px;display:flex;flex-direction:column}
+.notes-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);font:600 12px/1 var(--sans);letter-spacing:.08em;color:var(--muted)}
+.notes-list{padding:2px 20px 14px;max-height:640px;overflow:auto}
+.notes-panel .note{padding:18px 0 16px;border-bottom:1px solid var(--line-2);cursor:default;background:none}
+.notes-panel .note::before{display:none}
+.notes-panel .note.sel,.notes-panel .note:hover{background:none}
+.notes-panel .n-top{color:var(--ink)}
+.notes-panel .n-top .nnum{color:var(--cobalt)}
+.notes-panel .n-top .conf{color:var(--muted)}
+.notes-panel .n-why{color:var(--ink-2)}
+.notes-panel .n-why b{color:var(--ink)}
+.notes-panel .n-sent{margin:0 0 10px;font:400 13px/1.7 var(--sans);color:var(--muted)}
+.notes-panel .n-slip{border-left:1px solid var(--line);color:var(--ink-2);font-family:var(--zh-serif)}
+.notes-panel .n-slip .meta{color:var(--muted)}
+.notes-panel .n-patch .pt{color:var(--ink-2)}
+.notes-panel .n-patch .pt b{color:var(--ink)}
+.notes-panel .mini{background:var(--ink);color:#fff;border-radius:4px;padding:8px 14px}
+.notes-panel .mini:hover{background:#333}
+.notes-panel .tb{color:var(--ink-2);border-bottom-color:rgba(25,27,28,.3)}
+.notes-panel .tb:hover{color:var(--ink);border-color:var(--ink)}
+.notes-panel .accepted{color:#1f6b35}
+.note-empty{padding:26px 0;font:400 13px/1.9 var(--zh);color:var(--muted)}
+.note-empty code{font:12px/1.5 "SF Mono",ui-monospace,Menlo,monospace;background:#f0ede6;padding:1px 5px;border-radius:4px}
+@media (max-width:1080px){.margin-grid{grid-template-columns:1fr}.notes-panel{min-height:0}.notes-list{max-height:none}.draft,.draft-hl{min-height:300px}}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .hdr-in{padding:0 18px}
+  .hdr-left,.hdr-right{gap:12px}
+  .hdr .hbtn span.lbl{display:none}
+  .hdr .hbtn.contact{display:none}
+  .logo{font-size:19px;gap:8px}
+  .logo img{width:28px;height:28px}
+  .ed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ed-meta{padding:12px 14px 0}
+  .vitrine{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .atelier{grid-template-columns:1fr}
+  .slab{min-height:0}
+  .slab-body{padding:34px 26px 44px}
+  .mirror-notes{max-height:none}
+  .coffre-in{grid-template-columns:1fr;gap:44px}
+  .pdp-grid{grid-template-columns:1fr;gap:28px}
+  .pdp-info{position:static}
+  .pdp-in{padding:20px 18px 60px}
+  .menu-in{grid-template-columns:1fr;gap:40px;padding:32px 20px 60px}
+  .foot-cols{grid-template-columns:1fr 1fr}
+  .sec-head{padding:56px 20px 28px}
+  .ms-folio{display:none}
+  .m-text p{max-width:46%}
+}
+@media (max-width:640px){
+  :root{--hdr-h:58px}
+  .strip{font-size:11px}
+  .logo{font-size:16px;letter-spacing:.22em;padding-left:.22em;gap:7px}
+  .logo img{width:24px;height:24px}
+  .hdr-right #btnAccount,.hdr-right #wishBtn{display:none}
+  .hero-copy{bottom:64px}
+  .hero-hint,.hero-meta{display:none}
+  .vitrine{grid-template-columns:1fr;padding:0 14px}
+  .ed-img .cover-wrap{zoom:.66}
+  .m-text{padding:26px 18px}
+  .m-text p{font-size:12.5px;line-height:1.9}
+  .m-text .lab{font-size:10px;margin-bottom:10px}
+  .seed-list li{grid-template-columns:36px minmax(0,1fr);gap:10px}
+  .seed-list .sd{display:none}
+  .coffre-in{padding:0 20px}
+  .foot-fine{flex-direction:column}
+  .pdp-stage .cover-wrap{zoom:1.05}
+  .pg-slide.detail .cover-wrap{zoom:2.1;margin:-28px 0 0 -22px}
+  .pdp-thumbs button{width:52px;height:65px}
+  .slab-top{padding:14px 18px}
+  .slab-top .slab-kind{display:none}
+  .slab-body{padding:26px 18px 40px}
+  .menu-top .close .lbl{display:none}
+  .menu-mosaic{gap:12px}
+  .mm-card .mm-img .cover-wrap{zoom:.5}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================== HEADER ============================== -->
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <button class="hbtn" id="btnMenu" type="button" aria-label="打开菜单">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg><span class="lbl">Menu</span>
+      </button>
+      <button class="hbtn" id="openSearch" type="button" aria-label="搜索">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="lbl">Search</span>
+      </button>
+    </div>
+    <a class="logo" href="#top" aria-label="VOICEGUARD 返回首页"><img src="assets/voiceguard-mark.svg" alt="" width="34" height="34">VOICEGUARD</a>
+    <div class="hdr-right">
+      <button class="iconbtn" id="wishBtn" type="button" aria-label="收藏">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============================== HERO ============================== -->
+<section class="hero" id="top">
+  <div class="slide is-on"><img src="assets/hero.jpg" alt="Saint Laurent Babylone 书店的白色大理石壁龛与阅读桌"></div>
+  <div class="hero-copy">
+    <h1>The Private Library</h1>
+    <p>只陈列一个人写的书。</p>
+    <a class="hero-cta" href="#editions">Explore Éditions</a>
+  </div>
+</section>
+
+<!-- ============================== ÉDITIONS — PLP-style product wall ============================== -->
+<section class="sec editions" id="editions">
+  <div class="sec-head rv">
+    <h2>Éditions</h2>
+    <p>四个声音，四本印册。封面取自 Saint Laurent Rive Droite 的专辑与画册。点开任一册，进入藏书票。</p>
+  </div>
+  <div class="ed-grid">
+    <!-- 01 -->
+    <article class="ed rv" data-book="cipher" tabindex="0" role="button" aria-label="翻开 Cipher Canticle">
+      <div class="ed-img">
+        <button class="ed-fav" type="button" aria-label="收藏"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+        <div class="cover-wrap">
+          <span class="spine sp-cobalt" aria-hidden="true">VOICEGUARD ✦ VOICEGUARD ✦ VOICEGUARD</span>
+          <div class="cover cv-cipher">
+            <div class="top">Voiceguard Éditions — 01</div>
+            <div class="ph"><img src="assets/cover-cipher.jpg" alt="黑白霓虹光装置"></div>
+            <div class="tt">Cipher<br>Canticle</div>
+            <div class="ft">2017–2018 · 111 Pièces · 14 811 Mots</div>
+          </div>
+        </div>
+      </div>
+      <div class="ed-meta">
+        <div class="ed-name">Cipher Canticle<span>密码颂歌</span></div>
+        <div class="ed-sub">Édition N° 01 — 2017–2018 · 111 篇</div>
+        <div class="ed-dots"><i style="background:#111111"></i><i style="background:#2B3A9E"></i><i style="background:#9CC3E4"></i></div>
+      </div>
+    </article>
+    <!-- 02 -->
+    <article class="ed rv" data-book="refraction" tabindex="0" role="button" aria-label="翻开 Réfraction">
+      <div class="ed-img">
+        <button class="ed-fav" type="button" aria-label="收藏"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+        <div class="cover-wrap">
+          <span class="spine sp-butter" aria-hidden="true">VOICEGUARD ✦ VOICEGUARD ✦ VOICEGUARD</span>
+          <div class="cover cv-refraction">
+            <div class="top">Voiceguard Éditions — 02</div>
+            <div class="ph"><img src="assets/cover-refraction.jpg" alt="黑白大理石展台与画册"></div>
+            <div class="tt">Réfraction</div>
+            <div class="zh">六章 · 2020</div>
+            <div class="ft">N° 02 — 4 576 Caractères</div>
+          </div>
+        </div>
+      </div>
+      <div class="ed-meta">
+        <div class="ed-name">Réfraction<span>折光随笔</span></div>
+        <div class="ed-sub">Édition N° 02 — 2020 · 六章 · 4,576 字</div>
+        <div class="ed-dots"><i style="background:#F4F0E7"></i><i style="background:#F0CE73"></i><i style="background:#141414"></i></div>
+      </div>
+    </article>
+    <!-- 03 -->
+    <article class="ed rv" data-book="marginalia" tabindex="0" role="button" aria-label="翻开 Marginalia">
+      <div class="ed-img">
+        <button class="ed-fav" type="button" aria-label="收藏"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+        <div class="cover-wrap">
+          <span class="spine sp-pink" aria-hidden="true">VOICEGUARD ✦ VOICEGUARD ✦ VOICEGUARD</span>
+          <div class="cover cv-marginalia">
+            <img class="ph" src="assets/cover-marginalia.jpg" alt="蓝斑地毯与大理石墩">
+            <div class="top">Thought — Notion 2023–2026</div>
+            <div class="tt">Marginalia</div>
+            <div class="ft">62 294 Signes</div>
+          </div>
+        </div>
+      </div>
+      <div class="ed-meta">
+        <div class="ed-name">Marginalia<span>页边札记</span></div>
+        <div class="ed-sub">Édition N° 03 — 2023–2026 · 62,294 字符</div>
+        <div class="ed-dots"><i style="background:#26344C"></i><i style="background:#F1B6C7"></i><i style="background:#9CC3E4"></i></div>
+      </div>
+    </article>
+    <!-- 04 -->
+    <article class="ed rv" data-book="grammar" tabindex="0" role="button" aria-label="翻开私刻本 Le Grammaire">
+      <div class="ed-img">
+        <button class="ed-fav" type="button" aria-label="收藏"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+        <div class="cover-wrap">
+          <span class="spine sp-cream" aria-hidden="true">VOICEGUARD ✦ VOICEGUARD ✦ VOICEGUARD</span>
+          <div class="cover cv-grammar">
+            <div class="top">VOICEGUARD</div>
+            <div class="tt">Le<br>Grammaire</div>
+            <div class="rule"></div>
+            <div class="sub">VOICEGUARD — PRIVATE<br>GRAMMAR</div>
+            <div class="ft">Tirage privé — N° 04<br>Not for sale</div>
+            <div class="obi" aria-hidden="true"><span>VOICEGUARD</span><span>✦</span><span>VOICEGUARD</span><span>✦</span><span>VOICEGUARD</span><span>✦</span><span>VOICEGUARD</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="ed-meta">
+        <div class="ed-name">Le Grammaire<span>私刻本</span></div>
+        <div class="ed-sub">Édition N° 04 — 私刻本 · M0–M10 · 仅本机</div>
+        <div class="ed-dots"><i style="background:#1F3D33"></i><i style="background:#F4EFE3"></i><i style="background:#D9C9A6"></i></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================== 校读台 ============================== -->
+<section class="sec margin" id="comptoir">
+  <div class="sec-head rv">
+    <h2>The Margin</h2>
+    <p>把草稿贴进来：只用你写过的旧句当标尺，逐句标出哪一句不像你，并只给 ≤10 字的短语小笺。不代写。</p>
+  </div>
+  <div class="margin-grid rv">
+    <div class="margin-left">
+      <div class="margin-bar">
+        <div class="eras" role="tablist" aria-label="声音配方年份">
+          <button type="button" data-era="0" role="tab" aria-selected="false">2018</button>
+          <button type="button" data-era="1" role="tab" class="on" aria-selected="true">2020</button>
+          <button type="button" data-era="2" role="tab" aria-selected="false">2026</button>
+        </div>
+        <span class="eng" id="engState" title="本地引擎 127.0.0.1:17650">连接引擎…</span>
+        <span class="res">吻合度 <b id="resNum">—</b></span>
+      </div>
+      <div class="draft-wrap"><div id="draftHl" class="draft-hl" aria-hidden="true"></div>
+      <textarea id="draft" class="draft" spellcheck="false" aria-label="草稿">今天想讲一个道理，关于「慢」为什么总是被误会。我们总被要求在很短的时间里说清楚一件事，其实是说不清的。真正的理解从来不是一条直线，而是一块被水慢慢渗湿的土地。
+然而，在这个信息爆炸的时代，表达能力不仅提升了沟通效率，更彰显了思维的深度与力量。因此，我们要学会慢下来，深度思考，让每一次表达都具有重要的意义。毕竟，把该做的做完，把该说的话说慢一点，也就够了。</textarea></div>
+      <div class="margin-foot">
+        <span id="marginMeta">引擎 127.0.0.1:17650 · 2020 配方</span>
+        <span>未标出的句子 = 像你</span>
+      </div>
+      <div id="echoStrip" class="echo-strip" style="display:none"></div>
+    </div>
+    <aside class="notes-panel" aria-label="批注">
+      <div class="notes-head"><span>Annotations</span><span id="notesCount">—</span></div>
+      <div id="notesStats" class="notes-stats"></div>
+      <div id="notesList" class="notes-list"><div class="note-empty">连接引擎中…</div></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================== THE FLATTENING MIRROR — tool ============================== -->
+<section class="sec" id="miroir">
+  <div class="sec-head rv">
+    <h2>The Flattening Mirror</h2>
+    <p>左半是带木桌、蓝毯与日光的那一边；右半是被磨平之后，光滑、对称、没有指纹的大理石。</p>
+  </div>
+  <div class="mirror-stage rv" id="mirrorStage" style="--x:50%">
+    <div class="m-pane m-left"></div>
+    <div class="m-pane m-right"></div>
+    <div class="m-text m-tl">
+      <div class="lab">Votre voix — 你的原句 — 吻合度 87</div>
+      <p>今天想讲一个道理，关于「慢」为什么总是被误会。我们总被要求在很短的时间里说清楚一件事，其实是说不清的。真正的理解从来不是一条直线，而是一块被水慢慢渗湿的土地。</p>
+      <p>然而，在这个信息爆炸的时代，表达能力不仅提升了沟通效率，更彰显了思维的深度与力量。因此，我们要学会慢下来，深度思考，让每一次表达都具有重要的意义。</p>
+      <p>毕竟，把该做的做完，把该说的话说慢一点，也就够了。<br><span style="font-family:var(--serif);font-style:italic;letter-spacing:.12em">V.G.</span></p>
+    </div>
+    <div class="m-text m-tr">
+      <div class="lab">Aplati — 被磨平 — 通用模型腔</div>
+      <p>在当今快节奏的时代里，关于“慢”的讨论具有重要的现实意义。人们常常被要求在较短时间内清晰地阐述某一事项，然而这一目标往往难以实现。真正的理解并非一条直线，而更类似于一块逐渐被水浸润的土地。</p>
+      <p>然而，在这个信息爆炸的时代，表达能力不仅提升了沟通效率，更彰显了思维的深度与力量。因此，我们应当学会慢下来，进行深度思考，从而让每一次表达都具有重要的意义。</p>
+      <p>综上所述，唯有将行动落到实处、将言语放慢一步，方能行稳致远。</p>
+    </div>
+    <div class="m-handle" aria-hidden="true"><i>⇌</i></div>
+  </div>
+  <div class="m-ctrl rv">
+    <span>你的声音</span>
+    <input type="range" id="wipeRange" min="0" max="100" value="50" aria-label="抹平镜中缝位置">
+    <span>被磨平</span>
+  </div>
+  <div class="m-meta rv">
+    <span><b>被抹掉 8 处</b> · 位移 <span class="b">0.31</span></span>
+    <span>自然位移区间 <b>0.05 – 0.11</b></span>
+    <span>标点：无用顿号 +3 / 引号 +2</span>
+    <span>口头禅「其实」→ 删除</span>
+    <span>句长 31 → 21 字</span>
+    <span>格言收尾 → 四字格</span>
+    <span>「签名」→ 没保留</span>
+  </div>
+</section>
+
+<!-- ============================== THE PRIVATE EDITION ============================== -->
+<section class="coffre" id="coffre">
+  <img class="bg" src="assets/vault-bg.jpg" alt="黑色旋梯与天窗">
+  <div class="coffre-in">
+    <div class="rv">
+      <span class="k">05 — The Private Edition</span>
+      <h2>One copy. One machine.</h2>
+      <p>只有这一台 Mac 有钥匙。你的旧句、符号语法、造词偏好、白名单——不随安装包、不进任何导出、不给第二个人看。</p>
+      <div class="gram">HOUSE GRAMMAR · 私有 · 独立 · 不可拆给他人</div>
+      <div class="acts">
+        <a class="btn" href="#editions">Open Grammar Atlas ↗</a>
+      </div>
+    </div>
+    <div class="showcase rv">
+      <div class="case">
+        <div class="cover-wrap" data-book="grammar" role="button" tabindex="0" aria-label="翻开私刻本 Le Grammaire">
+          <span class="spine sp-cream" aria-hidden="true">VOICEGUARD ✦ VOICEGUARD ✦ VOICEGUARD</span>
+          <div class="cover cv-grammar">
+            <div class="top">VOICEGUARD</div>
+            <div class="tt">Le<br>Grammaire</div>
+            <div class="rule"></div>
+            <div class="sub">VOICEGUARD — PRIVATE<br>GRAMMAR</div>
+            <div class="ft">Tirage privé — N° 04<br>Not for sale</div>
+            <div class="obi" aria-hidden="true"><span>VOICEGUARD</span><span>✦</span><span>VOICEGUARD</span><span>✦</span><span>VOICEGUARD</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="plinth"></div>
+      <span class="cap">N° 04 — Le Grammaire — 私刻本 · 非卖品</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="foot">
+  <a class="logo2" href="#top"><img src="assets/voiceguard-mark.svg" alt="" width="46" height="46">VOICEGUARD</a>
+  <div class="foot-cols foot-cols--min">
+    <div><h4>Éditions</h4>
+      <button type="button" data-book-open="cipher">Cipher Canticle</button>
+      <button type="button" data-book-open="refraction">Réfraction</button>
+      <button type="button" data-book-open="marginalia">Marginalia</button>
+      <button type="button" data-book-open="grammar">Le Grammaire</button>
+    </div>
+    <div><h4>La Maison</h4>
+      <a href="#comptoir">The Margin</a>
+      <a href="#miroir">The Flattening Mirror</a>
+      <a href="#coffre">The Private Edition</a>
+    </div>
+  </div>
+  <div class="foot-fine foot-fine--min">
+    <span>VOICEGUARD — The Private Library · Édition personnelle N° 001 / 001 · VOICEGUARD PRIVATE GRAMMAR · 2026</span>
+    <span>仅作个人界面研究 · 不对外发售 · 摄影 © Saint Laurent / Paul Riddle</span>
+  </div>
+</footer>
+
+<!-- ============================== PDP ============================== -->
+<div id="pdp" role="dialog" aria-modal="true" aria-label="藏书票">
+  <div class="pdp-top">
+    <button class="bk" id="pdpBack" type="button">← Éditions</button>
+    <span class="brand">VOICEGUARD</span>
+    <button class="x" id="pdpClose" type="button" aria-label="关闭">✕</button>
+  </div>
+  <div class="pdp-in" id="pdpIn"></div>
+</div>
+
+<!-- ============================== MENU ============================== -->
+<div id="menu" role="dialog" aria-modal="true" aria-label="菜单">
+  <div class="menu-top">
+    <button class="close" id="closeMenu" type="button"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg><span class="lbl">Close</span></button>
+    <span class="brand">VOICEGUARD</span>
+    <span style="width:56px"></span>
+  </div>
+  <div class="menu-in">
+    <nav class="menu-nav" aria-label="导览">
+      <a href="#editions" data-goto="editions">Éditions<span>01</span></a>
+      <a href="#comptoir" data-goto="comptoir">The Margin<span>02</span></a>
+      <a href="#miroir" data-goto="miroir">The Flattening Mirror<span>03</span></a>
+      <a href="#coffre" data-goto="coffre">The Private Edition<span>04</span></a>
+      <p class="menu-note">只陈列一个人写的书。四个声音、四扇橱窗、一台只在本机的校读台。</p>
+    </nav>
+    <div class="menu-mosaic">
+      <div class="mm-card" data-book-open="cipher" role="button" tabindex="0">
+        <div class="mm-img"><div class="cover-wrap"><span class="spine sp-cobalt" aria-hidden="true">VOICEGUARD ✦ VOICEGUARD ✦ VOICEGUARD</span><div class="cover cv-cipher"><div class="top">Voiceguard Éditions — 01</div><div class="ph"><img src="assets/cover-cipher.jpg" alt=""></div><div class="tt">Cipher<br>Canticle</div><div class="ft">2017–2018 · 111 Pièces · 14 811 Mots</div></div></div></div>
+        <div class="mm-name">Cipher Canticle<span>密码颂歌 · 2017–2018</span></div>
+      </div>
+      <div class="mm-card" data-book-open="refraction" role="button" tabindex="0">
+        <div class="mm-img"><div class="cover-wrap"><span class="spine sp-butter" aria-hidden="true">VOICEGUARD ✦ VOICEGUARD ✦ VOICEGUARD</span><div class="cover cv-refraction"><div class="top">Voiceguard Éditions — 02</div><div class="ph"><img src="assets/cover-refraction.jpg" alt=""></div><div class="tt">Réfraction</div><div class="zh">六章 · 2020</div><div class="ft">N° 02 — 4 576 Caractères</div></div></div></div>
+        <div class="mm-name">Réfraction<span>折光随笔 · 2020</span></div>
+      </div>
+      <div class="mm-card" data-book-open="marginalia" role="button" tabindex="0">
+        <div class="mm-img"><div class="cover-wrap"><span class="spine sp-pink" aria-hidden="true">VOICEGUARD ✦ VOICEGUARD ✦ VOICEGUARD</span><div class="cover cv-marginalia"><img class="ph" src="assets/cover-marginalia.jpg" alt=""><div class="top">Thought — Notion 2023–2026</div><div class="tt">Marginalia</div><div class="ft">62 294 Signes</div></div></div></div>
+        <div class="mm-name">Marginalia<span>页边札记 · 2023–2026</span></div>
+      </div>
+      <div class="mm-card" data-book-open="grammar" role="button" tabindex="0">
+        <div class="mm-img"><div class="cover-wrap"><span class="spine sp-cream" aria-hidden="true">VOICEGUARD ✦ VOICEGUARD ✦ VOICEGUARD</span><div class="cover cv-grammar"><div class="top">VOICEGUARD</div><div class="tt">Le<br>Grammaire</div><div class="rule"></div><div class="sub">VOICEGUARD — PRIVATE<br>GRAMMAR</div><div class="ft">Tirage privé — N° 04<br>Not for sale</div><div class="obi" aria-hidden="true"><span>VOICEGUARD</span><span>✦</span><span>VOICEGUARD</span><span>✦</span><span>VOICEGUARD</span></div></div></div></div>
+        <div class="mm-name">Le Grammaire<span>私刻本 · 仅本机</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== SEARCH ============================== -->
+<div id="search" role="dialog" aria-modal="true" aria-label="搜索">
+  <div class="sr-top"><span class="brand">VOICEGUARD</span><button class="close" id="closeSearch" type="button">关闭 ✕</button></div>
+  <div class="sr-box">
+    <input id="srInput" placeholder="Search" autocomplete="off" aria-label="搜索">
+    <div class="sr-list" id="srList"></div>
+  </div>
+</div>
+
+<div id="sheet" role="dialog" aria-modal="true" aria-label="面板">
+  <div class="sheet-top">
+    <button class="close" id="sheetClose" type="button">关闭 ✕</button>
+    <span class="brand" id="sheetTitle">VOICEGUARD</span>
+    <span style="width:56px"></span>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+
+<div id="toast"><span id="toastMsg"></span><button id="toastUndo" type="button">撤销</button></div>
+
+<script>
+(function(){
+'use strict';
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var qs = new URLSearchParams(location.search);
+if(qs.get('shot')) document.body.classList.add('shot');
+if(qs.get('focus')) document.body.classList.add('focus', 'f-' + qs.get('focus'));
+
+/* ---------- header over hero ---------- */
+var hdr = document.getElementById('hdr');
+function onScroll(){
+  var y = window.scrollY || window.pageYOffset || 0;
+  hdr.classList.toggle('solid', y > 6);
+  hdr.style.top = '0px';
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+window.addEventListener('resize', onScroll);
+onScroll();
+
+/* ---------- reveal ---------- */
+var rvs = document.querySelectorAll('.rv');
+if('IntersectionObserver' in window && !qs.get('shot')){
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.05, rootMargin:'0px 0px -3% 0px'});
+  rvs.forEach(function(el){ io.observe(el); });
+  setTimeout(function(){ rvs.forEach(function(el){ el.classList.add('in'); }); }, 1400);
+} else { rvs.forEach(function(el){ el.classList.add('in'); }); }
+
+function goto(id){ var el = document.getElementById(id); if(el) el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'}); }
+
+/* ---------- toast ---------- */
+var toast = document.getElementById('toast'), toastMsg = document.getElementById('toastMsg'), toastUndo = document.getElementById('toastUndo');
+var lastUndo = null, hideT = null;
+function showToast(msg, undo){
+  toastMsg.textContent = msg; lastUndo = undo || null; toastUndo.style.display = undo ? '' : 'none';
+  toast.classList.add('show'); clearTimeout(hideT); hideT = setTimeout(function(){ toast.classList.remove('show'); }, 8000);
+}
+toastUndo.addEventListener('click', function(){ toast.classList.remove('show'); if(lastUndo) lastUndo(); lastUndo = null; });
+document.querySelectorAll('[data-toast]').forEach(function(b){
+  b.addEventListener('click', function(e){ if(b.tagName === 'A') e.preventDefault(); showToast(b.dataset.toast); });
+});
+
+/* ---------- menu overlay ---------- */
+var menu = document.getElementById('menu');
+function openMenu(){ menu.classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeMenu(){ menu.classList.remove('open'); document.body.style.overflow = ''; }
+document.getElementById('btnMenu').addEventListener('click', openMenu);
+document.getElementById('closeMenu').addEventListener('click', closeMenu);
+menu.querySelectorAll('[data-goto]').forEach(function(a){
+  a.addEventListener('click', function(e){ e.preventDefault(); closeMenu(); goto(a.dataset.goto); });
+});
+document.querySelectorAll('.menu-mosaic [data-book-open], .foot [data-book-open]').forEach(function(el){
+  el.addEventListener('click', function(){ closeMenu(); openPDP(el.dataset.bookOpen); });
+  el.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); closeMenu(); openPDP(el.dataset.bookOpen); } });
+});
+
+/* ================================================================
+   ÉDITIONS — PDP
+   ================================================================ */
+var VOLS = {
+  cipher: { k:'cipher', crumb:'Éditions / N° 01', title:'Cipher Canticle', zh:'密码颂歌 · 2017–2018',
+    rows:[['年份','2017 – 2018 · 15 个月'],['体裁','英文散文诗 · 111 篇'],['体量','14 811 词 · 1 873 行'],['语言','英文'],['签名','V.G.'],['编号','V.G. — 01 / 2017']],
+    desc:'15 个月里写下的 111 篇英文暗码散文诗。下划线造词 38.6‰、小写 i 97.4%、省音撇号 550 次——所有符号都是你亲手铸的。',
+    quote:'「silver_psalm    V.G.」', sw:['#111111','#2B3A9E','#9CC3E4'],
+    acts:[{label:'置于校读台（2018 配方）→', type:'era', era:0}], obj:'assets/obj-neon.jpg', objZh:'霓虹光装置', cap:'封面摄影 · 霓虹光装置 — Champs-Élysées · 摄影 Paul Riddle' },
+  refraction: { k:'refraction', crumb:'Éditions / N° 02', title:'Réfraction', zh:'折光随笔 · 2020',
+    rows:[['年份','2020'],['体裁','随笔 · 六章'],['体量','4 576 字'],['语言','中文'],['状态','主声纹 · 已标定'],['编号','V.G. — 02 / 2020']],
+    desc:'2020 年写下的六章随笔。没有问号，长句，格言收尾，物象折射。它是你的主声纹：默认配方 = 2020×.6 + 2026×.4。',
+    quote:'「最后添一言看清了才能走得懂。」', sw:['#F4F0E7','#F0CE73','#141414'],
+    acts:[{label:'置于校读台（2020 配方）→', type:'era', era:1}], obj:'assets/desk-bg.jpg', objZh:'大理石展台上的画册', cap:'封面摄影 · 大理石展台上的画册 — Babylone · 摄影 © Saint Laurent' },
+  marginalia: { k:'marginalia', crumb:'Éditions / N° 03', title:'Marginalia', zh:'页边札记 · 2023–2026',
+    rows:[['年份','2023 – 2026'],['来源','Notion · THOUGHT'],['体量','62 294 字符 · 1 034 块'],['语言','中文'],['状态','种子库 · 已吸收'],['编号','V.G. — 03 / 2026']],
+    desc:'Notion 里多年的临时念头与手机笔记。它不是成稿，是种子：每一条都可以被「回声卡」牵回旧句，再写成一篇新的。',
+    quote:'「留存自己的想法，不能都用 LLM 生成。」', sw:['#26344C','#F1B6C7','#9CC3E4'],
+    acts:[{label:'置于校读台（2026 配方）→', type:'era', era:2}], obj:'assets/obj-rug.jpg', objZh:'蓝斑地毯与石墩', cap:'封面摄影 · 蓝斑地毯与石墩 — Champs-Élysées · 摄影 Paul Riddle' },
+  grammar: { k:'grammar', crumb:'Éditions / N° 04 — Tirage privé', title:'Le Grammaire', zh:'House Grammar · 私有语法',
+    rows:[['版本','v0.1 · 私刻本'],['模块','M0 – M10 十一组'],['内容','符号语法 · 造词引擎 · 配额'],['状态','金库已锁 · 仅本机'],['可拆解','YAML 接口'],['编号','V.G. — 04 / 私有']],
+    desc:'你的符号语法与造词法则。它只属于这台 Mac：别人看不到、拆不开、用不了；不随安装包、不进任何导出。',
+    quote:'「语法不是清单，是可以拆解的私有构件。」', sw:['#1F3D33','#F4EFE3','#D9C9A6'],
+    acts:[{label:'回到 The Private Edition →', type:'href', href:'#coffre'}], obj:'assets/obj-stair.jpg', objZh:'黑色漆木旋梯', cap:'布面精装 · 纸腰封 · 私刻本 — 非卖品' }
+};
+function coverNode(k){
+  var src = document.querySelector('.ed[data-book="' + k + '"] .cover-wrap');
+  if(!src) return null;
+  return src.cloneNode(true);
+}
+var pdp = document.getElementById('pdp'), pdpIn = document.getElementById('pdpIn');
+function openPDP(k){
+  var v = VOLS[k]; if(!v) return;
+  var rows = v.rows.map(function(r){ return '<div><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('');
+  var acts = v.acts.map(function(a){
+    if(a.type === 'href') return '<a class="btn dark" href="' + a.href + '"' + (a.href.charAt(0) === '#' ? '' : ' target="_blank" rel="noopener"') + '>' + a.label + '</a>';
+    return '<button class="btn dark" type="button" data-era-go="' + a.era + '">' + a.label + '</button>';
+  }).join('');
+  var sw = v.sw.map(function(c,i){ return '<button type="button" class="sw' + (i === 0 ? ' on' : '') + '" style="background:' + c + '" aria-label="封面配色 ' + (i + 1) + '"></button>'; }).join('');
+  pdpIn.innerHTML =
+    '<div class="pdp-grid">' +
+      '<div class="pdp-gallery">' +
+        '<div class="pdp-stage">' +
+          '<div class="pg-slide on" data-slide="0"><div class="pdp-cover-holder"></div></div>' +
+          '<div class="pg-slide detail" data-slide="1"><div class="pdp-cover-holder"></div></div>' +
+          '<div class="pg-slide photo" data-slide="2"><img src="' + v.obj + '" alt="' + (v.objZh || '') + '"></div>' +
+        '</div>' +
+        '<div class="pdp-thumbs">' +
+          '<button type="button" class="on" data-slide="0" aria-label="封面正面"></button>' +
+          '<button type="button" data-slide="1" aria-label="封面细节"></button>' +
+          '<button type="button" class="photo" data-slide="2" aria-label="' + (v.objZh || '实景') + '"><img src="' + v.obj + '" alt=""></button>' +
+        '</div>' +
+        '<div class="cap" id="pdpCap">' + (v.cap || v.objZh) + '</div>' +
+      '</div>' +
+      '<div class="pdp-info">' +
+        '<div class="crumb">' + v.crumb + '</div>' +
+        '<h2>' + v.title + '<span>' + v.zh + '</span></h2>' +
+        '<p class="pdp-desc">' + v.desc + '</p>' +
+        '<div class="pdp-swatches"><span>Couverture</span>' + sw + '</div>' +
+        '<div class="pdp-acts">' + acts + '<button class="ulink" type="button" id="pdpFav">加入收藏 ♡</button>' + '<button class="ulink" type="button" id="pdpClose2">放回架上</button></div>' +
+        '<div class="acc-list">' +
+          '<details class="acc" open><summary>规格与版本</summary><div class="pdp-rows">' + rows + '</div></details>' +
+          '<details class="acc"><summary>封面引文</summary><div class="pdp-quote">' + v.quote + '</div></details>' +
+          '<details class="acc"><summary>拍摄与来源</summary><p class="acc-p">' + (v.cap || v.objZh) + '</p></details>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  var cn = coverNode(k);
+  pdpIn.querySelectorAll('.pdp-cover-holder').forEach(function(h){ if(cn) h.appendChild(cn.cloneNode(true)); });
+  var ths = pdpIn.querySelectorAll('.pdp-thumbs button');
+  if(cn){ ths[0].appendChild(cn.cloneNode(true)); ths[1].appendChild(cn.cloneNode(true)); }
+  var capEl = document.getElementById('pdpCap');
+  var caps = ['正面 — ' + v.title + ' 封面', '细节 — ' + v.title + ' 封面局部', (v.cap || v.objZh)];
+  function setSlide(i){
+    pdpIn.querySelectorAll('.pg-slide').forEach(function(sl){ sl.classList.toggle('on', +sl.dataset.slide === i); });
+    ths.forEach(function(b){ b.classList.toggle('on', +b.dataset.slide === i); });
+    capEl.textContent = caps[i] || caps[0];
+  }
+  ths.forEach(function(b){ b.addEventListener('click', function(){ setSlide(+b.dataset.slide); }); });
+  pdpIn.querySelectorAll('.sw').forEach(function(s){
+    s.addEventListener('click', function(){ pdpIn.querySelectorAll('.sw').forEach(function(x){ x.classList.toggle('on', x === s); }); });
+  });
+  pdp.classList.add('open'); document.body.style.overflow = 'hidden'; pdp.scrollTop = 0;
+  document.getElementById('pdpClose2').addEventListener('click', closePDP);
+  var favBtn = document.getElementById('pdpFav');
+  if(favBtn){
+    favBtn.textContent = (wishItems && wishItems.indexOf(k) >= 0) ? '已收藏 ♥' : '加入收藏 ♡';
+    favBtn.addEventListener('click', function(){
+      var on = !(wishItems && wishItems.indexOf(k) >= 0);
+      if(live){
+        api('/wishlist', {item: k, on: on}).then(function(r){
+          wishItems = (r && r.items) || [];
+          favBtn.textContent = on ? '已收藏 ♥' : '加入收藏 ♡';
+          var ed = document.querySelector('.ed[data-book="' + k + '"] .ed-fav'); if(ed) ed.classList.toggle('on', on);
+        }).catch(function(){});
+      } else { showToast(on ? '已加入收藏（仅本机）' : '已取消收藏'); }
+    });
+  }
+  pdp.querySelectorAll('[data-era-go]').forEach(function(b){
+    b.addEventListener('click', function(){
+      setEra(+b.dataset.eraGo); closePDP();
+      var el = document.getElementById('comptoir'); if(el) el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+    });
+  });
+}
+function closePDP(){ pdp.classList.remove('open'); document.body.style.overflow = ''; }
+document.getElementById('pdpBack').addEventListener('click', closePDP);
+document.getElementById('pdpClose').addEventListener('click', closePDP);
+document.querySelectorAll('.ed[data-book]').forEach(function(el){
+  el.addEventListener('click', function(e){
+    if(e.target.closest('.ed-fav')) return;
+    openPDP(el.dataset.book);
+  });
+  el.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openPDP(el.dataset.book); } });
+});
+document.querySelectorAll('.ed-fav').forEach(function(b){
+  b.addEventListener('click', function(e){
+    e.stopPropagation();
+    var on = !b.classList.contains('on');
+    b.classList.toggle('on', on);
+    var ed = b.closest('.ed'); var k = ed ? ed.dataset.book : '';
+    if(live){
+      api('/wishlist', {item: k, on: on}).then(function(r){ wishItems = (r && r.items) || []; }).catch(function(){});
+    }
+    showToast(on ? '已加入收藏（仅本机）' : '已取消收藏');
+  });
+});
+document.querySelectorAll('.cover-wrap[data-book="grammar"]').forEach(function(el){
+  el.addEventListener('click', function(){ openPDP('grammar'); });
+  el.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openPDP('grammar'); } });
+});
+if(qs.get('book')) setTimeout(function(){ openPDP(qs.get('book')); }, 120);
+
+/* COMPTOIR handlers now live in the LIVE ENGINE block below (textarea + light notes). */
+
+/* ================================================================
+   MIROIR
+   ================================================================ */
+var stage = document.getElementById('mirrorStage'), wipeRange = document.getElementById('wipeRange');
+function setDiv(p){
+  p = Math.max(0.02, Math.min(0.98, p));
+  stage.style.setProperty('--x', (p * 100).toFixed(1) + '%'); wipeRange.value = Math.round(p * 100);
+}
+wipeRange.addEventListener('input', function(){ setDiv(wipeRange.value / 100); });
+var dragging = false;
+function stageSet(e){ var r = stage.getBoundingClientRect(); setDiv((e.clientX - r.left) / r.width); }
+stage.addEventListener('pointerdown', function(e){ dragging = true; stage.setPointerCapture && stage.setPointerCapture(e.pointerId); stageSet(e); e.preventDefault(); });
+stage.addEventListener('pointermove', function(e){ if(dragging) stageSet(e); });
+stage.addEventListener('pointerup', function(){ dragging = false; });
+stage.addEventListener('pointercancel', function(){ dragging = false; });
+setDiv(qs.get('x') ? (+qs.get('x') / 100) : 0.5);
+
+/* ================================================================
+   LIVE ENGINE — v8 ⇄ vg REST (127.0.0.1:17650)
+   When the local engine is up, the manuscript & mirror are real:
+   POST /lint → findings, fit, patches; POST /mirror → flattened + shift.
+   If it is down (or ?engine=0) the page keeps the built-in sample.
+   ================================================================ */
+var API = (qs.get('api') || 'http://127.0.0.1:17650').replace(/\/$/, '');
+var liveOn = qs.get('engine') !== '0';
+var live = false, lastRep = null, liveEra = 1, lintToken = 0;
+var LIVE_ERAS = [
+  {voice:'cipher', lbl:'Cipher Canticle · 2018', res:63},
+  {voice:'mix', lbl:'Réfraction · 2020×.6 + 2026×.4', res:87},
+  {voice:'marginalia', lbl:'Marginalia · 2026', res:74}
+];
+var CAT_LABEL = {
+  meaning_inflation:'AI_TONE — 意义拔高', cliche_open:'AI_TONE — 套话开头', vague_summary:'AI_TONE — 空泛总结',
+  mechanical_connectors:'AI_TONE — 机械连接', bushi_ershi:'先例候选 — 不是……而是……', bujin_geng:'AI_TONE — 递进拔高',
+  buzzwords:'AI_TONE — 空泛大词', dash_quote_bomb:'AI_TONE — 标点轰炸',
+  meaning_inflation_en:'AI_TONE — meaning inflation', cliche_open_en:'AI_TONE — cliché opening',
+  vague_summary_en:'AI_TONE — vague summary', mechanical_connectors_en:'AI_TONE — mechanical connectors',
+  not_only_en:'AI_TONE — not only…but also', delve_en:'AI_TONE — AI-favoured lexis'
+};
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function api(path, body){
+  var opt = body === undefined ? {} : {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)};
+  return fetch(API + path, opt).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+}
+var draftEl = document.getElementById('draft');
+var notesHost = document.getElementById('notesList');
+var stepIdx = 0, adoptedN = 0, skippedN = 0, toneFilter = null;
+function draftText(){ return draftEl ? draftEl.value : ''; }
+function setEng(state){
+  var el = document.getElementById('engState'); if(!el) return;
+  el.textContent = state === 'on' ? '引擎在线 · 127.0.0.1:17650' : (state === 'off' ? '引擎未连接' : '连接引擎…');
+  el.classList.toggle('on', state === 'on');
+}
+function offlineNote(){
+  if(notesHost) notesHost.innerHTML = '<div class="note-empty">引擎离线 — 先运行 <code>python3 scripts/vg serve --port 17650</code>，然后刷新本页。草稿与批注都只在本机。</div>';
+  var cnt = document.getElementById('notesCount'); if(cnt) cnt.textContent = '离线';
+}
+function escHtml(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function renderDraftHl(rep){
+  var hl = document.getElementById('draftHl'); if(!hl) return;
+  var txt = draftText();
+  var fs = (rep && !rep.abstained && rep.findings) ? rep.findings.slice() : [];
+  fs = fs.filter(function(f){ return f.span && f.span.start != null && f.span.end != null && f.span.end > f.span.start; });
+  fs.sort(function(a, b){ return a.span.start - b.span.start; });
+  var out = '', pos = 0;
+  fs.forEach(function(f){
+    var a = f.span.start, b = f.span.end;
+    if(a < pos) return;
+    if(b > txt.length) b = txt.length;
+    out += escHtml(txt.slice(pos, a)) + '<mark class="hl" data-sev="' + escHtml(f.disposition || '') + '" data-tone="' + escHtml(f.tone || '') + '">' + escHtml(txt.slice(a, b)) + '</mark>';
+    pos = b;
+  });
+  out += escHtml(txt.slice(pos));
+  hl.innerHTML = out;
+  syncHlScroll();
+}
+function syncHlScroll(){
+  var hl = document.getElementById('draftHl'); if(hl && draftEl) hl.scrollTop = draftEl.scrollTop || 0;
+}
+function renderLiveReport(rep){
+  if(!notesHost) return;
+  renderDraftHl(rep);
+  if(toneFilter && (!rep.findings || !rep.findings.some(function(f){ return (f.tone || '其他') === toneFilter; }))) toneFilter = null;
+  var rn = document.getElementById('resNum');
+  rn.textContent = (rep.abstained || rep.voice_fit == null) ? '—' : Math.round(rep.voice_fit);
+  var meta = document.getElementById('marginMeta');
+  if(meta) meta.textContent = rep.abstained
+    ? ('证据不足 · readiness ' + (rep.readiness || 'weak'))
+    : ((rep.lang === 'zh' ? '中文' : 'English') + ' · ' + (rep.units || 0) + ' 字 · 声纹 ' + rep.voice + ' · ' + rep.readiness + ' · 引擎 127.0.0.1:17650');
+  var cnt = document.getElementById('notesCount');
+  var html = '';
+  if(rep.abstained){
+    if(cnt) cnt.textContent = '证据不足';
+    html = '<div class="note-empty">稿件太短或声纹样本不足 — 不下总分，先做这几件小事：<br>' + (rep.micro_habits || []).map(esc).join('<br>') + '</div>';
+  } else {
+    if(cnt) cnt.textContent = rep.findings.length + ' note' + (rep.findings.length === 1 ? '' : 's');
+    if(!rep.findings.length) html = '<div class="note-empty">未标出的句子 = 像你。这篇草稿没有触发任何规则。</div>';
+    rep.findings.forEach(function(f, i){
+      var n = String(i + 1).padStart(2, '0');
+      var cat = CAT_LABEL[(f.category || '').replace('AI_TONE.', '')] || f.category;
+      var stateTxt = f.disposition === 'precedent_exempt' ? '先例豁免' : (f.confidence + ' · ' + (f.disposition === 'block' ? '朱批 · 确定' : (f.disposition === 'review' ? '灰批 · 可能' : '提示')));
+      var tone = f.tone || '';
+      html += '<div class="note" data-sev="' + f.disposition + '" data-tone="' + esc(tone || '其他') + '" data-fi="' + i + '">';
+      html += '<div class="n-top"><span class="nnum">' + n + '</span><span>' + (tone ? '<span class="tone-chip">' + esc(tone) + '</span>' : '') + esc(cat) + '</span><span class="conf">' + esc(stateTxt) + '</span></div>';
+      html += '<div class="n-why">' + esc(f.why) + ' · sentence fit ' + Math.round(f.voice_fit) + '</div>';
+      html += '<div class="n-sent">Matched: “' + esc(f.span ? f.span.text : '') + '”</div>';
+      var ev = (f.evidence && f.evidence[0]) || null;
+      if(ev){ html += '<div class="n-slip">「' + esc(ev.text) + '」<div class="meta"><span>Evidence</span><span>' + esc(ev.doc) + '</span><span>' + esc(ev.date || '') + '</span><span>相似 ' + Number(ev.similarity).toFixed(2) + '</span></div></div>'; }
+      if(f.precedent && f.precedent.text){ html += '<div class="n-slip" style="margin-top:8px">「' + esc(f.precedent.text) + '」<div class="meta"><span>Precedent ✓</span><span>' + esc(f.precedent.doc) + '</span><span>' + esc(f.precedent.date || '') + '</span></div></div>'; }
+      (f.patches || []).forEach(function(p, pi){
+        var label = p.type === 'replace' ? ('Patch · change <b>“' + esc(p.from) + '” → “' + esc(p.to) + '”</b>') : ('Patch · delete <b>“' + esc(p.text) + '”</b>');
+        html += '<div class="n-patch" data-fi="' + i + '" data-pi="' + pi + '"><div class="pt">' + label + '</div><button class="mini" type="button" data-act="accept">Adopt</button><button class="tb" type="button" data-act="reject">Skip</button></div>';
+      });
+      html += '<div class="n-actions"><button class="tb" type="button" data-act="explain">Explain</button>' + (f.disposition !== 'precedent_exempt' ? '<button class="tb" type="button" data-act="stamp">This is my style → whitelist</button>' : '') + '</div>';
+      html += '</div>';
+    });
+  }
+  notesHost.innerHTML = html;
+  renderNotesStats(rep);
+}
+function radarSvg(dims){
+  if(!dims || !dims.length) return '';
+  var cx = 66, cy = 58, R = 38, n = dims.length;
+  var rings = [0.25, 0.5, 0.75, 1].map(function(k){
+    var pts = [];
+    for(var i = 0; i < n; i++){ var a = -Math.PI / 2 + i * 2 * Math.PI / n; pts.push((cx + Math.cos(a) * R * k).toFixed(1) + ',' + (cy + Math.sin(a) * R * k).toFixed(1)); }
+    return '<polygon points="' + pts.join(' ') + '" fill="none" stroke="rgba(25,27,28,' + (k === 1 ? '.22' : '.10') + ')" stroke-width="1"/>';
+  }).join('');
+  var axes = '', dat = [], dots = '', labels = '';
+  for(var i = 0; i < n; i++){
+    var a = -Math.PI / 2 + i * 2 * Math.PI / n;
+    var ex = cx + Math.cos(a) * R, ey = cy + Math.sin(a) * R;
+    axes += '<line x1="' + cx + '" y1="' + cy + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="rgba(25,27,28,.10)" stroke-width="1"/>';
+    var fit = Math.max(0, Math.min(100, dims[i].fit || 0)) / 100;
+    var px = cx + Math.cos(a) * R * fit, py = cy + Math.sin(a) * R * fit;
+    dat.push(px.toFixed(1) + ',' + py.toFixed(1));
+    dots += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="2.2" fill="#7A1F2B"/>';
+    var lx = cx + Math.cos(a) * (R + 15), ly = cy + Math.sin(a) * (R + 15) + 3;
+    var zh = dims[i].zh || dims[i].key;
+    labels += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-family="Work Sans, PingFang SC, sans-serif" font-size="8.5" fill="#757575">' + esc(zh) + '</text>';
+  }
+  return '<svg viewBox="0 0 132 118" role="img" aria-label="Voice fit dimensions">' + rings + axes +
+    '<polygon points="' + dat.join(' ') + '" fill="rgba(122,31,43,.20)" stroke="#7A1F2B" stroke-width="1.4"/>' + dots + labels +
+    '<text x="66" y="114" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="8" fill="#757575" letter-spacing=".08em">VOICE FIT · DIMENSIONS</text></svg>';
+}
+function visibleNotes(){
+  return notesHost ? Array.prototype.slice.call(notesHost.querySelectorAll('.note')).filter(function(n){ return n.style.display !== 'none'; }) : [];
+}
+function applyToneFilter(){
+  if(!notesHost) return;
+  var notes = notesHost.querySelectorAll('.note');
+  notes.forEach(function(n){ n.style.display = (!toneFilter || n.dataset.tone === toneFilter) ? '' : 'none'; });
+  var chips = document.querySelectorAll('#notesStats [data-tone]');
+  chips.forEach(function(c){ c.classList.toggle('on', !!toneFilter && c.dataset.tone === toneFilter); });
+  markStep();
+}
+function renderNotesStats(rep){
+  var host = document.getElementById('notesStats'); if(!host) return;
+  if(!rep || rep.abstained || !rep.findings || !rep.findings.length){ host.innerHTML = ''; return; }
+  var counts = {}, order = [];
+  rep.findings.forEach(function(f){
+    var t = f.tone || '其他', ex = f.disposition === 'precedent_exempt';
+    if(!counts[t]){ counts[t] = {n: 0, ex: 0}; order.push(t); }
+    counts[t].n++; if(ex) counts[t].ex++;
+  });
+  stepIdx = Math.max(0, Math.min(stepIdx, rep.findings.length - 1));
+  var chips = order.map(function(t){
+    var c = counts[t];
+    return '<button type="button" class="' + (c.ex === c.n ? 'ns-chip ex' : 'ns-chip') + (toneFilter === t ? ' on' : '') + '" data-tone="' + esc(t) + '" title="点击只看这一类">' + esc(t) + ' ' + c.n + '</button>';
+  }).join('');
+  host.innerHTML = '<div class="ns-flex"><div class="ns-left">' +
+    '<div class="ns-row">' + chips + '<span class="ns-acc">✓ 采纳 <b>' + adoptedN + '</b> · 跳过 <b>' + skippedN + '</b></span></div>' +
+    '<div class="ns-step"><button type="button" class="tb" id="nsPrev">← Prev</button><span class="ns-pos" id="nsPos">' + (stepIdx + 1) + ' / ' + rep.findings.length + '</span><button type="button" class="tb" id="nsNext">Next →</button><span class="ns-acc">Step by step</span></div>' +
+    (toneFilter ? '<div class="ns-step"><span class="ns-acc">Filter: ' + esc(toneFilter) + ' · <button type="button" class="tb" id="nsClear">Show all</button></span></div>' : '') +
+    '</div><div class="ns-radar">' + radarSvg(rep.dimensions) + '</div></div>';
+  var pv = host.querySelector('#nsPrev'), nx = host.querySelector('#nsNext');
+  if(pv) pv.addEventListener('click', function(){ stepTo(stepIdx - 1); });
+  if(nx) nx.addEventListener('click', function(){ stepTo(stepIdx + 1); });
+  host.querySelectorAll('[data-tone]').forEach(function(b){ b.addEventListener('click', function(){
+    toneFilter = (toneFilter === b.dataset.tone) ? null : b.dataset.tone; applyToneFilter();
+  }); });
+  var clr = host.querySelector('#nsClear'); if(clr) clr.addEventListener('click', function(){ toneFilter = null; applyToneFilter(); });
+  applyToneFilter();
+}
+function markStep(){
+  var notes = visibleNotes();
+  if(!notes.length) return;
+  stepIdx = Math.max(0, Math.min(stepIdx, notes.length - 1));
+  if(notesHost) notesHost.querySelectorAll('.note').forEach(function(n){ n.classList.remove('cur'); });
+  notes.forEach(function(n, i){ n.classList.toggle('cur', i === stepIdx); });
+  var pos = document.getElementById('nsPos'); if(pos) pos.textContent = (stepIdx + 1) + ' / ' + notes.length;
+  var cur = notes[stepIdx];
+  if(cur && cur.scrollIntoView) cur.scrollIntoView({block: 'nearest'});
+}
+function stepTo(i){
+  var notes = visibleNotes();
+  if(!notes.length) return;
+  stepIdx = (i + notes.length) % notes.length;
+  markStep();
+}
+function refreshStatCounts(){
+  var acc = document.querySelector('#notesStats .ns-acc');
+  if(acc) acc.innerHTML = '✓ 采纳 <b>' + adoptedN + '</b> · 跳过 <b>' + skippedN + '</b>';
+}
+function liveLint(){
+  if(!live) return;
+  var my = ++lintToken;
+  api('/lint', {text: draftText(), voice: LIVE_ERAS[liveEra].voice}).then(function(rep){
+    if(my !== lintToken) return;
+    if(!rep || !rep.ok){ showToast('引擎：' + ((rep && rep.error) || '出错')); return; }
+    lastRep = rep; renderLiveReport(rep); liveEcho(rep);
+  }).catch(function(){ live = false; setEng('off'); document.body.classList.remove('live'); offlineNote(); });
+}
+var echoTok = 0;
+function liveEcho(rep){
+  var strip = document.getElementById('echoStrip'); if(!strip) return;
+  var my = ++echoTok;
+  var txt = draftText();
+  if(!live || !txt.trim()){ strip.style.display = 'none'; return; }
+  var target = '';
+  if(rep && !rep.abstained && rep.findings && rep.findings.length){
+    target = explainSentence(txt, rep.findings[0]);
+  } else {
+    var parts = txt.split(/[。！？\n；]+/).map(function(x){ return x.trim(); }).filter(function(x){ return x.length >= 6; });
+    target = parts[parts.length - 1] || '';
+  }
+  if(!target){ strip.style.display = 'none'; return; }
+  api('/precedent/search', {query: target, limit: 2}).then(function(r){
+    if(my !== echoTok) return;
+    var rows = (r && r.results) || [];
+    strip.style.display = 'block';
+    var html = '<div class="lab">Echo · 旧句回声 — for “' + esc(target.slice(0, 26)) + '”</div>';
+    if(!rows.length) html += '<div class="echo-row"><span>No old sentence echoes this one yet.</span></div>';
+    else html += rows.map(function(e){
+      return '<div class="echo-row">「' + esc(String(e.text || '').slice(0, 48)) + '」<span>' + esc(e.doc || '') + (e.date ? ' · ' + esc(e.date) : '') + ' · ' + Number(e.similarity || 0).toFixed(2) + '</span></div>';
+    }).join('');
+    strip.innerHTML = html;
+  }).catch(function(){ strip.style.display = 'none'; });
+}
+function diffTokens(s){
+  var out = [], cur = '';
+  for(var i = 0; i < s.length; i++){
+    var ch = s.charAt(i), code = s.charCodeAt(i);
+    var cjk = (code >= 0x4E00 && code <= 0x9FFF) || (code >= 0x3000 && code <= 0x303F);
+    if(cjk || /\s/.test(ch) || /[.,!?;:'"()\[\]—…·、，。！？；：（）“”]/.test(ch)){
+      if(cur){ out.push(cur); cur = ''; }
+      out.push(ch);
+    } else cur += ch;
+  }
+  if(cur) out.push(cur);
+  return out;
+}
+function diffOps(a, b){
+  var A = diffTokens(a), B = diffTokens(b), n = A.length, m = B.length;
+  if(!n || !m || n * m > 400000){
+    return A.map(function(t){ return ['del', t]; }).concat(B.map(function(t){ return ['ins', t]; }));
+  }
+  var dp = [];
+  for(var i = 0; i <= n; i++){ dp.push(new Int32Array(m + 1)); }
+  for(var i = n - 1; i >= 0; i--){
+    for(var j = m - 1; j >= 0; j--){
+      dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    }
+  }
+  var ops = [], i = 0, j = 0;
+  while(i < n && j < m){
+    if(A[i] === B[j]){ ops.push(['same', A[i]]); i++; j++; }
+    else if(dp[i + 1][j] >= dp[i][j + 1]){ ops.push(['del', A[i]]); i++; }
+    else { ops.push(['ins', B[j]]); j++; }
+  }
+  while(i < n){ ops.push(['del', A[i++]]); }
+  while(j < m){ ops.push(['ins', B[j++]]); }
+  return ops;
+}
+function opsToHtml(ops, side){
+  var html = '';
+  ops.forEach(function(o){
+    if(o[0] === 'same') html += esc(o[1]);
+    else if(o[0] === 'del' && side === 'left') html += '<del class="df-del">' + esc(o[1]) + '</del>';
+    else if(o[0] === 'ins' && side === 'right') html += '<ins class="df-ins">' + esc(o[1]) + '</ins>';
+  });
+  return html.split(/\n+/).map(function(p){ return p.trim() ? '<p>' + p + '</p>' : ''; }).join('');
+}
+function renderMirrorLeft(orig, ops){
+  var tl = document.querySelector('.m-tl'); if(!tl) return;
+  tl.innerHTML = '<div class="lab">Votre voix — 你的草稿 · red = swept away</div>' + (ops ? opsToHtml(ops, 'left') : orig.split(/\n+/).filter(function(x){ return x.trim(); }).map(function(p){ return '<p>' + esc(p) + '</p>'; }).join(''));
+}
+function liveMirror(){
+  if(!live) return;
+  var orig = draftText().trim();
+  if(!orig) return;
+  renderMirrorLeft(orig);
+  api('/mirror', {text: orig}).then(function(res){
+    if(!res || !res.ok || !res.flattened) return;
+    var ops = diffOps(orig, res.flattened);
+    renderMirrorLeft(orig, ops);
+    var html = '<div class="lab">Aplati — 被抹掉 ' + res.change_count + ' 处 · 位移 ' + res.shift + ' — 通用模型腔 · green = inserted</div>' + opsToHtml(ops, 'right');
+    document.querySelector('.m-tr').innerHTML = html;
+    var meta = document.querySelector('.m-meta');
+    if(meta){
+      var dims = {}; res.changes.forEach(function(c){ dims[c.dimension] = (dims[c.dimension] || 0) + (c.count || 1); });
+      var cells = ['<span><b>被抹掉 ' + res.change_count + ' 处</b> · 位移 <span class="b">' + res.shift + '</span></span>',
+                   '<span>自然位移区间 <b>' + res.natural_range[0] + ' – ' + res.natural_range[1] + '</b></span>'];
+      Object.keys(dims).forEach(function(k){ cells.push('<span>' + esc(k) + ' +' + dims[k] + '</span>'); });
+      meta.innerHTML = cells.join('');
+    }
+  }).catch(function(){});
+}
+function openExplainText(text){
+  if(!live || !text) return;
+  api('/explain', {sentence: text}).then(function(r){
+    if(!r || !r.ok) throw new Error('fail');
+    var html = '<div class="sheet-head"><h2>Sentence explain</h2><p>' + esc(text) + '</p></div>';
+    html += '<div class="prop-head">AI_TONE 规则命中 · ' + ((r.patterns || []).length) + '</div>';
+    if(!r.patterns || !r.patterns.length) html += '<div class="coin-note">没有命中 AI_TONE 规则 — 沉默即像你。</div>';
+    else html += r.patterns.map(function(p){ return '<div class="wl-row"><b>' + esc(p.category.replace('AI_TONE.', '')) + '</b><span>' + esc(p.why) + '</span><i>' + esc(p.severity) + ' · 「' + esc(p.text) + '」</i></div>'; }).join('');
+    html += '<div class="prop-head">最近的旧句 · ' + ((r.evidence || []).length) + '</div>';
+    if(!r.evidence || !r.evidence.length) html += '<div class="coin-note">语料里没有相近的旧句。</div>';
+    else html += r.evidence.map(function(e){ return '<div class="wl-row"><b>' + Number(e.similarity || 0).toFixed(2) + '</b><span>' + esc(e.text) + '</span><i>' + esc(e.doc) + (e.date ? ' · ' + esc(e.date) : '') + '</i></div>'; }).join('');
+    openSheet('THE MARGIN', html);
+  }).catch(function(){ showToast('解析失败 · 引擎未响应'); });
+}
+function explainSentence(text, f){
+  var s0 = (f.span && f.span.start != null) ? f.span.start : 0, e0 = (f.span && f.span.end != null) ? f.span.end : 0;
+  var start = s0, end = e0;
+  while(start > 0 && '。！？；\n'.indexOf(text.charAt(start - 1)) < 0) start--;
+  while(end < text.length && '。！？；\n'.indexOf(text.charAt(end)) < 0) end++;
+  return (text.slice(start, end + (end < text.length ? 1 : 0)).trim()) || (f.span ? f.span.text : '');
+}
+var eraBtns = document.querySelectorAll('.eras button');
+eraBtns.forEach(function(b){
+  b.addEventListener('click', function(){
+    liveEra = +b.dataset.era;
+    eraBtns.forEach(function(x){ x.classList.toggle('on', x === b); x.setAttribute('aria-selected', String(x === b)); });
+    liveLint(); liveMirror();
+  });
+});
+var draftTimer = null;
+if(draftEl){
+  draftEl.addEventListener('input', function(){
+    renderDraftHl(lastRep && lastRep.findings ? Object.assign({}, lastRep, {findings: []}) : null);
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(function(){ liveLint(); liveMirror(); }, 450);
+  });
+  draftEl.addEventListener('scroll', syncHlScroll);
+}
+if(notesHost){
+  notesHost.addEventListener('click', function(ev){
+    var btn = ev.target.closest('button'); if(!btn || !lastRep) return;
+    var card = btn.closest('.note'); if(!card) return;
+    var act = btn.dataset.act;
+    if(act === 'reject'){ var np = btn.closest('.n-patch'); if(np){ np.style.display = 'none'; showToast('已忽略这条小笺'); skippedN++; refreshStatCounts(); stepTo(stepIdx + 1); } return; }
+    if(act === 'explain'){ var fe = lastRep.findings[+card.dataset.fi]; if(fe) openExplainText(explainSentence(draftText(), fe)); return; }
+    if(act === 'stamp'){
+      var sfi = +card.dataset.fi; var ff = lastRep.findings[sfi];
+      var phrase = (ff && ff.span && ff.span.text) || '';
+      card.style.opacity = '.5'; card.dataset.sev = 'ok';
+      if(live && phrase){
+        api('/whitelist', {phrase: phrase}).then(function(r){
+          if(!r || !r.ok) throw new Error('fail');
+          showToast('已入册：' + phrase + '（白名单）', function(){ api('/whitelist/remove', {phrase: phrase}).then(function(){ liveLint(); }); });
+          liveLint();
+        }).catch(function(){ showToast('入册失败 · 引擎未响应'); });
+      } else showToast('引擎未连接');
+      return;
+    }
+    if(act === 'accept'){
+      var patchEl = btn.closest('.n-patch'); var fi = +patchEl.dataset.fi, pi = +patchEl.dataset.pi;
+      var f = lastRep.findings[fi]; if(!f) return;
+      var p = (f.patches || [])[pi]; if(!p) return;
+      var before = draftText(), next = before;
+      if(p.type === 'replace'){
+        var idx = next.indexOf(p.from); if(idx < 0){ showToast('原文里已找不到这段'); return; }
+        next = next.slice(0, idx) + p.to + next.slice(idx + p.from.length);
+      } else {
+        var idx2 = next.indexOf(p.text); if(idx2 < 0){ showToast('原文里已找不到这段'); return; }
+        next = next.slice(0, idx2) + next.slice(idx2 + p.text.length);
+      }
+      draftEl.value = next;
+      adoptedN++; refreshStatCounts();
+      liveLint();
+      showToast('已采用短语小笺 · 改动 ≤ 10 字', function(){ draftEl.value = before; liveLint(); });
+    }
+  });
+}
+function runFinalCheck(){
+  if(!live){ showToast('引擎未连接'); return; }
+  api('/final-check', {text: draftText()}).then(function(r){
+    if(r && r.ok){ showToast('终检通过：0 个隐藏字符 · 0 个占位符 · 0 个疑似密钥'); return; }
+    var types = {}; (r.issues || []).forEach(function(i){ types[i.type] = (types[i.type] || 0) + 1; });
+    var s2 = Object.keys(types).map(function(k){ return k + ' ×' + types[k]; }).join(' · ');
+    showToast('终检：发现 ' + (r.count || 0) + ' 处 — ' + s2);
+  }).catch(function(){ showToast('终检失败 · 引擎未响应'); });
+}
+var wishItems = [];
+function refreshWish(){
+  if(!live) return;
+  api('/wishlist').then(function(r){
+    wishItems = (r && r.items) || [];
+    document.querySelectorAll('.ed-fav').forEach(function(b){
+      var ed = b.closest('.ed');
+      b.classList.toggle('on', !!(ed && wishItems.indexOf(ed.dataset.book) >= 0));
+    });
+  }).catch(function(){});
+}
+var sheet = document.getElementById('sheet'), sheetBody = document.getElementById('sheetBody'), sheetTitle = document.getElementById('sheetTitle');
+function openSheet(title, html){ sheetTitle.textContent = title; sheetBody.innerHTML = html; sheet.classList.add('open'); document.body.style.overflow = 'hidden'; sheet.scrollTop = 0; }
+function closeSheet(){ sheet.classList.remove('open'); document.body.style.overflow = ''; }
+document.getElementById('sheetClose').addEventListener('click', closeSheet);
+var cardFmt = 'json';
+function loadCard(){
+  if(!live){ showToast('Voice Card 需要引擎在线'); return; }
+  openSheet('VOICEGUARD', '<div class="sheet-head"><h2>Voice Card</h2><p>只含统计量与规则计数，不含任何旧句原文；白名单短语按需附出。</p></div><div class="sheet-tabs" id="cardTabs"><button type="button" data-f="json" class="on">JSON</button><button type="button" data-f="md">Markdown</button><button type="button" data-f="skill">Skill</button><button type="button" data-f="prompt">Prompt</button></div><pre class="sheet-pre" id="cardPre">载入中…</pre><label class="sheet-chk"><input type="checkbox" id="cardWl"> Include whitelist phrases</label><div class="sheet-acts"><button type="button" class="btn dark" id="cardDl">Download voice-card</button><button type="button" class="ulink" id="cardCopy">Copy</button></div>');
+  function fetchCard(fmt){
+    cardFmt = fmt;
+    document.querySelectorAll('#cardTabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.f === fmt); });
+    var pre = document.getElementById('cardPre'); pre.textContent = '载入中…';
+    var incWl = !!(document.getElementById('cardWl') && document.getElementById('cardWl').checked);
+    api('/card', {format: fmt, variant: 'mix', include_whitelist: incWl}).then(function(r){
+      if(!r || !r.ok) throw new Error((r && r.error) || 'fail');
+      pre.textContent = r.content;
+    }).catch(function(){ pre.textContent = '导出失败 · 引擎未响应'; });
+  }
+  document.querySelectorAll('#cardTabs button').forEach(function(b){ b.addEventListener('click', function(){ fetchCard(b.dataset.f); }); });
+  document.getElementById('cardWl').addEventListener('change', function(){ fetchCard(cardFmt); });
+  document.getElementById('cardDl').addEventListener('click', function(){
+    var content = document.getElementById('cardPre').textContent || '';
+    var ext = cardFmt === 'json' ? 'json' : (cardFmt === 'prompt' ? 'txt' : 'md');
+    var blob = new Blob([content], {type:'text/plain;charset=utf-8'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'voice-card-' + cardFmt + '.' + ext;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 500);
+    showToast('Voice Card 已导出（仅统计量）');
+  });
+  document.getElementById('cardCopy').addEventListener('click', function(){
+    var content = document.getElementById('cardPre').textContent || '';
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(content).then(function(){ showToast('已复制到剪贴板'); }).catch(function(){ showToast('复制失败'); }); }
+    else showToast('复制失败');
+  });
+  fetchCard('json');
+}
+(function(){ var b = document.getElementById('cardBtn'); if(b) b.addEventListener('click', loadCard); })();
+function loadCoin(){
+  if(!live){ showToast('造词候选需要引擎在线'); return; }
+  openSheet('HOUSE GRAMMAR', '<div class="sheet-head"><h2>Coinage</h2><p>Candidates follow the house grammar quota; never auto-inserted. Raise <b>Leap</b> to widen the palette / templates, or press Shuffle for another batch.</p></div><div class="sheet-tabs" id="coinEras"><button type="button" data-era="2017-10" class="on">2017-10</button><button type="button" data-era="2018-01">2018-01</button><button type="button" data-era="2020-zh">2020-zh</button></div><div class="sheet-form"><input id="coinTopic" placeholder="Topic (optional)" maxlength="20"><button type="button" class="btn dark" id="coinGo">Generate</button><button type="button" class="btn" id="coinMore">Shuffle ↻</button></div><div class="sheet-form"><label class="sheet-chk" style="margin:0">Leap（跳跃度） <input type="range" id="coinLeap" min="0" max="100" value="50" style="vertical-align:middle"><span id="coinLeapVal">0.50 · medium</span></label></div><div id="coinOut" class="coin-out"></div>');
+  var era = '2017-10', batch = 0;
+  function leapVal(){ return (+document.getElementById('coinLeap').value || 0) / 100; }
+  function leapTxt(v){ return v < 0.34 ? 'safe' : (v < 0.67 ? 'medium' : 'wild'); }
+  function syncLeap(){ var v = leapVal(); document.getElementById('coinLeapVal').textContent = v.toFixed(2) + ' · ' + leapTxt(v); }
+  document.getElementById('coinLeap').addEventListener('input', syncLeap); syncLeap();
+  function run(){
+    var out = document.getElementById('coinOut');
+    api('/grammar/coin', {era: era, topic: document.getElementById('coinTopic').value || '', n: 8, leap: leapVal(), batch: batch}).then(function(r){
+      if(!r || !r.ok) throw new Error((r && r.error) || 'fail');
+      if(!r.candidates || !r.candidates.length){ out.innerHTML = '<div class="coin-note"><b>Quota 0</b> — ' + esc(r.note || 'no underscore coinage for this era') + '</div>'; return; }
+      out.innerHTML = '<div class="coin-note">' + (r.mode === 'standard' ? 'Standard mode · generic coinage' : ('Quota ≤ ' + r.allowed)) + ' · leap ' + Number(r.leap != null ? r.leap : leapVal()).toFixed(2) + ' · batch ' + (r.batch || 0) + ' · ' + esc(r.note || '') + '</div><div class="coin-list">' + r.candidates.map(function(c){ return '<span class="coin-chip"><b>' + esc(c.word) + '</b><i>' + esc(c.template) + ' · ' + c.score + '</i></span>'; }).join('') + '</div>';
+    }).catch(function(){ out.innerHTML = '<div class="coin-note">引擎未响应</div>'; });
+  }
+  document.querySelectorAll('#coinEras button').forEach(function(b){ b.addEventListener('click', function(){ era = b.dataset.era; batch = 0; document.querySelectorAll('#coinEras button').forEach(function(x){ x.classList.toggle('on', x === b); }); run(); }); });
+  document.getElementById('coinGo').addEventListener('click', function(){ batch = 0; run(); });
+  document.getElementById('coinMore').addEventListener('click', function(){ batch += 1; run(); });
+  run();
+}
+(function(){ var b = document.getElementById('coinBtn'); if(b) b.addEventListener('click', loadCoin); })();
+function loadWl(){
+  if(!live){ showToast('白名单需要引擎在线'); return; }
+  openSheet('THE MARGIN', '<div class="sheet-head"><h2>Whitelist</h2><p>Saved phrases become protected spans — rules never flag them again.</p></div><div id="wlOut" class="wl-out">Loading…</div>');
+  function refresh(){
+    api('/whitelist').then(function(r){
+      var rows = (r && r.phrases) || [];
+      var out = document.getElementById('wlOut'); if(!out) return;
+      if(!rows.length){ out.innerHTML = '<div class="coin-note">Whitelist is empty — use “This is my style → whitelist” in The Margin.</div>'; return; }
+      out.innerHTML = rows.map(function(p){ return '<div class="wl-row"><span>' + esc(p.phrase) + '</span><i>' + esc(p.source) + '</i><button type="button" class="tb" data-wl="' + esc(p.phrase) + '">Remove</button></div>'; }).join('');
+      out.querySelectorAll('[data-wl]').forEach(function(b){ b.addEventListener('click', function(){ api('/whitelist/remove', {phrase: b.dataset.wl}).then(function(){ refresh(); liveLint(); }); }); });
+    }).catch(function(){ var o = document.getElementById('wlOut'); if(o) o.textContent = '引擎未响应'; });
+  }
+  refresh();
+}
+(function(){ var b = document.getElementById('wlBtn'); if(b) b.addEventListener('click', loadWl); })();
+function loadVp(){
+  if(!live){ showToast('声纹面板需要引擎在线'); return; }
+  openSheet('VOICEGUARD', '<div class="sheet-head"><h2>Voiceprints</h2><p>Versioned, auditable, rollback-able; local only.</p></div><div id="vpOut" class="vp-out">Loading…</div>');
+  api('/voiceprint').then(function(r){
+    var p = (r && r.profiles) || {};
+    var keys = Object.keys(p);
+    var out = document.getElementById('vpOut'); if(!out) return;
+    if(!keys.length){ out.innerHTML = '<div class="coin-note">No voiceprints yet — run vg print.</div>'; return; }
+    out.innerHTML = '<div class="vp-row"><b>variant</b><i>readiness</i><i>docs</i><i>units</i><i>version</i><i>digest</i></div>' +
+      keys.map(function(k){ var x = p[k] || {}; return '<div class="vp-row"><b>' + esc(k) + '</b><i class="' + esc(x.readiness || '') + '">' + esc(x.readiness || '—') + '</i><i>' + (x.docs != null ? x.docs : '—') + '</i><i>' + (x.units != null ? x.units : '—') + '</i><i>v' + esc(x.version || 1) + '</i><i>' + esc(x.digest || '') + ' <button type="button" class="tb" data-vp-use="' + esc(k) + '">Use in Margin</button></i></div>'; }).join('') +
+      '<div class="coin-note">Use in Margin switches the active voice for the draft; Add to My Library (below) feeds the voiceprint. <button type="button" class="tb" data-vp-add="1">Add current draft to My Library</button></div>' +
+      '<div class="prop-head">Timeline · snapshots</div><div id="vpTimeline" class="coin-note">Loading…</div>' +
+      '<div class="prop-head">Long-term voice fit · history</div><div id="vpHist" class="coin-note strip-chart">Loading…</div>' +
+      '<div class="prop-head">Voiceprint drift · version diff</div><div id="vpDiff" class="coin-note">Loading…</div>';
+    out.querySelectorAll('[data-vp-use]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var v = b.dataset.vpUse;
+        var era = v === 'cipher' || v === 'cipher_zh' ? 0 : (v === 'marginalia' ? 2 : 1);
+        var eb = document.querySelector('.eras button[data-era="' + era + '"]');
+        if(eb) eb.click();
+        closeSheet();
+        showToast('Voice switched in The Margin: ' + v);
+      });
+    });
+    var vpAdd = out.querySelector('[data-vp-add]');
+    if(vpAdd) vpAdd.addEventListener('click', function(){
+      var t = draftText(); if(!t.trim()){ showToast('The Margin draft is empty'); return; }
+      api('/library/add', {title: 'The Voiceprint · ' + new Date().toISOString().slice(0, 16).replace('T', ' '), text: t}).then(function(r){
+        if(r && r.ok){ showToast('Added to My Library · voiceprint rebuilt'); liveLint(); }
+        else showToast('Add failed');
+      }).catch(function(){ showToast('引擎未响应'); });
+    });
+    api('/voiceprint/diff?variant=mix').then(function(d){
+      var el = document.getElementById('vpDiff'); if(!el) return;
+      if(!d || !d.available){ el.textContent = (d && d.note) || 'Need at least two builds of this voiceprint.'; return; }
+      var html = '<div class="lib-stats">v' + d.from.version + ' → v' + d.to.version + ' · docs ' + (d.docs_before || 0) + ' → ' + (d.docs_after || 0) +
+        ((d.lexicon_added || []).length ? ' · lexicon +' + esc(d.lexicon_added.join(', ')) : '') +
+        ((d.lexicon_removed || []).length ? ' · lexicon −' + esc(d.lexicon_removed.join(', ')) : '') + '</div>';
+      if(!d.metrics || !d.metrics.length) html += '<div class="coin-note">Profiles are statistically identical between these two builds.</div>';
+      else html += d.metrics.map(function(m){
+        return '<div class="wl-row"><b>' + esc(m.key) + '</b><span>' + m.before + ' → ' + m.after + '</span><i>' + (m.delta >= 0 ? '+' : '') + m.delta + ' · z ' + m.z + '</i></div>';
+      }).join('');
+      el.innerHTML = html;
+    }).catch(function(){});
+    api('/history?days=365').then(function(h){
+      var host = document.getElementById('vpHist'); if(!host) return;
+      var items = (h && h.items) || [];
+      if(items.length < 2){ host.textContent = items.length ? ('1 record · fit ' + items[0].fit) : 'No history yet — check a draft in The Margin.'; return; }
+      var W = 600, H = 60, pad = 6, vals = items.map(function(x){ return x.fit; });
+      var lo = Math.min.apply(null, vals) - 4, hi = Math.max.apply(null, vals) + 4, span = Math.max(1, hi - lo);
+      var pts = items.map(function(it, i){
+        var x = pad + i / (items.length - 1) * (W - pad * 2);
+        var y = H - pad - (it.fit - lo) / span * (H - pad * 2);
+        return x.toFixed(1) + ',' + y.toFixed(1);
+      });
+      var last = items[items.length - 1];
+      host.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Long-term voice fit history">' +
+        '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#7A1F2B" stroke-width="1.8" stroke-linejoin="round"/>' +
+        '<circle cx="' + pts[pts.length - 1].split(',')[0] + '" cy="' + pts[pts.length - 1].split(',')[1] + '" r="2.8" fill="#7A1F2B"/></svg>' +
+        '<div class="coin-note">' + items.length + ' records · min ' + Math.min.apply(null, vals).toFixed(1) + ' · max ' + Math.max.apply(null, vals).toFixed(1) + ' · last ' + Number(last.fit).toFixed(1) + '</div>';
+    }).catch(function(){});
+    api('/evolve').then(function(e){
+      var tl = document.getElementById('vpTimeline'); if(!tl) return;
+      var snaps = (e && e.snapshots) || [];
+      if(!snaps.length){ tl.textContent = 'No snapshots yet'; return; }
+      tl.innerHTML = '<div class="rings">' + snaps.map(function(sn){
+        var d = sn.ts ? new Date(sn.ts * 1000).toISOString().slice(0, 10) : '';
+        var cur = e && e.mix_version === sn.version;
+        return '<div class="ring' + (cur ? ' cur' : '') + '"><b>v' + sn.version + '</b><span>' + esc(sn.note || '') + '</span><i>' + esc(d) + ' · ' + esc(sn.digest || '') + (cur ? ' · current' : '') + '</i></div>';
+      }).join('') + '</div>';
+    }).catch(function(){});
+  }).catch(function(){ var o = document.getElementById('vpOut'); if(o) o.textContent = '引擎未响应'; });
+}
+(function(){ var b = document.getElementById('vpBtn'); if(b) b.addEventListener('click', loadVp); })();
+function loadAbsorb(){
+  if(!live){ showToast('吸收新笔记需要引擎在线'); return; }
+  openSheet('LIVING GRAMMAR', '<div class="sheet-head"><h2>Absorb notes</h2><p>A new coined word appearing ≥3 times across ≥2 notes becomes a proposal; accepting bumps the voiceprint version and can be rolled back.</p></div><textarea id="absText" class="sheet-area" placeholder="Paste one or more new notes (one per line)…"></textarea><div class="sheet-acts" style="margin-top:0"><button type="button" class="btn dark" id="absGo">Analyze → proposals</button></div><div id="absOut"></div>');
+  function refresh(){
+    api('/evolve').then(function(r){
+      var out = document.getElementById('absOut'); if(!out) return;
+      var props = (r && r.proposals) || [], snaps = (r && r.snapshots) || [], mv = r && r.mix_version, md = r && r.mix_digest;
+      var html = '<div class="prop-head">Proposals</div>';
+      if(!props.length) html += '<div class="coin-note">No proposals yet — paste some new notes.</div>';
+      else html += props.map(function(p){
+        var ev = {}; try{ ev = JSON.parse(p.evidence_json || '{}'); }catch(e){}
+        var pending = p.status === 'pending';
+        return '<div class="wl-row" data-pid="' + p.id + '"><b>' + esc(p.word) + '</b><span>×' + (ev.count || 0) + ' · ' + (ev.docs || 0) + ' doc' + ((ev.docs || 0) === 1 ? '' : 's') + '</span><i>' + esc(p.status) + '</i>' + (pending ? '<button type="button" class="btn" data-acc="' + p.id + '">Accept</button>' : '') + '</div>';
+      }).join('');
+      html += '<div class="prop-head">Snapshots · current mix v' + esc(mv) + ' · ' + esc(md || '') + '</div>';
+      html += '<div class="rings">' + snaps.map(function(sn){
+        var canRb = sn.version !== mv && (sn.note || '').indexOf('mix') >= 0;
+        var cur = sn.version === mv;
+        return '<div class="ring' + (cur ? ' cur' : '') + '"><b>v' + sn.version + '</b><span>' + esc(sn.note || '') + '</span><i>' + esc(sn.digest || '') + '</i>' + (canRb ? '<button type="button" class="tb" data-rb="' + sn.version + '">Rollback</button>' : (cur ? '<i>current</i>' : '')) + '</div>';
+      }).join('') + '</div>';
+      out.innerHTML = html;
+      out.querySelectorAll('[data-acc]').forEach(function(b){ b.addEventListener('click', function(){
+        api('/evolve/accept', {id: +b.dataset.acc}).then(function(res){
+          if(res && res.ok){ showToast('已接受：' + res.word + ' · mix v' + (res.version || '') + ' · ' + (res.digest || '')); refresh(); if(live) liveLint(); }
+          else showToast('接受失败');
+        }).catch(function(){ showToast('引擎未响应'); });
+      }); });
+      out.querySelectorAll('[data-rb]').forEach(function(b){ b.addEventListener('click', function(){
+        api('/evolve/rollback', {version: +b.dataset.rb, variant: 'mix'}).then(function(res){
+          if(res && res.ok){ showToast('已回滚到 v' + res.version + ' · ' + (res.digest || '')); refresh(); }
+          else showToast('回滚失败');
+        }).catch(function(){ showToast('引擎未响应'); });
+      }); });
+    }).catch(function(){ var o = document.getElementById('absOut'); if(o) o.innerHTML = '<div class="coin-note">引擎未响应</div>'; });
+  }
+  document.getElementById('absGo').addEventListener('click', function(){
+    var txt = document.getElementById('absText').value || '';
+    if(!txt.trim()){ showToast('Paste a note first'); return; }
+    api('/absorb', {notes: txt}).then(function(r){
+      if(r && r.ok){ var n = (r.created || []).length; showToast(n ? ('新提案 ' + n + ' 条：' + r.created.map(function(x){ return x.word; }).join('、')) : '没有新提案'); refresh(); }
+      else showToast('吸收失败');
+    }).catch(function(){ showToast('引擎未响应'); });
+  });
+  refresh();
+}
+(function(){ var b = document.getElementById('absorbBtn'); if(b) b.addEventListener('click', loadAbsorb); })();
+
+/* ================================================================
+   MY LIBRARY / GRAMMAR MAP / EXPORT & WIPE
+   ================================================================ */
+function libRender(lib){
+  var out = document.getElementById('libOut'); if(!out) return;
+  var items = (lib && lib.items) || [], lex = (lib && lib.lexicon) || {active: [], candidates: []};
+  var act = lex.active || [], cand = lex.candidates || [];
+  var html = '<div class="lib-stats">My texts <b>' + (lib.count || 0) + '</b> · ' + (lib.chars || 0) + ' chars · semantic lexicon <b>' + (lex.total || 0) + '</b> (active ' + act.length + ' · candidates ' + cand.length + ')</div>';
+  html += '<div class="gm-sub">Semantic library — coined terms</div>';
+  html += '<div class="sheet-form"><input id="libWord" placeholder="Add your own word or phrase (manual active term)" maxlength="60"><button type="button" class="btn" id="libWordAdd">Add word</button></div>';
+  if(act.length || cand.length){
+    html += act.map(function(x){
+      return '<div class="wl-row"><b>' + esc(x.word) + '</b><span>active · folded into voiceprint</span><button type="button" class="tb" data-lex-seed="' + esc(x.word) + '">Seed 发散</button><button type="button" class="tb" data-lex-rm="' + esc(x.word) + '">Remove</button></div>';
+    }).join('') + cand.map(function(x){
+      return '<div class="wl-row"><b>' + esc(x.word) + '</b><span>candidate</span><button type="button" class="btn" data-lex-acc="' + esc(x.word) + '">Accept</button><button type="button" class="tb" data-lex-rm="' + esc(x.word) + '">Remove</button></div>';
+    }).join('');
+  } else html += '<div class="coin-note">No coined terms yet — add texts containing underscore words (like silver_vein), or type a word above.</div>';
+  html += '<div class="gm-sub">My added texts</div>';
+  if(!items.length) html += '<div class="coin-note">Nothing added yet. Paste a note or a chapter above; it is stored encrypted in your local vault, feeds your voiceprint and shows up in Grammar Map.</div>';
+  else html += items.map(function(it){ return '<div class="wl-row"><b>' + esc(it.title) + '</b><span>' + esc(it.date || '') + ' · ' + esc(it.lang || '') + ' · ' + it.chars + ' chars</span><button type="button" class="tb" data-lib-open="' + it.id + '">Open in Margin</button><button type="button" class="tb" data-lib-rm="' + it.id + '">Remove</button></div>'; }).join('');
+  out.innerHTML = html;
+  var wb = document.getElementById('libWordAdd');
+  if(wb) wb.addEventListener('click', function(){
+    var w = (document.getElementById('libWord').value || '').trim(); if(!w){ showToast('Type a word first'); return; }
+    api('/lexicon', {word: w, action: 'add'}).then(function(r){
+      if(r && r.ok){ showToast('Added to lexicon (active): ' + w); libRender(r.library); if(live){ liveLint(); liveMirror(); } }
+      else showToast('Add failed');
+    }).catch(function(){ showToast('引擎未响应'); });
+  });
+  out.querySelectorAll('[data-lib-open]').forEach(function(b){
+    b.addEventListener('click', function(){
+      api('/library/text?id=' + b.dataset.libOpen).then(function(r){
+        if(!r || !r.ok){ showToast('Cannot open'); return; }
+        draftEl.value = r.text || ''; closeSheet(); liveLint(); liveMirror(); showToast('Loaded into The Margin: ' + (r.title || ''));
+      }).catch(function(){ showToast('引擎未响应'); });
+    });
+  });
+  out.querySelectorAll('[data-lex-seed]').forEach(function(b){
+    b.addEventListener('click', function(){
+      if(typeof loadDiffuse === 'function'){ loadDiffuse(b.dataset.lexSeed); showToast('Seed set: ' + b.dataset.lexSeed + ' — press Generate'); }
+    });
+  });
+  out.querySelectorAll('[data-lib-rm]').forEach(function(b){
+    b.addEventListener('click', function(){
+      api('/library/remove', {id: +b.dataset.libRm}).then(function(r){
+        if(r && r.ok){ showToast('Removed from My Library · voiceprint v' + ((r.voiceprints && r.voiceprints.mix && r.voiceprints.mix.version) || '')); libRender(r.library); if(live){ liveLint(); liveMirror(); } }
+        else showToast('Remove failed');
+      }).catch(function(){ showToast('引擎未响应'); });
+    });
+  });
+  out.querySelectorAll('[data-lex-acc]').forEach(function(b){
+    b.addEventListener('click', function(){
+      api('/lexicon', {word: b.dataset.lexAcc, action: 'accept'}).then(function(r){
+        if(r && r.ok){ showToast('Accepted into semantic lexicon: ' + b.dataset.lexAcc); libRender(r.library); if(live){ liveLint(); liveMirror(); } }
+        else showToast('Accept failed');
+      }).catch(function(){ showToast('引擎未响应'); });
+    });
+  });
+  out.querySelectorAll('[data-lex-rm]').forEach(function(b){
+    b.addEventListener('click', function(){
+      api('/lexicon', {word: b.dataset.lexRm, action: 'remove'}).then(function(r){
+        if(r && r.ok){ showToast('Removed from lexicon: ' + b.dataset.lexRm); libRender(r.library); if(live){ liveLint(); liveMirror(); } }
+        else showToast('Remove failed');
+      }).catch(function(){ showToast('引擎未响应'); });
+    });
+  });
+}
+function loadLibrary(){
+  if(!live){ showToast('My Library 需要引擎在线'); return; }
+  openSheet('MY LIBRARY', '<div class="sheet-head"><h2>My Library</h2><p>Add your own texts. Stored encrypted on this Mac, auto-added to your semantic library and voiceprint — nothing leaves this machine.</p></div>' +
+    '<div class="sheet-form"><input id="libTitle" placeholder="Title (optional)" maxlength="60"></div>' +
+    '<textarea id="libText" class="sheet-area" placeholder="Paste your own text here — a note, a paragraph, a chapter…"></textarea>' +
+    '<div class="sheet-acts" style="margin-top:10px"><button type="button" class="btn dark" id="libAdd">Add to My Library</button></div><div id="libOut" class="wl-out">Loading…</div>');
+  api('/library').then(libRender).catch(function(){ var o = document.getElementById('libOut'); if(o) o.innerHTML = '<div class="coin-note">引擎未响应</div>'; });
+  document.getElementById('libAdd').addEventListener('click', function(){
+    var t = document.getElementById('libText').value || ''; if(!t.trim()){ showToast('Paste a text first'); return; }
+    api('/library/add', {title: document.getElementById('libTitle').value || '', text: t}).then(function(r){
+      if(r && r.ok){
+        showToast('Added to My Library · ' + r.chars + ' chars' + ((r.lexicon_added || []).length ? ' · lexicon +' + r.lexicon_added.join(', ') : '') + ' · voiceprint v' + ((r.voiceprints && r.voiceprints.mix && r.voiceprints.mix.version) || ''));
+        document.getElementById('libText').value = '';
+        libRender(r.library);
+        if(live){ liveLint(); liveMirror(); }
+      } else showToast('Add failed — ' + ((r && r.error) || 'empty'));
+    }).catch(function(){ showToast('引擎未响应'); });
+  });
+}
+function gmBarRow(label, value, max, color, attr){
+  var w = max > 0 ? Math.max(2, Math.round(value / max * 100)) : 0;
+  return '<div class="gm-bar" ' + (attr || '') + '><span>' + esc(label) + '</span><i style="width:' + w + '%' + (color ? ';background:' + color : '') + '"></i><b>' + value + '</b></div>';
+}
+function starPlateSvg(g){
+  var mods = g.modules || [], se = g.symbol_events || {};
+  var skeys = Object.keys(se).sort(function(a, b){ return se[b] - se[a]; });
+  var top = skeys.slice(0, 6), mx = top.length ? se[top[0]] : 1;
+  var cx = 150, cy = 150;
+  var out = '<svg viewBox="0 0 660 300" role="img" aria-label="Grammar plate">';
+  out += '<rect x="0" y="0" width="660" height="300" fill="#14161b"/>';
+  [40, 64, 88, 96].forEach(function(r){ out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="rgba(255,255,255,' + (r === 96 ? '.26' : '.10') + ')" stroke-width="1"/>'; });
+  var nm = Math.max(1, mods.length);
+  mods.forEach(function(m, i){
+    var a = -Math.PI / 2 + i * 2 * Math.PI / nm;
+    var len = 10 + Math.min(34, m.rules * 3.1);
+    var x1 = cx + Math.cos(a) * 96, y1 = cy + Math.sin(a) * 96;
+    var x2 = cx + Math.cos(a) * (96 + len), y2 = cy + Math.sin(a) * (96 + len);
+    out += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#d9dde6" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>';
+    out += '<circle cx="' + x2.toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="2.6" fill="#e6e9ef"/>';
+    var lx = cx + Math.cos(a) * 134, ly = cy + Math.sin(a) * 134 + 3;
+    out += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="9.5" fill="#9aa3b2" letter-spacing=".04em">' + esc(m.id.split('_')[0]) + '</text>';
+  });
+  top.forEach(function(k, i){
+    var a = -Math.PI / 2 + i * 2 * Math.PI / 6;
+    var len = 18 + 56 * ((se[k] || 0) / Math.max(1, mx));
+    var x1 = cx + Math.cos(a) * 16, y1 = cy + Math.sin(a) * 16;
+    var x2 = cx + Math.cos(a) * len, y2 = cy + Math.sin(a) * len;
+    out += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#c9a36a" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>';
+    out += '<circle cx="' + x2.toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="2.4" fill="#e8c58c"/>';
+  });
+  out += '<circle cx="' + cx + '" cy="' + cy + '" r="16" fill="#14161b" stroke="#e6e9ef" stroke-width="1.2"/>';
+  out += '<text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" font-family="Copperplate, Georgia, serif" font-size="15" fill="#e6e9ef">V</text>';
+  out += '<text x="300" y="34" font-family="Work Sans, sans-serif" font-size="10" letter-spacing=".22em" fill="#8b95a6">GRAMMAR PLATE · ' + g.module_count + ' MODULES · ' + g.symbol_total + ' SYMBOL EVENTS</text>';
+  out += '<line x1="300" y1="46" x2="636" y2="46" stroke="rgba(255,255,255,.14)" stroke-width="1"/>';
+  skeys.slice(0, 8).forEach(function(k, i){
+    var y = 72 + i * 24;
+    out += '<text x="300" y="' + (y + 4) + '" font-family="Work Sans, sans-serif" font-size="11" fill="#d9dde6">' + esc(k) + '</text>';
+    out += '<rect x="410" y="' + (y - 5) + '" width="180" height="6" rx="3" fill="rgba(255,255,255,.08)"/>';
+    out += '<rect x="410" y="' + (y - 5) + '" width="' + Math.max(2, 180 * ((se[k] || 0) / Math.max(1, se[skeys[0]] || 1))).toFixed(1) + '" height="6" rx="3" fill="#c9a36a"/>';
+    out += '<text x="642" y="' + (y + 4) + '" text-anchor="end" font-family="Work Sans, sans-serif" font-size="11" fill="#e6e9ef">' + se[k] + '</text>';
+  });
+  out += '<text x="300" y="282" font-family="Work Sans, sans-serif" font-size="9.5" fill="#6f7a8c">outer ticks = module rule counts · inner gold rays = top symbol events · center = seal</text>';
+  out += '</svg>';
+  return out;
+}
+function ridgesSvg(fp){
+  if(!fp || !fp.ok || !fp.groups || !fp.groups.length) return '';
+  var rows = [];
+  fp.groups.forEach(function(g){
+    (g.metrics || []).forEach(function(m, i){
+      var mx = Math.max(m.p90 || 0, m.mean || 0, 0.0001);
+      rows.push({label: i === 0 ? (g.zh + ' · ' + g.key) : '', key: m.key, l: (m.p10 || 0) / mx, r: (m.p90 || 0) / mx, mid: (m.mean || 0) / mx, val: m.mean});
+    });
+  });
+  var H = 26 + rows.length * 19;
+  var out = '<svg viewBox="0 0 660 ' + H + '" role="img" aria-label="Voiceprint fingerprint ridges">';
+  out += '<rect x="0" y="0" width="660" height="' + H + '" fill="#14161b"/>';
+  out += '<text x="20" y="22" font-family="Work Sans, sans-serif" font-size="10" letter-spacing=".22em" fill="#8b95a6">VOICEPRINT · ' + esc(String(fp.variant || '').toUpperCase()) + ' · ' + esc(String(fp.readiness || '').toUpperCase()) + ' · p10–p90 / mean</text>';
+  rows.forEach(function(r, i){
+    var y = 42 + i * 19;
+    if(r.label) out += '<text x="20" y="' + (y + 4) + '" font-family="Work Sans, sans-serif" font-size="11" fill="#e6e9ef">' + esc(r.label) + '</text>';
+    out += '<text x="130" y="' + (y + 4) + '" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#9aa3b2">' + esc(r.key) + '</text>';
+    var x0 = 290, W = 260;
+    out += '<line x1="' + x0 + '" y1="' + y + '" x2="' + (x0 + W) + '" y2="' + y + '" stroke="rgba(255,255,255,.07)" stroke-width="1"/>';
+    var xa = x0 + W * Math.max(0, Math.min(1, r.l)), xb = x0 + W * Math.max(0, Math.min(1, r.r));
+    out += '<rect x="' + xa.toFixed(1) + '" y="' + (y - 4) + '" width="' + Math.max(2, xb - xa).toFixed(1) + '" height="8" rx="4" fill="rgba(230,233,239,.30)"/>';
+    var xm = x0 + W * Math.max(0, Math.min(1, r.mid));
+    out += '<line x1="' + xm.toFixed(1) + '" y1="' + (y - 7) + '" x2="' + xm.toFixed(1) + '" y2="' + (y + 7) + '" stroke="#e6e9ef" stroke-width="2"/>';
+    out += '<text x="646" y="' + (y + 4) + '" text-anchor="end" font-family="Work Sans, sans-serif" font-size="10" fill="#9aa3b2">' + (Math.round(r.val * 1000) / 1000) + '</text>';
+  });
+  out += '</svg>';
+  return out;
+}
+function loadGrammar(){
+  if(!live){ showToast('Grammar Map 需要引擎在线'); return; }
+  api('/grammar').then(function(g){
+    if(!g || !g.ok) throw new Error('fail');
+    var act = (g.lexicon && g.lexicon.active) || [], cand = (g.lexicon && g.lexicon.candidates) || [];
+    if(g.personal === false){
+      var shtml = '<div class="sheet-head"><h2>Grammar Map · standard mode</h2><p>Personal grammar pack is detached. Standard mode uses generic templates, no private quotas and only your own My Library texts.</p></div>';
+      shtml += '<div class="lib-stats">Mode <b>standard</b> · modules <b>0</b> · templates <b>' + (g.templates || []).length + '</b> · lexicon <b>' + (act.length + cand.length) + '</b> · library docs <b>' + ((g.library && g.library.docs) || 0) + '</b></div>';
+      shtml += '<div class="gm-sub">Generic templates</div>' + (g.templates || []).map(function(t){ return '<div class="wl-row"><b>' + esc(t.id) + '</b><span>' + esc(t.name || '') + '</span></div>'; }).join('');
+      shtml += '<div class="gm-sub">Voiceprint fingerprint</div><div id="gmRidges" class="gm-ridges">Loading…</div>';
+      shtml += '<div class="gm-sub">AI-tone vocabulary</div><div class="gm-gloss">' + (g.glossary || []).filter(function(x){ return x.lang === 'zh'; }).map(function(x){ return '<div><b>' + esc(x.tone) + '</b>' + esc(x.why) + '</div>'; }).join('') + '</div>';
+      openSheet('GRAMMAR MAP', shtml);
+      api('/fingerprint?variant=mix').then(function(fp){ var host = document.getElementById('gmRidges'); if(host) host.innerHTML = (fp && fp.ok) ? ridgesSvg(fp) : '<div class="coin-note" style="padding:12px">No voiceprint yet — add 3+ texts in My Library.</div>'; }).catch(function(){});
+      return;
+    }
+    var html = '<div class="sheet-head"><h2>Grammar Map</h2><p>Your private writing grammar, made visible: modules, symbol events in your texts, coinage quotas and the lexicon you have grown.</p></div>';
+    html += '<div class="lib-stats">Modules <b>' + g.module_count + '</b> · symbol events <b>' + g.symbol_total + '</b> · templates <b>' + (g.templates || []).length + '</b> · lexicon <b>' + (act.length + cand.length) + '</b> · library docs <b>' + ((g.library && g.library.docs) || 0) + '</b></div>';
+    html += '<div class="gm-plate">' + starPlateSvg(g) + '</div>';
+    html += '<div class="gm-sub">Voiceprint fingerprint</div><div id="gmRidges" class="gm-ridges">Loading…</div>';
+    html += '<div class="gm-sub">Modules · M0 – M10</div><div class="gm-grid">' + (g.modules || []).map(function(m, i){ return '<div class="gm-mod" data-mod="' + i + '" style="cursor:pointer" title="Click for rules"><b>' + esc(m.id) + '</b><i>' + m.rules + ' rules' + (m.enabled ? '' : ' · off') + '</i><em style="width:' + Math.min(100, m.rules * 6) + '%"></em></div>'; }).join('') + '</div><div id="gmDetail" class="coin-note"></div>';
+    var se = g.symbol_events || {}; var skeys = Object.keys(se).sort(function(a, b){ return se[b] - se[a]; });
+    var smax = skeys.length ? se[skeys[0]] : 0;
+    html += '<div class="gm-sub">Symbol events in your library · click one to search old sentences</div><div class="gm-bars">' + (skeys.length ? skeys.map(function(k){ return gmBarRow(k, se[k], smax, '#191b1c', 'data-sym="' + esc(k) + '" style="cursor:pointer"'); }).join('') : '<div class="coin-note">No symbol events found.</div>') + '</div>';
+    html += '<div class="gm-sub">Coinage quotas by era · click an era to forge</div><div class="gm-bars">' + (g.budgets || []).map(function(b){ return gmBarRow(b.era, b.allowed, 8, '#7A1F2B', 'data-era="' + esc(b.era) + '" style="cursor:pointer"'); }).join('') + '</div>';
+    html += '<div class="gm-sub">Templates</div>' + (g.templates || []).map(function(t){ return '<div class="wl-row"><b>' + esc(t.id) + '</b><span>' + esc(t.name || '') + '</span><i>freq ' + (t.freq || 0) + '</i></div>'; }).join('');
+    html += '<div class="gm-sub">Semantic lexicon</div>' + ((act.length || cand.length) ? '<div class="lib-chips">' + act.map(function(w){ return '<span class="lib-chip">' + esc(w) + ' · active</span>'; }).concat(cand.map(function(w){ return '<span class="lib-chip can">' + esc(w) + ' · candidate</span>'; })).join('') + '</div>' : '<div class="coin-note">Empty — add texts in My Library or accept a proposal in Absorb notes.</div>');
+    html += '<div class="gm-sub">AI-tone vocabulary · 拔高 这些词指的是什么</div><div class="gm-gloss">' + (g.glossary || []).filter(function(x){ return x.lang === 'zh'; }).map(function(x){ return '<div><b>' + esc(x.tone) + '</b>' + esc(x.why) + ' <i>(' + esc(x.severity) + ')</i></div>'; }).join('') + '</div>';
+    if((g.evolution || []).length){ html += '<div class="gm-sub">Evolution rings</div><div class="rings">' + g.evolution.map(function(e){ return '<div class="ring' + (e.kind === 'build' ? ' cur' : '') + '"><b>v' + e.version + '</b><span>' + esc(e.note || e.kind) + '</span></div>'; }).join('') + '</div>'; }
+    openSheet('GRAMMAR MAP', html);
+    var detailEl = document.getElementById('gmDetail');
+    document.querySelectorAll('#sheetBody .gm-mod').forEach(function(el){
+      el.addEventListener('click', function(){
+        var m = (g.modules || [])[+el.dataset.mod]; if(!m || !detailEl) return;
+        document.querySelectorAll('#sheetBody .gm-mod').forEach(function(x){ x.style.outline = (x === el) ? '2px solid var(--ink)' : 'none'; });
+        var rl = m.rule_list || [];
+        detailEl.innerHTML = '<b>' + esc(m.id) + '</b> · ' + m.rules + ' rules' + (m.note ? ' · ' + esc(m.note) : '') +
+          (rl.length ? rl.map(function(r){ return '<div class="wl-row"><b>' + esc(r.id) + '</b><span>' + esc(r.name || '') + (r.note ? ' — ' + esc(r.note) : '') + '</span></div>'; }).join('') : '<div>No detailed rules returned for this module.</div>');
+      });
+    });
+    document.querySelectorAll('#sheetBody .gm-bar[data-sym]').forEach(function(el){
+      el.addEventListener('click', function(){
+        var sym = el.dataset.sym;
+        if(detailEl) detailEl.innerHTML = 'Searching old sentences for <b>' + esc(sym) + '</b>…';
+        api('/search', {query: sym, scope: 'sentences', limit: 8}).then(function(r){
+          var rows = (r && r.results) || [];
+          if(!detailEl) return;
+          detailEl.innerHTML = '<b>Symbol “' + esc(sym) + '”</b> · ' + rows.length + ' old sentence(s)' +
+            (rows.length ? rows.map(function(x){ return '<div class="wl-row"><b>' + Number(x.similarity || 0).toFixed(2) + '</b><span>' + esc(String(x.text || '').slice(0, 80)) + '</span><i>' + esc(x.doc || '') + '</i></div>'; }).join('') : '<div>No matches.</div>');
+        }).catch(function(){ if(detailEl) detailEl.textContent = '引擎未响应'; });
+      });
+    });
+    document.querySelectorAll('#sheetBody .gm-bar[data-era]').forEach(function(el){
+      el.addEventListener('click', function(){
+        var era = el.dataset.era;
+        loadCoin();
+        var b = document.querySelector('#coinEras button[data-era="' + era + '"]');
+        if(b) b.click();
+      });
+    });
+    api('/fingerprint?variant=mix').then(function(fp){
+      var host = document.getElementById('gmRidges');
+      if(host) host.innerHTML = (fp && fp.ok) ? ridgesSvg(fp) : '<div class="coin-note" style="padding:12px">No voiceprint yet.</div>';
+    }).catch(function(){ var host = document.getElementById('gmRidges'); if(host) host.innerHTML = '<div class="coin-note" style="padding:12px">引擎未响应</div>'; });
+  }).catch(function(){ openSheet('GRAMMAR MAP', '<div class="sheet-head"><h2>Grammar Map</h2></div><div class="coin-note">引擎未响应</div>'); });
+}
+function loadVault(){
+  if(!live){ showToast('Export 需要引擎在线'); return; }
+  openSheet('EXPORT & WIPE', '<div class="sheet-head"><h2>Save my archive — off this platform</h2><p>One click: export everything you wrote and taught this machine (texts, voiceprints, whitelist, lexicon, proposals) into a JSON file you keep; optionally remove it from this vault afterwards.</p></div>' +
+    '<div id="vaultStats" class="lib-stats">Loading…</div>' +
+    '<div class="sheet-acts"><button type="button" class="btn dark" id="vaultDl">Download my archive</button><button type="button" class="btn" id="vaultWipe">Download &amp; remove from this Mac</button><button type="button" class="btn" id="vaultImportBtn">Restore from archive…</button><input type="file" id="vaultImport" accept=".json,application/json" style="display:none"></div>' +
+    '<div class="coin-note">“Remove” clears documents, voiceprints, whitelist, lexicon and proposals from ~/.voiceguard on this Mac. The downloaded JSON is yours; keep it safe.</div>');
+  api('/census').then(function(c){
+    var st = document.getElementById('vaultStats');
+    if(st) st.innerHTML = 'Documents <b>' + (c.documents || 0) + '</b> · authored <b>' + (c.authored_documents || 0) + '</b> · chars <b>' + (c.total_chars || 0) + '</b> · Notion blocks <b>' + (c.notion_blocks_total || 0) + '</b>';
+  }).catch(function(){});
+  function save(exp, filename, forget){
+    var blob = new Blob([JSON.stringify(exp, null, 2)], {type: 'application/json'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 600);
+    showToast(forget ? '已保存并从本机平台摘除 · 刷新页面查看空库' : '已保存到下载文件 · 数据仍在本机');
+  }
+  document.getElementById('vaultDl').addEventListener('click', function(){
+    api('/vault/extract', {forget: false}).then(function(r){ if(r && r.ok) save(r.export, r.filename, false); else showToast('Export failed'); }).catch(function(){ showToast('引擎未响应'); });
+  });
+  document.getElementById('vaultWipe').addEventListener('click', function(){
+    api('/vault/extract', {forget: true}).then(function(r){
+      if(r && r.ok){ save(r.export, r.filename, true); var st = document.getElementById('vaultStats'); if(st) st.innerHTML = 'Removed from this Mac · exported ' + r.counts.documents + ' documents'; }
+      else showToast('Export failed');
+    }).catch(function(){ showToast('引擎未响应'); });
+  });
+  document.getElementById('vaultImportBtn').addEventListener('click', function(){ document.getElementById('vaultImport').click(); });
+  document.getElementById('vaultImport').addEventListener('change', function(ev){
+    var f = ev.target.files && ev.target.files[0]; if(!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      try{
+        var obj = JSON.parse(rd.result);
+        var payload = (obj && obj.format === 'voiceguard-export/v1') ? obj : ((obj && obj.export) ? obj.export : obj);
+        api('/vault/import', {export: payload}).then(function(r){
+          if(r && r.ok){
+            showToast('Restored · ' + (r.documents || 0) + ' documents · ' + (r.drafts || 0) + ' drafts');
+            var st = document.getElementById('vaultStats');
+            if(st) st.innerHTML = 'Restored · ' + (r.documents || 0) + ' documents · ' + (r.drafts || 0) + ' drafts';
+            refreshWish();
+            if(live){ liveLint(); liveMirror(); }
+          } else showToast('Restore failed — ' + ((r && r.error) || 'bad archive'));
+        }).catch(function(){ showToast('引擎未响应'); });
+      }catch(e){ showToast('Not a valid archive JSON'); }
+    };
+    rd.readAsText(f);
+  });
+}
+
+
+/* ================================================================
+   DRAFTS (The Studio) / ECHO (old sentences + seeds)
+   ================================================================ */
+var curDraftId = null;
+function fmtTs(ts){ try{ var d = new Date(ts * 1000); return (d.getMonth() + 1) + '-' + String(d.getDate()).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }catch(e){ return ''; } }
+function loadDrafts(){
+  if(!live){ showToast('Drafts 需要引擎在线'); return; }
+  openSheet('THE STUDIO', '<div class="sheet-head"><h2>Drafts</h2><p>Save the current The Margin draft encrypted on this Mac, or load an older one back into the editor.</p></div>' +
+    '<div class="sheet-form"><input id="drTitle" placeholder="Draft title" maxlength="80"><button type="button" class="btn dark" id="drSave">Save current draft</button></div>' +
+    '<div id="drOut" class="wl-out">Loading…</div>' +
+    '<div class="prop-head">Compare two drafts (A → B)</div>' +
+    '<div class="sheet-form"><select id="drCmpA" style="height:44px;border:1px solid var(--line);border-radius:6px;padding:0 10px;max-width:240px"></select><select id="drCmpB" style="height:44px;border:1px solid var(--line);border-radius:6px;padding:0 10px;max-width:240px"></select><button type="button" class="btn" id="drCmpGo">Compare</button></div><div id="drCmpOut" class="wl-out"></div>');
+  function fillSelects(items){
+    var a = document.getElementById('drCmpA'), b = document.getElementById('drCmpB');
+    if(!a || !b) return;
+    var opts = items.map(function(d, i){ return '<option value="' + d.id + '"' + (i === 0 ? ' selected' : '') + '>' + esc(d.title) + ' · ' + d.chars + ' chars</option>'; }).join('');
+    a.innerHTML = opts;
+    b.innerHTML = items.map(function(d, i){ return '<option value="' + d.id + '"' + (i === (items.length > 1 ? 1 : 0) ? ' selected' : '') + '>' + esc(d.title) + ' · ' + d.chars + ' chars</option>'; }).join('');
+  }
+  function comparePair(){
+    var a = document.getElementById('drCmpA'), b = document.getElementById('drCmpB'), out = document.getElementById('drCmpOut');
+    if(!a || !b || !out) return;
+    if(!a.value || !b.value){ out.innerHTML = '<div class="coin-note">Save two drafts first.</div>'; return; }
+    out.innerHTML = '<div class="coin-note">Comparing…</div>';
+    api('/drafts/compare_pairs', {a: +a.value, b: +b.value, voice: LIVE_ERAS[liveEra].voice}).then(function(r){
+      if(!r || !r.ok) throw r || {};
+      var html = '<div class="lib-stats">A → B · +' + r.added_chars + ' / −' + r.removed_chars + ' chars · similarity <b>' + Number(r.similarity || 0).toFixed(2) + '</b>' +
+        (r.voice_fit_a != null && r.voice_fit_b != null ? ' · fit <b>' + r.voice_fit_a + ' → ' + r.voice_fit_b + '</b> (' + (r.delta_fit >= 0 ? '+' : '') + r.delta_fit + ')' : '') + '</div>';
+      if((r.sample || []).length) html += r.sample.map(function(x){ return '<div class="wl-row"><b>' + (x.type === 'insert' ? '+' : '−') + '</b><span>' + esc(x.text || '') + '</span></div>'; }).join('');
+      else html += '<div class="coin-note">No textual differences.</div>';
+      out.innerHTML = html;
+    }).catch(function(e){ out.innerHTML = '<div class="coin-note">' + esc((e && e.error) || '引擎未响应') + '</div>'; });
+  }
+  function refresh(){
+    api('/drafts').then(function(r){
+      var out = document.getElementById('drOut'); if(!out) return;
+      var items = (r && r.items) || [];
+      fillSelects(items);
+      if(!items.length){ out.innerHTML = '<div class="coin-note">No saved drafts yet.</div>'; return; }
+      out.innerHTML = items.map(function(d){
+        return '<div class="wl-row"><b>' + esc(d.title) + '</b><span>' + d.chars + ' chars · ' + esc(fmtTs(d.updated_at)) + '</span><button type="button" class="btn" data-dr-load="' + d.id + '">Open</button><button type="button" class="tb" data-dr-del="' + d.id + '">Delete</button></div>';
+      }).join('');
+      out.querySelectorAll('[data-dr-load]').forEach(function(b){
+        b.addEventListener('click', function(){
+          var d = items.filter(function(x){ return x.id === +b.dataset.drLoad; })[0]; if(!d) return;
+          curDraftId = d.id; draftEl.value = d.text || '';
+          closeSheet(); liveLint(); liveMirror();
+          showToast('Loaded draft: ' + d.title);
+        });
+      });
+      out.querySelectorAll('[data-dr-del]').forEach(function(b){
+        b.addEventListener('click', function(){
+          api('/drafts/delete', {id: +b.dataset.drDel}).then(function(res){ if(res && res.ok){ showToast('Draft deleted'); refresh(); } else showToast('Delete failed'); }).catch(function(){ showToast('引擎未响应'); });
+        });
+      });
+    }).catch(function(){ var o = document.getElementById('drOut'); if(o) o.innerHTML = '<div class="coin-note">引擎未响应</div>'; });
+  }
+  var cmpGo = document.getElementById('drCmpGo'); if(cmpGo) cmpGo.addEventListener('click', comparePair);
+  document.getElementById('drSave').addEventListener('click', function(){
+    api('/drafts/save', {id: curDraftId, title: document.getElementById('drTitle').value || '', text: draftText(), voice: LIVE_ERAS[liveEra].voice}).then(function(r){
+      if(r && r.ok){ curDraftId = r.id; showToast('Draft saved · ' + r.title + ' · ' + r.chars + ' chars'); refresh(); }
+      else showToast('Save failed');
+    }).catch(function(){ showToast('引擎未响应'); });
+  });
+  refresh();
+}
+function loadEcho(){
+  if(!live){ showToast('Echo 需要引擎在线'); return; }
+  openSheet('THE ECHO', '<div class="sheet-head"><h2>Old sentences &amp; seeds</h2><p>Your own old sentences, never anyone else’s. Search what you wrote before, or take an old sentence as a seed and drop it into The Margin.</p></div>' +
+    '<div class="sheet-form"><input id="echoQ" placeholder="Search what you wrote before — a phrase or a hunch"><button type="button" class="btn dark" id="echoGo">Search</button></div>' +
+    '<div id="echoRes" class="wl-out"></div>' +
+    '<div class="prop-head">Seeds · old sentences to start from</div><div id="seedOut" class="wl-out">Loading…</div>');
+  function useSeed(text){
+    draftEl.value = text; closeSheet(); liveLint(); liveMirror(); showToast('Seed placed in The Margin');
+  }
+  function search(){
+    var q = (document.getElementById('echoQ').value || '').trim();
+    if(!q) return;
+    api('/precedent/search', {query: q, limit: 6}).then(function(r){
+      var out = document.getElementById('echoRes'); if(!out) return;
+      var rows = (r && r.results) || [];
+      if(!rows.length){ out.innerHTML = '<div class="coin-note">No matches.</div>'; return; }
+      out.innerHTML = rows.map(function(e, i){
+        return '<div class="wl-row"><b>「' + esc(String(e.text || '').slice(0, 46)) + '」</b><span>' + esc(e.doc || '') + (e.date ? ' · ' + esc(e.date) : '') + ' · ' + Number(e.similarity || 0).toFixed(2) + '</span><button type="button" class="btn" data-echo-use="' + i + '">Use as seed</button><button type="button" class="tb" data-echo-copy="' + i + '">Copy</button></div>';
+      }).join('');
+      out.querySelectorAll('[data-echo-use]').forEach(function(b){ b.addEventListener('click', function(){ var x = rows[+b.dataset.echoUse]; if(x) useSeed(x.text || ''); }); });
+      out.querySelectorAll('[data-echo-copy]').forEach(function(b){ b.addEventListener('click', function(){ var x = rows[+b.dataset.echoCopy]; if(x){ try{ navigator.clipboard.writeText(x.text || ''); }catch(e){} showToast('Copied old sentence'); } }); });
+    }).catch(function(){ var out = document.getElementById('echoRes'); if(out) out.innerHTML = '<div class="coin-note">引擎未响应</div>'; });
+  }
+  document.getElementById('echoGo').addEventListener('click', search);
+  document.getElementById('echoQ').addEventListener('keydown', function(e){ if(e.key === 'Enter') search(); });
+  api('/seeds').then(function(r){
+    var out = document.getElementById('seedOut'); if(!out) return;
+    var seeds = (r && r.seeds) || [];
+    if(!seeds.length){ out.innerHTML = '<div class="coin-note">No seeds yet.</div>'; return; }
+    out.innerHTML = seeds.map(function(s, i){
+      return '<div class="wl-row"><b>' + esc(String(s.text || '').slice(0, 46)) + '…</b><span>' + esc(s.date || '') + ' · ' + Number(s.score || 0).toFixed(2) + '</span><button type="button" class="btn" data-seed-i="' + i + '">Use in The Margin</button></div>';
+    }).join('');
+    out.querySelectorAll('[data-seed-i]').forEach(function(b){
+      b.addEventListener('click', function(){ var s = seeds[+b.dataset.seedI]; if(s) useSeed(s.text || ''); });
+    });
+  }).catch(function(){ var out = document.getElementById('seedOut'); if(out) out.innerHTML = '<div class="coin-note">引擎未响应</div>'; });
+}
+
+/* ================================================================
+   WORKBENCH · DIVERGENCE · PACKS & MODEL API
+   ================================================================ */
+function loadWorkbench(){
+  if(!live){ showToast('Workbench 需要引擎在线'); return; }
+  openSheet('THE WORKBENCH', '<div class="sheet-head"><h2>Organise &amp; transform</h2><p>整理排版、收紧、分段、去套话，或（开启 Model API 后）按你的语调改写。结果只是候选，不会自动覆盖原文。</p></div>' +
+    '<textarea id="wbText" class="sheet-area" style="min-height:170px"></textarea>' +
+    '<div class="sheet-tabs" id="wbModes">' +
+      '<button type="button" data-mode="organize" class="on">Organise</button>' +
+      '<button type="button" data-mode="unflatten">Unflatten</button>' +
+      '<button type="button" data-mode="tighten">Tighten</button>' +
+      '<button type="button" data-mode="paragraph">Paragraph</button>' +
+      '<button type="button" data-mode="punctuate">Punctuate</button>' +
+      '<button type="button" data-mode="rewrite">Rewrite ✦</button>' +
+      '<button type="button" data-mode="expand">Expand ✦</button>' +
+      '<button type="button" data-mode="compress">Compress ✦</button>' +
+      '<button type="button" data-mode="titles">Titles ✦</button>' +
+    '</div>' +
+    '<div class="sheet-form"><label class="sheet-chk" style="margin:0"><input type="checkbox" id="wbDedupe"> dedupe repeated sentences (organise)</label><button type="button" class="btn dark" id="wbGo">Run</button></div>' +
+    '<div id="wbOut" class="coin-out"></div>');
+  var tb = document.getElementById('wbText'); tb.value = draftText();
+  var mode = 'organize', lastOut = '';
+  document.querySelectorAll('#wbModes button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#wbModes button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      mode = b.dataset.mode;
+    });
+  });
+  function showError(msg, fallback){
+    var out = document.getElementById('wbOut');
+    out.innerHTML = '<div class="coin-note">' + esc(msg) + '</div>' + (fallback ? '<div class="prop-head">Local fallback · unflatten</div><div class="lib-chars" style="white-space:pre-wrap;font:400 14px/1.9 var(--zh)">' + esc(fallback.output || '') + '</div>' : '');
+    if(fallback && fallback.output){ lastOut = fallback.output; }
+  }
+  document.getElementById('wbGo').addEventListener('click', function(){
+    var text = tb.value || ''; if(!text.trim()){ showToast('Paste or write something first'); return; }
+    var out = document.getElementById('wbOut'); out.innerHTML = '<div class="coin-note">Running…</div>';
+    var req = mode === 'organize'
+      ? api('/workbench/organize', {text: text, options: {dedupe: document.getElementById('wbDedupe').checked}})
+      : api('/workbench/transform', {text: text, mode: mode, voice: LIVE_ERAS[liveEra].voice});
+    req.then(function(r){
+      if(!r || !r.ok) throw r || {};
+      lastOut = r.output || '';
+      var html = '<div class="lib-stats">' + (r.mode || mode) + ' · ' + ((r.output || '').length) + ' chars' +
+        (r.change_count != null ? ' · changes <b>' + r.change_count + '</b>' : '') +
+        (r.shift != null ? ' · shift <b>' + Number(r.shift).toFixed(3) + '</b>' : '') +
+        (r.voice_fit_before != null && r.voice_fit_after != null ? ' · fit <b>' + r.voice_fit_before + ' → ' + r.voice_fit_after + '</b>' : '') +
+        (r.changed === false ? ' · unchanged' : '') + '</div>';
+      if((r.changes || []).length){
+        html += '<div class="coin-list" style="margin-bottom:12px">' + r.changes.map(function(c){ return '<span class="coin-chip"><b>' + esc(c.type) + '</b><i>×' + (c.count || 1) + (c.detail ? ' · ' + esc(c.detail) : '') + '</i></span>'; }).join('') + '</div>';
+      }
+      if((r.outline || []).length){
+        html += '<div class="prop-head">Outline</div>' + r.outline.map(function(o){ return '<div class="wl-row"><b>' + esc(o.title) + '</b><span>line ' + o.line + ' · level ' + o.level + '</span><i>' + o.chars + ' chars</i></div>'; }).join('');
+      }
+      if(r.titles && r.titles.length){
+        html += '<div class="prop-head">Titles</div>' + r.titles.map(function(t){ return '<div class="wl-row"><b>' + esc(t) + '</b></div>'; }).join('');
+      } else {
+        html += '<div class="prop-head">Candidate output</div><textarea id="wbResult" class="sheet-area" style="min-height:180px"></textarea>';
+      }
+      html += '<div class="sheet-acts"><button type="button" class="btn dark" id="wbUse">Use in The Margin</button><button type="button" class="btn" id="wbCopy">Copy</button></div>';
+      out.innerHTML = html;
+      var resEl = document.getElementById('wbResult'); if(resEl) resEl.value = lastOut;
+      document.getElementById('wbCopy').addEventListener('click', function(){ try{ navigator.clipboard.writeText((resEl && resEl.value) || lastOut); }catch(e){} showToast('Copied'); });
+      document.getElementById('wbUse').addEventListener('click', function(){
+        var val = (resEl && resEl.value) || lastOut; if(!val) return;
+        draftEl.value = val; closeSheet(); liveLint(); liveMirror(); showToast('Candidate placed in The Margin (original replaced only here)');
+      });
+      if(r.llm_used) showToast('Model candidate ready — review before using');
+    }).catch(function(e){
+      var msg = (e && e.error) || 'Workbench failed — engine not responding';
+      showError(msg, e && e.fallback);
+    });
+  });
+}
+
+function loadDiffuse(presetSeed){
+  if(!live){ showToast('Divergence 需要引擎在线'); return; }
+  openSheet('DIVERGENCE', '<div class="sheet-head"><h2>Diffusion · 换词 / 换设想 / 换观点 / 换联想</h2><p>从一个种子出发，向外扩散。右侧 <b>Leap（跳跃度）</b> 控制跳得多远：0 = 稳妥贴近，1 = 大胆错位；<b>Shuffle</b> 或每条的 <b>↻ 换一个</b> 都可以主动再换。候选只供挑选，绝不会自动写进草稿或语义库。</p></div>' +
+    '<div class="sheet-form"><input id="dfSeed" placeholder="Seed — 一句话、一个念头或一个词" maxlength="240"><input id="dfTopic" placeholder="Topic (optional)" maxlength="40" style="max-width:200px"></div>' +
+    '<div class="sheet-tabs" id="dfKinds">' +
+      '<button type="button" data-k="words" class="on">Words 新词</button>' +
+      '<button type="button" data-k="sentences" class="on">Sentences 新句</button>' +
+      '<button type="button" data-k="viewpoints" class="on">Viewpoints 新观点</button>' +
+      '<button type="button" data-k="associations" class="on">Associations 联想</button>' +
+    '</div>' +
+    '<div class="sheet-form"><label class="sheet-chk" style="margin:0">Leap 跳跃度 <input type="range" id="dfLeap" min="0" max="100" value="50" style="vertical-align:middle"><span id="dfLeapVal">0.50 · medium</span></label>' +
+      '<input id="dfN" type="number" min="1" max="12" value="4" style="max-width:80px">' +
+      '<label class="sheet-chk" style="margin:0"><input type="checkbox" id="dfLlm"> use Model API (if configured)</label>' +
+      '<button type="button" class="btn dark" id="dfGo">Generate</button><button type="button" class="btn" id="dfShuffle">Shuffle ↻</button></div>' +
+    '<div id="dfOut" class="coin-out"></div>');
+  var seedEl = document.getElementById('dfSeed');
+  seedEl.value = presetSeed || ((draftText().split(/[。！？\n]/).filter(function(x){ return x.trim(); }).pop() || '慢').trim().slice(0, 60));
+  var kinds = {words: true, sentences: true, viewpoints: true, associations: true};
+  var lastDiff = null, batch = 0, swapBatches = {};
+  var KEYS = ['words', 'sentences', 'viewpoints', 'associations'];
+  var HEADS = {words: 'New words 新词', sentences: 'New sentences 新句', viewpoints: 'New viewpoints 新观点', associations: 'New associations 联想'};
+  function leapVal(){ return (+document.getElementById('dfLeap').value || 0) / 100; }
+  function leapTxt(v){ return v < 0.34 ? 'safe · 稳妥' : (v < 0.67 ? 'medium · 中等' : 'wild · 大胆'); }
+  function syncLeap(){ var v = leapVal(); document.getElementById('dfLeapVal').textContent = v.toFixed(2) + ' · ' + leapTxt(v); }
+  document.getElementById('dfLeap').addEventListener('input', syncLeap); syncLeap();
+  document.querySelectorAll('#dfKinds button').forEach(function(b){
+    b.addEventListener('click', function(){ kinds[b.dataset.k] = !kinds[b.dataset.k]; b.classList.toggle('on', kinds[b.dataset.k]); });
+  });
+  function textOf(kind, x){ return kind === 'viewpoint' || kind === 'viewpoint' ? x.title : x.text; }
+  function valOf(kind, x){ return (kind === 'viewpoints' ? x.title : x.text) || ''; }
+  function card(kind, x, i){
+    var srcTag = x.source === 'llm' ? '✦ LLM' : 'local';
+    var main = valOf(kind, x);
+    var sub = kind === 'words' ? ((x.template || '') + ' · ' + (x.why || ''))
+      : (kind === 'sentences' ? (x.why || '')
+      : (kind === 'associations' ? (x.prompt || '') + ' — ' + (x.why || '') : ((x.claim || '') + ' ' + (x.question || ''))));
+    var acts = '<button type="button" class="tb" data-df-swap="' + i + '" data-df-kind="' + kind + '">↻ 换一个</button>' +
+      '<button type="button" class="tb" data-df-copy="' + esc(String(main).slice(0, 200)) + '">Copy</button>';
+    if(kind === 'words') acts += '<button type="button" class="tb" data-df-lex="' + esc(main) + '">Add to lexicon (candidate)</button>';
+    else acts += '<button type="button" class="tb" data-df-use="' + esc(main) + '">Use in The Margin</button>';
+    return '<div class="wl-row"><b>' + esc(main) + '</b><span>' + esc(sub) + ' <i>' + srcTag + '</i></span>' + acts + '</div>';
+  }
+  function render(r){
+    var out = document.getElementById('dfOut'); if(!out) return;
+    var html = '<div class="lib-stats">source <b>' + esc(r.source_mode || 'local') + '</b> · leap <b>' + Number(r.leap != null ? r.leap : leapVal()).toFixed(2) + '</b> · batch <b>' + (r.batch || 0) + '</b> · words <b>' + (r.words || []).length + '</b> · sentences <b>' + (r.sentences || []).length + '</b> · viewpoints <b>' + (r.viewpoints || []).length + '</b> · associations <b>' + (r.associations || []).length + '</b>' + (r.llm && r.llm.error ? ' · <i>' + esc(r.llm.error) + '</i>' : '') + '</div>';
+    KEYS.forEach(function(k){
+      var arr = r[k] || [];
+      if(!arr.length) return;
+      html += '<div class="prop-head">' + HEADS[k] + '</div>' + arr.map(function(x, i){ return card(k, x, i); }).join('');
+    });
+    if((r.echoes || []).length){ html += '<div class="prop-head">Echoes from your own old sentences</div>' + r.echoes.map(function(e){ return '<div class="wl-row"><b>' + Number(e.similarity || 0).toFixed(2) + '</b><span>' + esc(String(e.text || '').slice(0, 90)) + '</span><i>' + esc(e.doc || '') + '</i></div>'; }).join(''); }
+    html += '<div class="coin-note" style="margin-top:14px">' + esc(r.note || '') + '</div>';
+    out.innerHTML = html;
+    out.querySelectorAll('[data-df-copy]').forEach(function(b){ b.addEventListener('click', function(){ try{ navigator.clipboard.writeText(b.dataset.dfCopy); }catch(e){} showToast('Copied'); }); });
+    out.querySelectorAll('[data-df-use]').forEach(function(b){ b.addEventListener('click', function(){ draftEl.value = b.dataset.dfUse; closeSheet(); liveLint(); liveMirror(); showToast('Candidate placed in The Margin'); }); });
+    out.querySelectorAll('[data-df-lex]').forEach(function(b){ b.addEventListener('click', function(){ api('/lexicon', {word: b.dataset.dfLex, action: 'candidate'}).then(function(){ showToast('Added as lexicon candidate: ' + b.dataset.dfLex); }).catch(function(){ showToast('引擎未响应'); }); }); });
+    out.querySelectorAll('[data-df-swap]').forEach(function(b){
+      b.addEventListener('click', function(){ swap(b.dataset.dfKind, +b.dataset.dfSwap); });
+    });
+  }
+  function generate(b, exclude){
+    var seed = (seedEl.value || '').trim(); if(!seed){ showToast('Write a seed first'); return; }
+    var ks = KEYS.filter(function(k){ return kinds[k]; });
+    if(!ks.length){ showToast('Pick at least one kind'); return; }
+    var out = document.getElementById('dfOut'); out.innerHTML = '<div class="coin-note">Diffusing…</div>';
+    var body = {seed: seed, topic: document.getElementById('dfTopic').value || '', kinds: ks, n: +document.getElementById('dfN').value || 4,
+      use_llm: document.getElementById('dfLlm').checked, voice: LIVE_ERAS[liveEra].voice, leap: leapVal(), batch: b || 0};
+    if(exclude && exclude.length) body.exclude = exclude;
+    api('/diffuse', body).then(function(r){ if(!r || !r.ok) throw r || {}; lastDiff = r; render(r); if(r.llm_used) showToast('Model candidates ready'); })
+      .catch(function(e){ out.innerHTML = '<div class="coin-note">' + esc((e && e.error) || '引擎未响应') + '</div>'; });
+  }
+  function swap(kind, idx){
+    if(!lastDiff) return;
+    swapBatches[kind] = (swapBatches[kind] || 0) + 1;
+    var shown = (lastDiff[kind] || []).map(function(x){ return valOf(kind, x); });
+    var seed = (seedEl.value || '').trim();
+    api('/diffuse', {seed: seed, topic: document.getElementById('dfTopic').value || '', kinds: [kind], n: 2,
+      use_llm: document.getElementById('dfLlm').checked, voice: LIVE_ERAS[liveEra].voice, leap: leapVal(),
+      batch: batch + swapBatches[kind], exclude: shown}).then(function(r){
+      var arr = (r && r[kind]) || [];
+      if(!arr.length){ showToast('No fresh candidate — try a different Leap or Shuffle'); return; }
+      lastDiff[kind][idx] = arr[0];
+      render(lastDiff);
+      showToast('Swapped · ' + (HEADS[kind] || kind));
+    }).catch(function(){ showToast('引擎未响应'); });
+  }
+  api('/llm/config').then(function(c){ if(c && c.enabled && c.has_key){ var el = document.getElementById('dfLlm'); if(el) el.checked = true; } }).catch(function(){});
+  document.getElementById('dfGo').addEventListener('click', function(){ batch = 0; swapBatches = {}; generate(0, []); });
+  document.getElementById('dfShuffle').addEventListener('click', function(){
+    batch += 1; swapBatches = {};
+    var ex = [];
+    if(lastDiff){ KEYS.forEach(function(k){ (lastDiff[k] || []).forEach(function(x){ ex.push(valOf(k, x)); }); }); }
+    generate(batch, ex);
+  });
+}
+
+function loadPacks(){
+  if(!live){ showToast('Packs 需要引擎在线'); return; }
+  openSheet('PACKS & MODEL API', '<div id="pkOut" class="wl-out">Loading…</div>');
+  function refresh(){
+    Promise.all([api('/packs'), api('/llm/config'), api('/llm/usage')]).then(function(res){
+      var p = res[0] || {}, c = res[1] || {}, u = res[2] || {};
+      var out = document.getElementById('pkOut'); if(!out) return;
+      var html = '<div class="sheet-head"><h2>Detachable packs &amp; Model API</h2><p>VOICEGUARD 的个人功能可以整包拆下：拆下后是标准模式（通用规则 + 用自己的 My Library 学习声纹），普通用户不需要你的语料或私有语法。数据不会删除，随时可装回。</p></div>';
+      html += '<div class="lib-stats">Current mode <b>' + esc(p.mode || 'standard') + '</b></div>';
+      (p.packs || []).forEach(function(pk){
+        var dis = pk.id === 'personal' && !pk.available && !pk.enabled;
+        html += '<div class="wl-row"><b>' + esc(pk.name) + '</b><span>' + esc(pk.description) + '</span><i>' + (pk.enabled ? 'attached' : 'detached') + '</i><button type="button" class="btn" data-pk="' + esc(pk.id) + '" data-on="' + (pk.enabled ? '0' : '1') + '"' + (dis ? ' disabled' : '') + '>' + (pk.enabled ? 'Detach' : 'Attach') + '</button></div>';
+      });
+      html += '<div class="prop-head">Model API · optional</div>';
+      html += '<div class="coin-note">Off by default. Only the minimal snippet you act on is sent; key is stored encrypted in this vault. Providers: OpenAI-compatible (OpenAI / DeepSeek / Ollama / OpenRouter…) or Anthropic.</div>';
+      html += '<div class="sheet-form"><select id="lmProv" style="height:44px;border:1px solid var(--line);border-radius:6px;padding:0 10px;background:#fff">' +
+        ['openai','deepseek','anthropic','ollama'].map(function(x){ return '<option value="' + x + '"' + ((c.provider || 'openai') === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select>' +
+        '<input id="lmModel" placeholder="model" value="' + esc(c.model || '') + '">' +
+        '<input id="lmBase" placeholder="base url (optional)" value="' + esc(c.base_url || '') + '"></div>';
+      html += '<div class="sheet-form"><input id="lmKey" type="password" placeholder="' + (c.has_key ? ('API key saved ' + esc(c.key_hint || '') + ' — leave blank to keep') : 'API key') + '">' +
+        '<label class="sheet-chk" style="margin:0"><input type="checkbox" id="lmOn"' + (c.enabled ? ' checked' : '') + '> enabled</label>' +
+        '<input id="lmLimit" type="number" min="0" max="10000000" step="1000" placeholder="daily token limit (0 = unlimited)" value="' + (c.daily_token_limit != null ? c.daily_token_limit : 80000) + '" style="max-width:210px">' +
+        '<button type="button" class="btn dark" id="lmSave">Save</button><button type="button" class="btn" id="lmTest">Test</button></div>';
+      html += '<div class="lib-stats" style="margin-top:10px">Today · calls <b>' + (u.calls || 0) + '</b> · tokens <b>' + (u.total_tokens || 0) + '</b> (prompt ' + (u.prompt_tokens || 0) + ' / completion ' + (u.completion_tokens || 0) + ') · limit <b>' + (u.daily_token_limit || 0) + '</b>' + (u.limit_reached ? ' · <b>limit reached</b>' : '') + ' <button type="button" class="tb" id="lmReset" style="color:var(--ink)">Reset usage</button></div>';
+      html += '<div id="lmOut" class="coin-note"></div>';
+      out.innerHTML = html;
+      out.querySelectorAll('[data-pk]').forEach(function(b){
+        b.addEventListener('click', function(){
+          api('/packs', {id: b.dataset.pk, enabled: b.dataset.on === '1'}).then(function(r){
+            if(r && r.ok){ showToast('Mode: ' + r.mode); refresh(); if(live){ liveLint(); liveMirror(); } }
+            else showToast((r && r.error) || 'Pack toggle failed');
+          }).catch(function(){ showToast('引擎未响应'); });
+        });
+      });
+      document.getElementById('lmSave').addEventListener('click', function(){
+        var body = {provider: document.getElementById('lmProv').value, model: document.getElementById('lmModel').value,
+          base_url: document.getElementById('lmBase').value, enabled: document.getElementById('lmOn').checked,
+          daily_token_limit: +document.getElementById('lmLimit').value || 0};
+        var k = document.getElementById('lmKey').value; if(k) body.api_key = k;
+        api('/llm/config', body).then(function(r){ if(r && r.ok){ showToast('Model API saved · ' + (r.enabled ? 'on' : 'off')); refresh(); } else showToast('Save failed'); }).catch(function(){ showToast('引擎未响应'); });
+      });
+      document.getElementById('lmTest').addEventListener('click', function(){
+        var o = document.getElementById('lmOut'); o.textContent = 'Testing…';
+        api('/llm/test', {}).then(function(r){ o.textContent = r && r.ok ? ('Connected · ' + r.provider + ' · ' + r.model + ' · reply: ' + r.reply) : ('Failed · ' + ((r && r.error) || 'unknown')); refresh(); }).catch(function(){ o.textContent = '引擎未响应'; });
+      });
+      var lmReset = document.getElementById('lmReset');
+      if(lmReset) lmReset.addEventListener('click', function(){ api('/llm/usage', {action:'reset'}).then(function(){ showToast('Model usage counter reset'); refresh(); }).catch(function(){ showToast('引擎未响应'); }); });
+    }).catch(function(){ var out = document.getElementById('pkOut'); if(out) out.innerHTML = '<div class="coin-note">引擎未响应</div>'; });
+  }
+  refresh();
+}
+
+function loadGuide(){
+  openSheet('USER GUIDE 使用说明', '<div class="sheet-head"><h2>怎么用 VOICEGUARD</h2><p>VOICEGUARD 是“文风守卫”：不替你写，只用你自己写过的句子当标尺，标出哪一句不像你，并提供整理、变换与扩散工具让你主动挑词、挑句、挑想法。</p></div>' +
+    '<div class="prop-head">1 · 三句话上手</div>' +
+    '<div class="coin-note">① 在 My Library 放入 3 篇以上你自己的文字（或导入语料），它就会学出你的声纹。<br>② 在 The Margin 写草稿：停顿后自动校读，右侧批注可 Adopt 小笺 / Explain / 入册白名单；Marked 可看原文标记。<br>③ 想改得更像你：到 The Studio 用 Workbench（整理 / 去套话 / 收紧 / 分段），再到 The Echo → Divergence 换词、换句、换观点、换联想。</div>' +
+    '<div class="prop-head">2 · 每个区域做什么</div>' +
+    '<div class="wl-row"><b>The Margin</b><span>校读台：只标不改；批注 + 短语小笺 + 旧句回声；Judge ✦ 可选模型语义评委（需在 Packs & Model 配置）。</span></div>' +
+    '<div class="wl-row"><b>The Flattening Mirror</b><span>抹平镜：看同一段文字被“模板腔”抹平后会变成什么，对比左右差异。</span></div>' +
+    '<div class="wl-row"><b>The Studio</b><span>草稿库 + Workbench：Organise 整理排版，Unflatten 去掉套话，Tighten 收紧，Paragraph 分段，Punctuate 标点；Revisions 可对比和恢复旧版；Model ✦ 需开启模型。</span></div>' +
+    '<div class="wl-row"><b>The Voiceprint</b><span>声纹仪表盘：吻合度、7 维雷达、趋势、Voiceprints 表（点 Use in Margin 切声纹；可把当前草稿加入 My Library 再学习）、Voice Card 导出、Coinage 造词（Leap 跳跃度 + Shuffle）。</span></div>' +
+    '<div class="wl-row"><b>The Grammar</b><span>文法星盘：点模块看规则说明，点符号事件条直接搜索旧句，点配额年代跳到造词；标准模式只显示通用模板。</span></div>' +
+    '<div class="wl-row"><b>The Lexicon</b><span>你的库：添加文本 / 导入文件；语义库可手动加词、接受候选、移除、点 Seed 发散；每个文本可 Open in Margin。</span></div>' +
+    '<div class="wl-row"><b>The Echo</b><span>旧句检索 + Seeds + Divergence 扩散：输入种子后生成新词 / 新句 / 新观点 / 新联想；可调 Leap 跳跃度、Shuffle 再换一批、每条 ↻ 换一个；候选可进 Margin 或加为语义库候选。</span></div>' +
+    '<div class="wl-row"><b>The Archive</b><span>白名单、吸收笔记与演化、终检、Export & wipe（导出 / 清除 / 恢复）、Packs & Model（拆下个人功能包或用普通标准模式；配置模型 API）。</span></div>' +
+    '<div class="prop-head">3 · 跳跃度（Leap）怎么调</div>' +
+    '<div class="coin-note">0–0.33 = 稳妥：用常见词、常规角度，贴近种子；0.34–0.66 = 中等：加入更多模板与角度；0.67–1.0 = 大胆：罕见配色、截断、复合词、反例 / 错位联想，模型温度也更高。换一批（Shuffle）或单条换一个（↻）不会重复已显示的候选。</div>' +
+    '<div class="prop-head">4 · 普通用户与模型 API</div>' +
+    '<div class="coin-note">普通用户可在 The Archive → Packs & Model 拆下个人包进入标准模式：只用通用规则 + 你自己的 My Library 学声纹，不需要任何私有设置。<br>模型 API 默认关闭；需要时填 provider / base URL / model / Key 并开启，只有点 Judge ✦、Model ✦ 变换或勾选 use Model API 扩散时才会发送最小片段。Key 加密存在本机。</div>');
+}
+
+function runSemanticJudge(){
+  if(!live){ showToast('Semantic judge 需要引擎在线'); return; }
+  showToast('Semantic judge running…');
+  api('/lint', {text: draftText(), voice: LIVE_ERAS[liveEra].voice, use_llm: true}).then(function(r){
+    if(!r || !r.ok){ showToast('Judge failed'); return; }
+    lastRep = r; renderLiveReport(r);
+    var j = r.llm_judge || {};
+    if(j.used){ showToast('Semantic judge · ' + ((j.overall && j.overall.verdict) || 'done') + ' · +' + ((j.additional || []).length) + ' semantic note(s)'); }
+    else { showToast('Semantic judge: ' + ((j.error) || (r.llm_judge && r.llm_judge.error) || 'Model API is off')); }
+  }).catch(function(){ showToast('引擎未响应'); });
+}
+
+function initLive(){
+  if(!liveOn){ setEng('off'); return; }
+  setEng('loading');
+  var done = false;
+  var timer = setTimeout(function(){ if(!done){ setEng('off'); } }, 1600);
+  api('/health').then(function(h){
+    done = true; clearTimeout(timer);
+    if(!h || !h.ok) throw new Error('bad health');
+    live = true; document.body.classList.add('live'); setEng('on');
+    liveLint(); liveMirror(); refreshWish();
+    if(!document.querySelector('.m-tr').textContent) liveMirror();
+  }).catch(function(){ done = true; clearTimeout(timer); live = false; setEng('off'); offlineNote(); });
+}
+
+/* ================================================================
+   SEARCH (⌘K)
+   ================================================================ */
+var search = document.getElementById('search'), srInput = document.getElementById('srInput'), srList = document.getElementById('srList');
+var cmds = [
+  {g:'Éditions', n:'Cipher Canticle — 2017–2018', k:'翻开', run:function(){ openPDP('cipher'); }},
+  {g:'Éditions', n:'Réfraction — 2020', k:'翻开', run:function(){ openPDP('refraction'); }},
+  {g:'Éditions', n:'Marginalia — 2023–2026', k:'翻开', run:function(){ openPDP('marginalia'); }},
+  {g:'Éditions', n:'Le Grammaire — 私刻本', k:'翻开', run:function(){ openPDP('grammar'); }},
+  {g:'去往', n:'Éditions — 书与唱片', k:'G 1', run:function(){ goto('editions'); }},
+  {g:'Go to', n:'The Margin', k:'G 2', run:function(){ goto('comptoir'); }},
+  {g:'Go to', n:'The Flattening Mirror', k:'G 3', run:function(){ goto('miroir'); }},
+  {g:'Go to', n:'The Private Edition', k:'G 4', run:function(){ goto('coffre'); }},
+  {g:'Actions', n:'Final check — hidden chars / placeholders / secrets / links', k:'⌘⇧C', run:function(){ runFinalCheck(); }},
+  {g:'Actions', n:'Export Voice Card — json / md / skill / prompt', k:'⌘E', run:function(){ loadCard(); }},
+  {g:'Actions', n:'Coinage — house quota', k:'⌘G', run:function(){ loadCoin(); }},
+  {g:'Actions', n:'Whitelist — saved phrases', k:'⌘B', run:function(){ loadWl(); }},
+  {g:'Actions', n:'Absorb notes — evolve / rollback', k:'⌘I', run:function(){ loadAbsorb(); }},
+  {g:'Actions', n:'Voiceprints — readiness / digest', k:'⌘V', run:function(){ loadVp(); }},
+  {g:'Actions', n:'My Library — add your own texts / semantic library', k:'⌘L', run:function(){ loadLibrary(); }},
+  {g:'Actions', n:'Grammar Map — modules / symbols / quotas', k:'⌘M', run:function(){ loadGrammar(); }},
+  {g:'Actions', n:'Export & wipe — save my archive off this Mac', k:'⌘⇧X', run:function(){ loadVault(); }},
+  {g:'Actions', n:'Drafts — save / open drafts', k:'⌘D', run:function(){ loadDrafts(); }},
+  {g:'Actions', n:'Echo — old sentences & seeds', k:'⌘J', run:function(){ loadEcho(); }},
+  {g:'Actions', n:'Workbench — organise & transform drafts', k:'⌘W', run:function(){ loadWorkbench(); }},
+  {g:'Actions', n:'Divergence — new words / sentences / viewpoints', k:'⌘⇧D', run:function(){ loadDiffuse(); }},
+  {g:'Actions', n:'Feature packs & Model API — attach / detach', k:'⌘⇧P', run:function(){ loadPacks(); }},
+  {g:'Actions', n:'Semantic judge — LLM review of this draft', k:'⌘⇧J', run:function(){ runSemanticJudge(); }},
+  {g:'Actions', n:'User guide — 使用说明 / 怎么用', k:'⌘?', run:function(){ loadGuide(); }}
+];
+var srIdx = 0, srItems = [], srPrev = [], srPrevTimer = null;
+function renderSearch(q){
+  q = (q || '').trim().toLowerCase();
+  srItems = cmds.filter(function(c){ return !q || (c.n + ' ' + c.g).toLowerCase().indexOf(q) >= 0; });
+  if(q && srPrev && srPrev.length){
+    srPrev.forEach(function(p){
+      srItems.push({g:'旧句检索', n:'「' + String(p.text || '').slice(0, 32) + '…」',
+        k:(p.doc || '').slice(0, 14) + ' · ' + Number(p.similarity || 0).toFixed(2), html:true,
+        run:function(){ showToast((p.doc || '') + ' · ' + (p.date || '') + ' · ' + String(p.text || '').slice(0, 48)); }});
+    });
+  }
+  srIdx = Math.max(0, Math.min(srIdx, srItems.length - 1));
+  var html = '', lastG = '';
+  srItems.forEach(function(c, i){
+    if(c.g !== lastG){ html += '<div class="sr-g">' + c.g + '</div>'; lastG = c.g; }
+    var nm = c.html ? esc(c.n) : c.n, kk = c.html ? esc(c.k) : c.k;
+    html += '<div class="sr-it" data-i="' + i + '">' + nm + '<span class="k2">' + kk + '</span></div>';
+  });
+  if(!srItems.length) html = '<div class="sr-g">No results</div><div class="sr-it">Try “Réfraction” or “The Margin”</div>';
+  srList.innerHTML = html;
+  srList.querySelectorAll('.sr-it[data-i]').forEach(function(it){ it.addEventListener('click', function(){ srItems[+it.dataset.i].run(); closeSearch(); }); });
+}
+function schedulePrev(q){
+  clearTimeout(srPrevTimer);
+  if(!live || !q || !q.trim() || !/[\u4e00-\u9fffA-Za-z]/.test(q)){ srPrev = []; return; }
+  var val = q;
+  srPrevTimer = setTimeout(function(){
+    api('/precedent/search', {query: val, limit: 6}).then(function(r){
+      srPrev = (r && r.results) || [];
+      if(srInput.value === val){ srIdx = 0; renderSearch(val); }
+    }).catch(function(){});
+  }, 240);
+}
+function openSearch(){ search.classList.add('open'); srInput.value = ''; srIdx = 0; srPrev = []; renderSearch(''); setTimeout(function(){ srInput.focus(); }, 40); }
+function closeSearch(){ search.classList.remove('open'); }
+document.getElementById('openSearch').addEventListener('click', openSearch);
+document.getElementById('closeSearch').addEventListener('click', closeSearch);
+srInput.addEventListener('input', function(){ srIdx = 0; renderSearch(srInput.value); schedulePrev(srInput.value); });
+srInput.addEventListener('keydown', function(e){
+  if(e.key === 'ArrowDown'){ e.preventDefault(); srIdx = Math.min(srIdx + 1, srItems.length - 1); renderSearch(srInput.value); }
+  else if(e.key === 'ArrowUp'){ e.preventDefault(); srIdx = Math.max(srIdx - 1, 0); renderSearch(srInput.value); }
+  else if(e.key === 'Enter'){ e.preventDefault(); if(srItems[srIdx]){ srItems[srIdx].run(); closeSearch(); } }
+  else if(e.key === 'Escape'){ closeSearch(); }
+});
+document.querySelectorAll('[data-goto]').forEach(function(el){
+  if(el.closest('#menu')) return;
+  el.addEventListener('click', function(e){ e.preventDefault(); goto(el.dataset.goto); });
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    if(sheet && sheet.classList.contains('open')) closeSheet();
+    if(pdp.classList.contains('open')) closePDP();
+    if(menu.classList.contains('open')) closeMenu();
+    closeSearch();
+  }
+  if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); search.classList.contains('open') ? closeSearch() : openSearch(); }
+});
+document.getElementById('wishBtn').addEventListener('click', function(){
+  if(live && wishItems.length){
+    showToast('收藏清单（仅本机）· ' + wishItems.map(function(k){ return (VOLS[k] && VOLS[k].title) || k; }).join(' · '));
+  } else {
+    showToast('收藏清单 · 仅本机 · ' + (wishItems ? wishItems.length : 0) + ' 件');
+  }
+});
+
+if(qs.get('search')) setTimeout(openSearch, 80);
+initLive();
+if(qs.get('x')) setDiv(+qs.get('x') / 100);
+})();
+</script>
+</body>
+</html>
