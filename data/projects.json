@@ -18,14 +18,17 @@
       "status": "released",
       "statusLabel": "已发布",
       "logo": "assets/logos/voiceguard.png",
-      "cover": "assets/shots/voiceguard-site.jpg",
+      "cover": "assets/shots/voiceguard-app-margin.jpg",
       "gallery": [
+        "assets/shots/voiceguard-app-margin.jpg",
+        "assets/shots/voiceguard-app-studio.jpg",
+        "assets/shots/voiceguard-app-voiceprint.jpg",
+        "assets/shots/voiceguard-app-divergence.jpg",
+        "assets/shots/voiceguard-app-lexicon.jpg",
+        "assets/shots/voiceguard-app-archive.jpg",
         "assets/shots/voiceguard-site.jpg",
         "assets/shots/voiceguard-margin.jpg",
         "assets/shots/voiceguard-echo.jpg",
-        "assets/shots/voiceguard-voiceprint.jpg",
-        "assets/shots/voiceguard-studio.jpg",
-        "assets/shots/voiceguard-guide.jpg",
         "assets/shots/voiceguard-demo.jpg"
       ],
       "tagline": "只标不改的反 AI 腔写作校读：以你自己的旧句为标尺，附工作台、扩散引擎与可选模型 API。",
@@ -33,9 +36,13 @@
         "VOICEGUARD（语感守卫）是本地优先的写作声纹工具：从你自己写过的文字学习 31 项文风度量的分布，逐句标出哪一句不像你，只给 ≤10 字的短语小笺，不代写。名字里的 voice 指“作者的声音 / 文风”，不处理语音。",
         "它包含八个 App 分区：The Margin 校读台、The Flattening Mirror 抹平镜、The Studio 草稿工作台与修订、The Voiceprint 声纹仪表盘、The Grammar 文法星盘、The Lexicon 词库与收集、The Echo 旧句检索与扩散、The Archive 与隐私金库。",
         "引擎 v0.3.0 带来本地/模型工作台变换、词/句/观点/联想四类扩散（Leap 跳跃度、Shuffle、Swap）、混合检索 BM25 + trigram、可拆卸的 personal 功能包让普通用户在标准模式下只用自己的 My Library 文本学声纹；DeepSeek / OpenAI 兼容 / Anthropic 模型 API 与每日 token 预算均为可选。",
-        "分发页位于 voiceguard.cevtuo.com，按 martinfoucaut.com 的索引网格语法做成 12 章完整说明，逐章介绍每个分区、算法、模型 API、REST / CLI / MCP 接口与使用指南，并可在站内打开 v8 Web 原型预览。"
+        "分发页位于 voiceguard.cevtuo.com，按 martinfoucaut.com 的索引网格语法做成 13 章完整说明并附 5 段功能演示视频；首屏提供公开 standard-mode macOS 版下载（.dmg / .zip，Apple Silicon，ad-hoc 签名需右键打开，不含个人语法或语料）。本页上方 6 张截图全部为 macOS 原生软件实机画面。"
       ],
       "features": [
+        [
+          "macOS 原生 App",
+          "上图为真实 macOS App：8 个分区、⌘K 搜索、Services 收文、菜栏栏剪贴板；公开版可下载（.dmg / .zip）。"
+        ],
         [
           "只标不改",
           "8 类中文语调标签 + 8 个英文规则族；先例豁免、≤10 字小笺、Voice fit 0–100。"
@@ -50,7 +57,7 @@
         ],
         [
           "声纹与语法",
-          "31 项度量 / 7 组权重 / 7 维雷达 / 5 套个人声纹；标准模式只保留你的 mix。"
+          "31 项度量 / 7 组权重 / 7 维雷达 / 个人 5 套声纹；标准模式只保留你的 mix。"
         ],
         [
           "可选模型层",
@@ -59,18 +66,22 @@
         [
           "本地优先",
           "SQLite + Fernet 加密金库、127.0.0.1 REST、12 个 MCP 工具、CLI 与一键归档导出。"
+        ],
+        [
+          "功能演示视频",
+          "分发页含 5 段 1440×810 H.264 录屏（总约 6 MB），覆盖 Margin / Mirror / Workbench / Divergence / Voiceprint & Model。"
         ]
       ],
       "links": {
         "download": "https://voiceguard.cevtuo.com/",
-        "downloadLabel": "打开分发页 ↗",
+        "downloadLabel": "打开分发页（含 macOS 下载）↗",
         "github": "",
         "page": "/voiceguard-site/",
         "pageLabel": "站内镜像 ↗",
         "pageNewTab": true
       },
       "href": "/p/voiceguard.html",
-      "note": "macOS 14+（Apple Silicon，自用构建未公证）· Web 原型预览 · 本页为公开分发说明，不含私人语料或密钥。"
+      "note": "macOS 14+（Apple Silicon，公开 standard-mode 构建，ad-hoc 签名需右键打开）· Web 原型预览 · 本页截图来自 macOS 实机与分发页，不含私人语料或密钥。"
     },
     {
       "slug": "armg",
