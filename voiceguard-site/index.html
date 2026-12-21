@@ -314,7 +314,7 @@ table.ep code{font-size:.94em}
 <li><b>Semantic lexicon</b> → 批注里出现下划线造词时，可查看 active / candidate 或接受新词。</li>
 <li><b>⌘K</b> 打开命令面板并搜索旧句 / 草稿 / My Library；<b>⌘1–8</b> 在 App 八个分区之间切换。</li>
 </ul></div></div>
-  <div class="meta-row"><div>VOICEGUARD</div><div>Lint · Precedent · Patches</div><div>v0.3.0</div><div><a href="margin">#margin</a></div><div>Voice fit · Notes</div><div>Personal · Standard</div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>Lint · Precedent · Patches</div><div>v0.3.0</div><div><a href="#margin">#margin</a></div><div>Voice fit · Notes</div><div>Personal · Standard</div></div>
 </section>
 
 <section class="mix chapter" id="mirror" data-cat="write engine">
@@ -338,7 +338,7 @@ table.ep code{font-size:.94em}
 </ul>
 <p>全部本地计算（<code>POST /mirror {text}</code>），不触网、不写出文件。</p></div><div class="cell "><h4>与工作台的关系</h4>
 <p>抹平镜展示<b>“被模板化的你”</b>，Workbench 的 <b>Unflatten</b> 则展示<b>“去掉套话后的你”</b>：它调用规则扫描（强制 per-paragraph cap 12），把命中的安全小笺应用到一个副本，再做一次收尾清理——删去首尾孤立逗号、合并重复标点，并同时给出 shift、diff、前后 Voice fit。结果永远只是候选，点 <code>Use candidate</code> 才写回草稿。</p></div></div>
-  <div class="meta-row"><div>VOICEGUARD</div><div>Flatten · shift · diff</div><div>v0.3.0</div><div><a href="mirror">#mirror</a></div><div>Calibration · Tests</div><div>zh · en</div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>Flatten · shift · diff</div><div>v0.3.0</div><div><a href="#mirror">#mirror</a></div><div>Calibration · Tests</div><div>zh · en</div></div>
 </section>
 
 <section class="mix chapter" id="studio" data-cat="write model">
@@ -374,7 +374,7 @@ table.ep code{font-size:.94em}
 <li><b>Compare drafts</b>：<code>POST /drafts/compare_pairs {a, b}</code> 对比任意两篇已保存草稿 A → B，含两边 fit 与 delta；App Studio 面板与 v8 Drafts sheet 都可操作。</li>
 <li><b>加密</b>：草稿与修订正文都在金库里加密存储，随 Export & wipe / Restore 一并进出。</li>
 </ul></div></div>
-  <div class="meta-row"><div>VOICEGUARD</div><div>Organise · Transform · Revisions</div><div>v0.3.0</div><div><a href="studio">#studio</a></div><div>Candidates only</div><div>Local · Model ✦</div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>Organise · Transform · Revisions</div><div>v0.3.0</div><div><a href="#studio">#studio</a></div><div>Candidates only</div><div>Local · Model ✦</div></div>
 </section>
 
 <section class="mix chapter" id="echo" data-cat="voice write">
@@ -404,7 +404,7 @@ table.ep code{font-size:.94em}
 </ul>
 <p><b>Shuffle ↻（再换一批）</b>：batch + 1，并把已显示的候选全部作为 <code>exclude</code> 传回引擎，不会原样重复。<b>每条 ↻ 换一个（Swap）</b>：只对当前这一条换新候选，同样带 exclude。换完后可以直接 <code>Copy</code>、词加为语义库候选（<code>action:"candidate"</code>）、句/联想送入 Margin、观点新建 Studio 草稿。</p></div><div class="cell "><h4>接口与确定性</h4>
 <p><code>POST /diffuse {seed, kinds?, n?, topic?, era?, voice?, use_llm?, style_hint?, leap?, batch?, exclude?}</code>：本地候选由 seed + topic + leap 分档 + batch 确定性地生成（同参数同结果），因此“换一批”永远可复现且可排除重复；<code>use_llm:true</code> 且 Model API 开启时，模型按 JSON 返回 words / sentences / viewpoints / associations，结果带 <code>source:"llm"</code> 与 ✦ 标记。响应包含 <code>leap</code>、<code>batch</code>、<code>counts</code>、<code>llm{used, provider, model, sent_chars, added}</code> 与 <code>echoes</code>。</p></div></div>
-  <div class="meta-row"><div>VOICEGUARD</div><div>Retrieval · Seeds · Divergence</div><div>v0.3.0</div><div><a href="echo">#echo</a></div><div>Words · Ideas · Links</div><div>Local · Model ✦</div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>Retrieval · Seeds · Divergence</div><div>v0.3.0</div><div><a href="#echo">#echo</a></div><div>Words · Ideas · Links</div><div>Local · Model ✦</div></div>
 </section>
 
 <section class="mix chapter" id="voiceprint" data-cat="voice">
@@ -443,7 +443,7 @@ table.ep code{font-size:.94em}
 <li><b>readiness / abstain</b>：少于 80 units 不给 Voice fit，仅给 micro-habits；声纹文档不足或标准模式没有自写文本时，Lint 以 rules-only 运行并明确标注。</li>
 <li><b>历史与版本</b>：声纹每次重建（接受造词、增删 My Library、切换 personal 包、rollback）都会记录版本与 digest，drift 对比最近两版；snapshot 可回滚。</li>
 </ul></div></div>
-  <div class="meta-row"><div>VOICEGUARD</div><div>Voice Fit · Drift · Card</div><div>v0.3.0</div><div><a href="voiceprint">#voiceprint</a></div><div>31 metrics · 7 groups</div><div>5 variants · mix</div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>Voice Fit · Drift · Card</div><div>v0.3.0</div><div><a href="#voiceprint">#voiceprint</a></div><div>31 metrics · 7 groups</div><div>5 variants · mix</div></div>
 </section>
 
 <section class="mix chapter" id="grammar" data-cat="voice">
@@ -465,7 +465,7 @@ table.ep code{font-size:.94em}
 <li>符号事件计数参与 <code>coined</code> 维度（占 Voice Fit 15%）：下划线词频率、&amp;、^ 与封蜡计数。</li>
 <li>吸收笔记（The Archive → Notes &amp; Evolution）会在新造词跨 ≥2 篇出现 ≥3 次时生成 proposal；接受后进入语义库 active 并让 mix 声纹升版，可随时 rollback 到旧快照。</li>
 </ul></div></div>
-  <div class="meta-row"><div>VOICEGUARD</div><div>Grammar Plate · Symbols · Quotas</div><div>v0.3.0</div><div><a href="grammar">#grammar</a></div><div>11 modules · 6 event types</div><div>Personal · Standard</div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>Grammar Plate · Symbols · Quotas</div><div>v0.3.0</div><div><a href="#grammar">#grammar</a></div><div>11 modules · 6 event types</div><div>Personal · Standard</div></div>
 </section>
 
 <section class="mix chapter" id="lexicon" data-cat="voice write">
@@ -488,7 +488,7 @@ table.ep code{font-size:.94em}
 <li>语义库的 active 词也参与 mix 声纹 digest 与 Voiceprint drift 的 lexicon 变化记录。</li>
 </ul></div><div class="cell "><h4>普通用户怎么开始</h4>
 <p>不需要导入任何人的语料：在 The Lexicon 放 <b>3 篇以上</b>你自己的文字（短文、笔记、旧稿都可以），引擎就会在标准模式下学出唯一的 <code>mix</code> 声纹；到达 fair/good readiness 后，The Margin 开始给出 Voice fit 与 7 维雷达。没有加文本之前，校读仍能以 <code>rules-only</code> 模式给出规则批注，不会报错。</p></div></div>
-  <div class="meta-row"><div>VOICEGUARD</div><div>Library · Lexicon · Capture</div><div>v0.3.0</div><div><a href="lexicon">#lexicon</a></div><div>Encrypted · Local</div><div>User texts · manual</div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>Library · Lexicon · Capture</div><div>v0.3.0</div><div><a href="#lexicon">#lexicon</a></div><div>Encrypted · Local</div><div>User texts · manual</div></div>
 </section>
 
 <section class="mix chapter" id="archive" data-cat="engine access">
@@ -519,7 +519,7 @@ table.ep code{font-size:.94em}
 <li><b>模型 API 最小化</b>：默认关闭；只有点击 Judge ✦ / Model ✦ / 勾选 use Model API 才外发必要片段；Key 加密只存本机，接口只回传末 4 位；每日 token 预算本地拦截。</li>
 <li><b>App 打包</b>：内置引擎的 onefile 二进制在本机自用构建中内嵌私有语法；对外分发只发布通过闸门的目录，不发布私人语法或语料。</li>
 </ul></div></div>
-  <div class="meta-row"><div>VOICEGUARD</div><div>Whitelist · Evolution · Packs · Export</div><div>v0.3.0</div><div><a href="archive">#archive</a></div><div>Local encrypted vault</div><div>No cloud · No telemetry</div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>Whitelist · Evolution · Packs · Export</div><div>v0.3.0</div><div><a href="#archive">#archive</a></div><div>Local encrypted vault</div><div>No cloud · No telemetry</div></div>
 </section>
 
 <section class="mix chapter" id="model" data-cat="model engine">
@@ -572,7 +572,7 @@ table.ep code{font-size:.94em}
 <li><b>返回解析</b>：<code>parse_json()</code> 容忍 ```json 代码围栏与前后解释文字，提取第一个 JSON 对象；解析失败或 HTTP 错误转为明确 error/code，调用方回退到本地结果。</li>
 <li><b>用量字段</b>：response.usage（prompt / completion / total tokens）；Anthropic 的 input / output tokens 会映射为同一口径。</li>
 </ul></div></div>
-  <div class="meta-row"><div>VOICEGUARD</div><div>Judge · Transforms · Diffusion · Budget</div><div>v0.3.0</div><div><a href="model">#model</a></div><div>Minimal snippet · encrypted key</div><div>Opt-in · Off default</div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>Judge · Transforms · Diffusion · Budget</div><div>v0.3.0</div><div><a href="#model">#model</a></div><div>Minimal snippet · encrypted key</div><div>Opt-in · Off default</div></div>
 </section>
 
 <section class="mix chapter" id="engine" data-cat="engine">
@@ -617,7 +617,7 @@ curl -s http://127.0.0.1:17650/llm/usage
 curl -s -X POST http://127.0.0.1:17650/packs -H 'Content-Type: application/json' \
   -d '{"id":"personal","enabled":false}'</pre>
 <p><b>MCP</b>：<code>scripts/vg mcp</code> 或 <code>vg-engine --mcp</code>，标准输入输出 JSON-RPC，列出 12 个 <code>vg_*</code> 工具，可接入任何 MCP host。<b>隐私</b>：只绑定 127.0.0.1，不提供公网监听参数。</p></div></div>
-  <div class="meta-row"><div>VOICEGUARD</div><div>REST · CLI · MCP · Bundle</div><div>v0.3.0</div><div><a href="engine">#engine</a></div><div>27 / 119 / 42 tests</div><div>Localhost only</div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>REST · CLI · MCP · Bundle</div><div>v0.3.0</div><div><a href="#engine">#engine</a></div><div>27 / 119 / 42 tests</div><div>Localhost only</div></div>
 </section>
 
 <section class="mix chapter" id="guide" data-cat="guide access">
@@ -656,7 +656,7 @@ curl -s -X POST http://127.0.0.1:17650/packs -H 'Content-Type: application/json'
 <div><b>C · 找新角度 / 卡住时</b>：The Echo 输入种子 → Leap 调到 0.5–0.8 → Generate → 不满意的条目逐一 ↻ Swap，或整批 Shuffle ↻ → 看 Echoes 旧句锚点 → 把可用的词加为 lexicon 候选，句 / 观点 / 联想送 Margin 或新草稿。</div>
 <div><b>D · 校准与自检</b>：把一段文字送 The Flattening Mirror 看模板腔如何被抽出与 shift → 用 Final check 查隐藏字符 / 占位符 / 密钥 / 坏链 → 导出 archive 备份后再试用 Save &amp; remove 或在另一台 Mac restore。</div>
 </div></div></div>
-  <div class="meta-row"><div>VOICEGUARD</div><div>Quickstart · Surfaces · FAQ</div><div>v0.3.0</div><div><a href="guide">#guide</a></div><div>5 min onboarding</div><div>Personal · Standard</div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>Quickstart · Surfaces · FAQ</div><div>v0.3.0</div><div><a href="#guide">#guide</a></div><div>5 min onboarding</div><div>Personal · Standard</div></div>
 </section>
 
 <section class="mix chapter" id="access" data-cat="access guide">
@@ -704,7 +704,7 @@ curl -s -X POST http://127.0.0.1:17650/packs -H 'Content-Type: application/json'
 <div><a href="#guide"><b>11 · How To Use</b></a> — 五分钟上手、每个分区做什么、常见问题、四种工作流。</div>
 <div><a href="#access"><b>12 · Distribution &amp; Access</b></a> — 获取方式、版本摘要、已知边界、版权声明。</div>
 </div></div></div>
-  <div class="meta-row"><div>VOICEGUARD</div><div>Access · History · Boundaries</div><div>v0.3.0</div><div><a href="access">#access</a></div><div>Site · App · Demo</div><div>Local-first</div></div>
+  <div class="meta-row"><div>VOICEGUARD</div><div>Access · History · Boundaries</div><div>v0.3.0</div><div><a href="#access">#access</a></div><div>Site · App · Demo</div><div>Local-first</div></div>
 </section>
 <p class="foot-inline">VOICEGUARD · 语感守卫 · v0.3.0 · 2026-12-21 · voiceguard.cevtuo.com · mirror: apps.cevtuogrnd.com/voiceguard-site/ · 版式参考 martinfoucaut.com</p>
 </main>
