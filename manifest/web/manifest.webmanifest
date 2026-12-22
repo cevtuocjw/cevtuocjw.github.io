@@ -1,0 +1,16 @@
+{
+  "name": "CEVTUO MANIFEST — 具身出海工作台",
+  "short_name": "MANIFEST",
+  "description": "本地优先的具身出海工作台：BID 读标 → PROVE 推演 → CLEAR 通关 → 出海案卷。",
+  "start_url": "./index.html#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fdfdfd",
+  "theme_color": "#000000",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
