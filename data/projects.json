@@ -34,7 +34,7 @@
         "CEVTUO MANIFEST 是本地优先的具身出海工作台（Embodied Export Workbench）：一个出海案 = 产品 × 市场 × 现场 × 标书；三关 BID 读标 → PROVE 推演 → CLEAR 通关共享同一份事件溯源状态。改一个参数，三关一起重算，每个数字都挂着出处，每次改动都可倒带、可复算、可导出。",
         "BID 读标：RFP 条款解析与指标抽取、SL-01~SL-08 需求体检、条款级合规矩阵、澄清问题单与 BID / NO-BID 记分卡，AI 建议只做待人工确认的预填。PROVE 推演：确定性离散事件回放、Acceptance Forge（正态 + Wilson 样本量与 4×5 抽检矩阵）、经济账本 / 假设账本 / 龙卷风图、Backsolve 反推与 X-Ray 耦合图。CLEAR 通关：17 条六域义务规则、依赖 DAG 与关键路径、What-if 条件开关、风险库、来源校验与过期预警、自定义规则导入。",
         "红队风暴 6 张卡只在副本重跑（崩坏顺序 PROVE → BID → CLEAR、最脆弱一环、杀手问题一键进澄清）；对案台支持双卷逐项 diff、因果红线、从任意历史派生与外部 .manifest 对比；案卷压印以 21/21 数值出处覆盖、隐私扫描与过期检查作为导出闸门，支持 .manifest / Markdown / CSV / HTML / 打印 PDF，状态哈希为 SHA-256 并可选 HMAC 签名。",
-        "应用默认带脱敏参考案展示，也可一键拆卸为空卷宗架；支持新建案卷、证据附件 SHA-256、本机工作区自动保存最近 8 份、可选 OpenAI-compatible AI 建议、离线 PWA、macOS 原生壳（App Sandbox / hardened runtime / Keychain / 拖放 .manifest）与 stdio MCP 11 个只读工具。主站 manifest.cevtuo.com，分发页含 8 段功能影片与完整 24 模块功能矩阵；M0–M7 共 537 条自动断言全过。"
+        "应用默认带脱敏参考案展示，也可一键拆卸为空卷宗架；支持新建案卷、证据附件 SHA-256、本机工作区自动保存最近 8 份、可选 OpenAI-compatible AI 建议、离线 PWA、macOS 原生壳（App Sandbox / hardened runtime / Keychain / 拖放 .manifest）与 stdio MCP 11 个只读工具。主站 manifest.cevtuo.com，分发页含 8 段功能影片、10 段真机动效与连线 GIF 图鉴、产品思路 / 系统内核 / 架构说明与完整 24 模块功能矩阵；M0–M7 共 541 条自动断言全过。"
       ],
       "features": [
         [
@@ -66,8 +66,12 @@
           "总览 / BID / PROVE / CLEAR / 红队 / 对案台 / 案卷 / 本地工作区，1280×720 H.264。"
         ],
         [
+          "动效与连线图鉴",
+          "10 段真机 GIF：X-Ray 丝线 / CLEAR 线路图 / DES 回放 / 三关联动 / 红队风暴 / 对案台红线 / 案卷压印 / Backsolve / Acceptance Forge / BID 读标，附逐项图例与产品思路 / 内核 / 架构说明。"
+        ],
+        [
           "验证与基准",
-          "M0–M7 共 537 条断言；回放 60fps / p95 16.7ms；200 条款 300 事件压力基准通过。"
+          "M0–M7 共 541 条断言；回放 60fps / p95 16.7ms；200 条款 300 事件压力基准通过。"
         ]
       ],
       "links": {

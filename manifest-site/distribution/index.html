@@ -13,7 +13,7 @@
 <style>
 :root{--ink:#0b0d12;--paper:#f4f4f1;--fg:#111;--muted:#6c6c68;--line:#111;--soft:#dcdcd6;--accent:#2743e0;--accent-b:#4d6bff;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace;--sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;--serif:"Iowan Old Style","Times New Roman",Georgia,serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:66px}
 body{margin:0;background:var(--paper);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.45}
 a{color:inherit}
 img,video{max-width:100%;display:block}
@@ -24,13 +24,14 @@ button{font:inherit;color:inherit}
 .topbar{position:fixed;inset:0 0 auto 0;height:54px;z-index:100;background:var(--paper);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 22px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .topbar .dot{width:14px;height:14px;border-radius:50%;background:var(--ink);display:inline-block}
 .topbar .center{font-size:15px;font-weight:700;letter-spacing:.16em;text-align:center;white-space:nowrap}
-.topbar nav{display:flex;justify-content:flex-end;gap:22px;align-items:center;flex-wrap:wrap}
+.topbar nav{display:flex;justify-content:flex-end;gap:15px;align-items:center;flex-wrap:wrap;font-size:11px;white-space:nowrap}
 .topbar nav a{text-decoration:none;border-bottom:1px solid transparent;padding:2px 0}
 .topbar nav a:hover{border-color:currentColor}
 .topbar nav a.cool{color:var(--accent);font-weight:700}
 .topbar .left{display:flex;align-items:center;gap:12px}
 .topbar .left small{font:10px/1 var(--mono);letter-spacing:.08em;color:var(--muted)}
-@media(max-width:760px){.topbar{grid-template-columns:auto 1fr auto;padding:0 14px;gap:10px}.topbar .center{font-size:13px;text-align:left;letter-spacing:.08em}.topbar nav{gap:12px;font-size:10px}.topbar nav a.hide-m{display:none}.topbar .left small{display:none}}
+@media(max-width:1180px){.topbar nav a.hide-m{display:none}}
+@media(max-width:760px){.topbar{grid-template-columns:auto 1fr auto;padding:0 14px;gap:8px}.topbar .center{font-size:13px;text-align:left;letter-spacing:.08em}.topbar nav{gap:10px;font-size:9.5px}.topbar nav a.hide-m{display:none}.topbar .left small{display:none}}
 
 /* Hero — two large quiet panels */
 .hero{padding-top:54px;display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--paper)}
@@ -93,6 +94,7 @@ button{font:inherit;color:inherit}
 .ch-copy ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .ch-copy li{padding:11px 0;border-bottom:1px solid rgba(17,17,17,.14);display:grid;grid-template-columns:120px 1fr;gap:16px;font-size:13px;line-height:1.55}
 .ch-copy li b{font:10.5px/1.7 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#444}
+.chapter>*{min-width:0}.ch-copy li>*{min-width:0}
 @media(max-width:900px){.chapter{grid-template-columns:1fr;padding:48px 0}.chapter.rev .ch-media{order:0}}
 
 /* Feature matrix */
@@ -125,6 +127,195 @@ footer{padding:44px 0 60px;background:var(--paper)}
 .foot a{text-decoration:none;border-bottom:1px solid transparent}
 .foot a:hover{border-color:currentColor}
 .foot-links{display:flex;gap:20px;flex-wrap:wrap}
+
+/* Motion & Line Atlas */
+.atlas-intro{font-size:15px;line-height:1.65;color:#333;max-width:82ch;margin:-8px 0 26px}
+.atlas-note{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px;border-top:1px solid var(--line);border-bottom:1px solid rgba(17,17,17,.15);padding:16px 0;margin-bottom:44px}
+.atlas-note div{font-size:12.5px;line-height:1.6;color:#333}
+.atlas-note b{display:block;font:700 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#111;margin-bottom:3px}
+.atlas-grid{display:flex;flex-direction:column}
+.atlas-card{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(18px,2.3vw,34px);border-top:1px solid var(--line);padding:22px 0 0;margin:0 0 clamp(54px,6.5vw,92px);min-width:0;position:relative}
+.atlas-card .atlas-shot{grid-column:1/8;grid-row:1;align-self:start;border:1px solid rgba(17,17,17,.22)}
+.atlas-card .atlas-body{grid-column:8/13;grid-row:1;padding-top:16px;position:relative;z-index:1}
+.atlas-card:nth-child(1) .atlas-shot{grid-column:1/8;margin-top:0}
+.atlas-card:nth-child(1) .atlas-body{grid-column:8/13;padding-top:24px}
+.atlas-card:nth-child(2) .atlas-shot{grid-column:7/13;margin-top:0}
+.atlas-card:nth-child(2) .atlas-body{grid-column:2/6;padding-top:56px}
+.atlas-card:nth-child(3) .atlas-shot{grid-column:2/8;margin-top:10px}
+.atlas-card:nth-child(3) .atlas-body{grid-column:9/13;padding-top:74px}
+.atlas-card:nth-child(4) .atlas-shot{grid-column:6/12;margin-top:34px}
+.atlas-card:nth-child(4) .atlas-body{grid-column:1/5;padding-top:20px}
+.atlas-card:nth-child(5) .atlas-shot{grid-column:1/7;margin-top:8px}
+.atlas-card:nth-child(5) .atlas-body{grid-column:8/13;padding-top:52px}
+.atlas-card:nth-child(6) .atlas-shot{grid-column:7/13;margin-top:30px}
+.atlas-card:nth-child(6) .atlas-body{grid-column:2/6;padding-top:16px}
+.atlas-card:nth-child(7) .atlas-shot{grid-column:1/7;margin-top:0}
+.atlas-card:nth-child(7) .atlas-body{grid-column:8/13;padding-top:68px}
+.atlas-card:nth-child(8) .atlas-shot{grid-column:6/13;margin-top:26px}
+.atlas-card:nth-child(8) .atlas-body{grid-column:1/5;padding-top:24px}
+.atlas-card:nth-child(9) .atlas-shot{grid-column:3/9;margin-top:8px}
+.atlas-card:nth-child(9) .atlas-body{grid-column:9/13;padding-top:44px}
+.atlas-card:nth-child(10) .atlas-shot{grid-column:6/13;margin-top:0}
+.atlas-card:nth-child(10) .atlas-body{grid-column:1/6;padding-top:62px}
+.atlas-shot{display:block;border:0;padding:0;background:#0b0d12;cursor:zoom-in;position:relative}
+.atlas-shot img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.atlas-shot::after{content:"点击放大 ⤢";position:absolute;right:10px;bottom:10px;background:rgba(11,13,18,.86);color:#f4f2ec;font:10px/1 var(--mono);letter-spacing:.1em;padding:6px 8px;opacity:0;transition:opacity .18s}
+.atlas-shot:hover::after,.atlas-shot:focus-visible::after{opacity:1}
+.atlas-body{min-width:0}
+.atlas-top{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font:10px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.atlas-top .trig{color:var(--accent);font-weight:700}
+.atlas-body h3{font-size:clamp(22px,2.3vw,32px);line-height:1.02;letter-spacing:-.03em;margin:0 0 4px;text-transform:uppercase}
+.atlas-body h3 i{font-family:var(--serif);font-weight:400;text-transform:none;font-style:italic;letter-spacing:-.015em}
+.atlas-what{font-size:13.5px;line-height:1.65;color:#2c2c2a;margin:6px 0 14px;max-width:78ch}
+.atlas-legend{display:grid;grid-template-columns:minmax(96px,auto) 1fr;gap:0;margin:0 0 12px;border-top:1px solid rgba(17,17,17,.82)}
+.atlas-legend dt,.atlas-legend dd{margin:0;padding:7px 0;border-bottom:1px solid rgba(17,17,17,.14);font-size:12px;line-height:1.55}
+.atlas-legend dt{font:700 10px/1.55 var(--mono);letter-spacing:.05em;color:#111;padding-right:14px;white-space:nowrap}
+.atlas-legend dd{color:#444}
+.atlas-legend dd b{color:#111}
+.atlas-event{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:baseline;margin:0;font:11px/1.6 var(--mono);color:#555;border-top:1px dashed rgba(17,17,17,.25);padding-top:8px}
+.atlas-event b{flex:none;font:700 10px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#111}
+.atlas-event code{font:inherit;background:rgba(39,67,224,.08);color:#1c33b8;padding:1px 4px}
+@media(max-width:980px){.atlas-grid{display:block}.atlas-card{display:block;margin-bottom:54px}.atlas-card:nth-child(n) .atlas-shot{grid-column:auto;margin-top:0}.atlas-card:nth-child(n) .atlas-body{grid-column:auto;padding-top:14px}.atlas-note{grid-template-columns:1fr}}
+@media(max-width:520px){.atlas-legend{grid-template-columns:1fr}.atlas-legend dt{padding-bottom:0;border-bottom:0}.atlas-legend dd{padding-top:2px}}
+
+/* Chapter cross-link */
+.ch-link{margin:16px 0 0;font:11px/1.8 var(--mono);letter-spacing:.02em;color:#555}
+.ch-link a{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;margin-right:12px;display:inline-block}
+
+/* Legend */
+.legend-grid{column-count:2;column-gap:44px}
+.legend-block{break-inside:avoid;margin-bottom:38px}
+.legend-block h3{font:700 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.lg-row{display:grid;grid-template-columns:132px 1fr;gap:14px;padding:9px 0;border-bottom:1px solid rgba(17,17,17,.13);font-size:12.5px;line-height:1.58}
+.lg-row > :last-child{color:#333}
+.lg-row > :last-child b{color:#111}
+.swatch{display:flex;align-items:center;gap:8px;font:700 10px/1.4 var(--mono);letter-spacing:.04em;color:#222}
+.swatch i{flex:none;display:inline-block}
+.swatch i.dot{width:12px;height:12px}
+.swatch i.bar{width:28px;height:3px;background:#111}
+.swatch i.bar.cobalt{background:var(--accent);height:4px}
+.swatch i.bar.thin{height:1px;background:#111}
+.swatch i.bar.dash{background:repeating-linear-gradient(90deg,#777 0 4px,transparent 4px 7px);height:2px}
+.swatch i.bar.cdash{background:repeating-linear-gradient(90deg,var(--accent) 0 5px,transparent 5px 8px);height:2px}
+.swatch i.bar.redline{background:#FF7A55;height:2px}
+.swatch i.bar.hatch{background:repeating-linear-gradient(135deg,#FF6B45 0 3px,rgba(255,107,69,.15) 3px 6px);height:8px;border-left:1px solid #FF7A55}
+.swatch i.ring{width:12px;height:12px;border-radius:50%;border:2px solid #B3261E}
+.swatch i.ring.amber{border-color:#E7A43A}
+.swatch i.sq{width:12px;height:12px;background:var(--fg)}
+.swatch i.sq.blue{background:var(--accent)}
+.swatch i.sq.amber{background:#E7A43A}
+.swatch i.sq.red{background:#B3261E}
+.swatch i.sq.green{background:#0E5A3A}
+.swatch i.sq.paper{background:#fdfdfd;border:1px solid #111}
+.swatch i.sq.amberline{background:transparent;border:2px solid #E7A43A;border-radius:50%}
+.chip{display:inline-block;font:700 9.5px/1.35 var(--mono);letter-spacing:.03em;padding:1px 6px;border:1px solid currentColor;vertical-align:1px;white-space:nowrap}
+.chip.verify{color:#0E5A3A;background:rgba(14,90,58,.08)}
+.chip.assume{color:#8a5a00;background:rgba(231,164,58,.18)}
+.chip.sig{color:#B3261E;background:rgba(179,38,30,.08)}
+.chip.input{color:#555;background:#eee;border-color:#bbb}
+.chip.rfp{color:var(--accent);background:rgba(39,67,224,.07)}
+.chip.rule{color:#333;background:transparent;border-style:dashed}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+@media(max-width:980px){.legend-grid{column-count:1}}
+
+/* Numbers dictionary */
+.num-table{width:100%;border-collapse:collapse;font-size:13px}
+.num-table th{font:10px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-align:left;padding:10px;border-bottom:1px solid var(--line);color:#555}
+.num-table td{padding:11px 10px;border-bottom:1px solid rgba(17,17,17,.14);vertical-align:top;line-height:1.55}
+.num-table td:first-child{font:700 11px/1.7 var(--mono);white-space:nowrap;color:#111;width:19%}
+.num-table td:nth-child(2){font-weight:700;color:#111;width:24%}
+.num-table td:last-child{color:#444}
+
+/* Lightbox image support */
+.lb img{display:none;width:min(1240px,96vw);max-height:88vh;object-fit:contain;background:#000;border:1px solid rgba(255,255,255,.18)}
+.lb img.on{display:block}
+.lb video:not(.on){display:none}
+.lb-cap{display:none;position:absolute;left:50%;bottom:16px;transform:translateX(-50%);max-width:90vw;color:#d8dae2;font:11px/1.5 var(--mono);letter-spacing:.05em;text-align:center}
+.lb-cap.on{display:block}
+/* System: thesis / kernel / architecture / uniqueness */
+.sys-lead{font-size:clamp(17px,1.75vw,24px);line-height:1.45;letter-spacing:-.012em;max-width:50em;margin:0 0 46px}
+.sys-lead em{font-family:var(--serif);font-style:italic}
+.sys-block{padding:0 0 66px}
+.sys-block + .sys-block{border-top:1px solid var(--line);padding-top:56px}
+.sys-head{display:flex;align-items:baseline;gap:10px 18px;flex-wrap:wrap;margin:0 0 24px}
+.sys-head b{font:700 11px/1.4 var(--mono);letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.sys-head h3{font-size:clamp(26px,3.2vw,44px);line-height:1;letter-spacing:-.03em;margin:0;text-transform:uppercase}
+.sys-head h3 i{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.015em}
+.sys-head span{font:10px/1.4 var(--mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.thesis-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:34px 48px;align-items:start}
+.thesis-side p{font-size:13.5px;line-height:1.72;color:#333;margin:0 0 14px}
+.thesis-side p b{color:#111}
+.thesis-side p:first-child::first-letter{font-family:var(--serif);font-size:44px;line-height:.9;float:left;padding:3px 8px 0 0;color:var(--accent)}
+.formula{border:1px solid var(--line);padding:18px 20px 18px;margin:0 0 18px;background:#fbfbf8}
+.formula .fl-k{display:block;font:700 10px/1.4 var(--mono);letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+.formula .fl-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font:700 clamp(18px,2vw,28px)/1.1 var(--mono);letter-spacing:-.02em}
+.formula .fl-row i{font-style:normal;color:var(--accent)}
+.formula .fl-row span{border-bottom:2px solid var(--line);padding:0 2px 2px}
+.formula .fl-eq{font:400 12px/1.6 var(--mono);color:#555;margin:12px 0 0}
+.gate-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);margin:0 0 28px}
+.gate-step{padding:16px 16px 18px;border-right:1px solid var(--line);position:relative;min-width:0}
+.gate-step:last-child{border-right:0}
+.gate-step .gs-n{font:700 10px/1 var(--mono);letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.gate-step h4{font-size:20px;letter-spacing:-.02em;margin:8px 0 5px;text-transform:uppercase;line-height:1}
+.gate-step h4 i{font-family:var(--serif);font-weight:400;font-style:italic;text-transform:none}
+.gate-step p{font-size:12px;line-height:1.6;color:#444;margin:0}
+.gate-step:nth-child(even){background:#f5f6f3}
+.gate-step .gs-out{display:block;margin-top:10px;font:10px/1.55 var(--mono);color:#555}
+.principles{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;border-top:1px solid var(--line)}
+.principle{padding:15px 0;border-bottom:1px solid rgba(17,17,17,.14)}
+.principle b{display:block;font:700 10.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;color:#111}
+.principle b em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0;text-transform:none;color:var(--accent);font-size:16px;margin-right:8px}
+.principle p{margin:0;font-size:13px;line-height:1.65;color:#333}
+.kernel-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.kernel-card{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 24px 24px;background:#fbfbf8;min-width:0}
+.kernel-card:nth-child(even){background:#f3f5f1;padding-left:34px}
+.kernel-card h4{margin:0 0 8px;font-size:20px;line-height:1.08;letter-spacing:-.02em;text-transform:uppercase}
+.kernel-card h4 i{font-family:var(--serif);font-weight:400;font-style:italic;text-transform:none}
+.kernel-card .kc-tag{font:700 10px/1.4 var(--mono);letter-spacing:.12em;color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px}
+.kernel-card p{font-size:13px;line-height:1.68;color:#333;margin:0 0 10px}
+.sys-block code{font:11.5px/1.5 var(--mono);background:rgba(39,67,224,.07);color:#1c33b8;padding:1px 4px}
+.kernel-card ul{margin:8px 0 0;padding:0;list-style:none;border-top:1px dashed rgba(17,17,17,.25)}
+.kernel-card li{padding:6px 0;border-bottom:1px solid rgba(17,17,17,.1);font-size:12px;line-height:1.55;color:#444}
+.kernel-card li b{color:#111}
+.arch-stack{display:flex;flex-direction:column;gap:10px;margin:0 0 28px}
+.arch-layer{display:grid;grid-template-columns:170px 1fr;gap:18px;border:1px solid var(--line);padding:14px 18px;align-items:start;background:#fbfbf8}
+.arch-layer:nth-child(2){margin-left:22px;background:#f3f5f1}
+.arch-layer:nth-child(3){margin-left:44px;background:#fff}
+.arch-layer .al-name{font:700 10.5px/1.55 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#111}
+.arch-layer .al-name small{display:block;font:400 10px/1.55 var(--mono);color:var(--muted);letter-spacing:.02em;margin-top:2px}
+.arch-layer .al-body{font-size:12.5px;line-height:1.65;color:#333;min-width:0}
+.arch-layer .al-body b{color:#111}
+.mod-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mod-chips span{font:10.5px/1.3 var(--mono);border:1px solid rgba(17,17,17,.28);padding:3px 7px;background:#fff;color:#222}
+.flowline{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0 0 26px;font:10.5px/1.5 var(--mono);letter-spacing:.02em;color:#333}
+.flowline i{font-style:normal;color:var(--accent);font-weight:700}
+.flowline b{border:1px solid rgba(17,17,17,.35);padding:2px 7px;background:#fff;font-weight:700}
+.arch-cols{display:grid;grid-template-columns:1.05fr .95fr;gap:24px 44px;align-items:start}
+.arch-cols p{font-size:13px;line-height:1.72;color:#333;margin:0 0 12px}
+.arch-cols p b{color:#111}
+.sys-table{width:100%;border-collapse:collapse;font-size:12px}
+.sys-table th{font:10px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:8px;border-bottom:1px solid var(--line);color:#555}
+.sys-table td{padding:8px;border-bottom:1px solid rgba(17,17,17,.13);vertical-align:top;line-height:1.55;color:#333}
+.sys-table td:first-child{font:700 10.5px/1.7 var(--mono);white-space:nowrap;color:#111;width:25%}
+.unique-list{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-top:1px solid var(--line)}
+.unique-item{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:17px 0;border-bottom:1px solid rgba(17,17,17,.14);min-width:0}
+.unique-item:nth-child(even){padding-left:22px}
+.unique-item .un{font:700 11px/1.6 var(--mono);color:var(--accent);letter-spacing:.06em}
+.unique-item h4{margin:0 0 4px;font-size:15px;line-height:1.28;letter-spacing:-.005em}
+.unique-item h4 a{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+.unique-item p{margin:0;font-size:12.5px;line-height:1.62;color:#3a3a38}
+.unique-item p b{color:#111}
+@media(max-width:980px){
+  .thesis-grid,.arch-cols,.kernel-grid,.principles,.unique-list{grid-template-columns:1fr}
+  .gate-flow{grid-template-columns:1fr 1fr}
+  .gate-step:nth-child(2){border-right:0}
+  .gate-step:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .kernel-card:nth-child(even){padding-left:24px}
+  .arch-layer{grid-template-columns:1fr;gap:6px}
+  .arch-layer:nth-child(2),.arch-layer:nth-child(3){margin-left:0}
+  .unique-item:nth-child(even){padding-left:0}
+}
+@media(max-width:520px){.gate-flow{grid-template-columns:1fr}.gate-step{border-right:0;border-bottom:1px solid var(--line)}.gate-step:last-child{border-bottom:0}}
 </style>
 </head>
 <body>
@@ -134,10 +325,12 @@ footer{padding:44px 0 60px;background:var(--paper)}
   <div class="center">CEVTUO MANIFEST</div>
   <nav aria-label="Primary">
     <a href="#films">FILMS</a>
-    <a href="#chapters" class="hide-m">WORK</a>
-    <a href="#matrix" class="hide-m">FEATURES</a>
+    <a href="#atlas">ATLAS</a>
+    <a href="#system">SYSTEM</a>
+    <a href="#legend" class="hide-m">LEGEND</a>
+    <a href="#matrix" class="hide-m">MATRIX</a>
     <a href="#macos">MACOS</a>
-    <a href="/manifest-site/web/" class="cool">OPEN APP ↗</a>
+    <a href="/" class="cool">OPEN APP ↗</a>
   </nav>
 </header>
 
@@ -164,13 +357,161 @@ footer{padding:44px 0 60px;background:var(--paper)}
     <div>
       <p class="small">它面向做具身智能 / 机器人 / 智能装备出海的企业：标书读不完、数字对不上、认证与运输路径算不清、案卷经不起追问——这些问题不是靠 AI 写一段话解决的，而是靠确定性内核、事件溯源与可核验的出处链。</p>
       <p class="small">应用与案例分离：分发默认带脱敏参考案直接展示，也可一键拆卸为空卷宗架；新建案卷、导入 .manifest、本地自动保存最多 8 份。支持 Web PWA 离线、macOS 原生壳与 MCP。</p>
+      <p class="small" style="margin-top:16px;font:700 12px/1.6 var(--mono);letter-spacing:.02em"><a href="#atlas" style="color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor">↓ 直接看 10 段真机动效与连线 GIF 图鉴 →</a></p>
     </div>
   </div>
   <div class="metrics">
     <div class="metric"><b>3</b><span>GATES / 三关共享同一状态</span></div>
-    <div class="metric"><b>537</b><span>AUTOMATED ASSERTIONS / 自动断言</span></div>
+    <div class="metric"><b>541</b><span>AUTOMATED ASSERTIONS / 自动断言</span></div>
     <div class="metric"><b>17</b><span>CLEAR RULES / 六域规则引擎</span></div>
     <div class="metric"><b>SHA-256</b><span>STATE HASH + HMAC SIGNATURE</span></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="system">
+  <div class="sec-head"><h2><i>Product Logic</i> &amp; Kernel</h2><span class="num">产品思路 · 系统内核 · 架构 · 独特之处</span></div>
+  <p class="sys-lead">CEVTUO MANIFEST 不是「让 AI 写一份出海方案」，而是一台<em>可核验的出海决策仪器</em>：把 产品 × 市场 × 现场 × 标书 四维输入压进同一份事件溯源状态，由确定性内核推出每一个数字，再让每个数字带着出处进入可携带的案卷。</p>
+
+  <div class="sys-block" id="thesis">
+    <div class="sys-head"><b>A / 产品思路</b><h3>一个案子，三次过关 <i>Product Thesis</i></h3><span>WHY IT IS BUILT THIS WAY</span></div>
+    <div class="thesis-grid">
+      <div>
+        <div class="formula">
+          <span class="fl-k">INPUT MODEL / 一个出海案的最小输入</span>
+          <div class="fl-row"><span>产品</span><i>×</i><span>市场</span><i>×</i><span>现场</span><i>×</i><span>标书</span></div>
+          <p class="fl-eq">产品（电池 / LiDAR / 单价）· 市场（当地人工成本）· 现场（编组 / 采集 / 移动 / 图数 / 复核率）· 标书（条款 / 指标 / 截止日）——所有推演都从这四维输入确定性展开。</p>
+        </div>
+        <div class="gate-flow">
+          <div class="gate-step"><span class="gs-n">01 / BID</span><h4>读标 <i>Read</i></h4><p>把 RFP 拆成 15 条可判定条款、8 条需求体检与澄清问题单，回答「这标能不能投、卡在哪」。</p><span class="gs-out">OUTPUT → 条款矩阵 · 澄清单 · BID/NO-BID 记分卡</span></div>
+          <div class="gate-step"><span class="gs-n">02 / PROVE</span><h4>推演 <i>Prove</i></h4><p>离散事件回放 + 经济账本 + 验收协议 + 反推可行域，回答「数字够不够、钱回不回得来」。</p><span class="gs-out">OUTPUT → 节拍/余量 · CAPEX/TCO · N 样本量 · 可行域</span></div>
+          <div class="gate-step"><span class="gs-n">03 / CLEAR</span><h4>通关 <i>Clear</i></h4><p>17 条六域义务规则 + 依赖 DAG 关键路径 + What-if 开关，回答「最早哪天能发货、还缺什么」。</p><span class="gs-out">OUTPUT → 义务线路图 · 关键路径 · 费用区间 · 风险库</span></div>
+          <div class="gate-step"><span class="gs-n">04 / DOSSIER</span><h4>压印 <i>Press</i></h4><p>出场闸门逐项检查数值出处覆盖、隐私与过期状态，把三关结论压成一份可携带案卷。</p><span class="gs-out">OUTPUT → .manifest · MD/CSV/HTML/PDF · 状态哈希</span></div>
+        </div>
+        <div class="principles">
+          <div class="principle"><b><em>01</em>NO PROVENANCE, NO NUMBER</b><p>无出处不出数：每个数值必须挂到 RFP 条款原文、规则来源、假设 A-01~A-13 或推导公式；出处覆盖不满 21/21，导出闸门直接拦截。</p></div>
+          <div class="principle"><b><em>02</em>NO CHAT BOX BY DESIGN</b><p>产品里没有自由聊天输入框。AI 只能做「页边建议」写入 <code>ai.suggest</code> 事件供人工确认，不能写矩阵结论、不能改数字。</p></div>
+          <div class="principle"><b><em>03</em>STATE IS THE EVENT LOG</b><p>三关共享同一份事件溯源状态：没有第二份「文档状态」。改一个输入追加一条事件，BID / PROVE / CLEAR / 案卷 一起重算。</p></div>
+          <div class="principle"><b><em>04</em>REWIND · RECOMPUTE · CARRY</b><p>每一步状态有 SHA-256 哈希；可倒带到任意事件、可从任意时刻分叉、可导出单文件 <code>.manifest</code> 跨机复算与双卷对比。</p></div>
+          <div class="principle"><b><em>05</em>RULES MUST HAVE SOURCES</b><p>每条 CLEAR 规则强制带 source_url / source_org / verified_on 三字段；来源缺失或过期会被级联排除或预警，而不是悄悄生效。</p></div>
+          <div class="principle"><b><em>06</em>DETACHABLE CASE, LOCAL FIRST</b><p>应用与参考案分离：分发默认带脱敏参考案，一键「拆卸」回空卷宗架；案卷基线、工作区与密钥留在本机，跨机只靠 <code>.manifest</code>。</p></div>
+        </div>
+      </div>
+      <div class="thesis-side">
+        <p><b>为什么是三关共享一份状态，而不是三个工具？</b>出海案里最容易出错的地方从来不是「写不出条款」，而是同一个决定在不同表格里对不上：改电池容量，PROVE 的续航与余量、CLEAR 的空运限制与最早发运日、案卷里的费用与哈希必须同时变。把三关放在同一事件日志上，才可能做到「改一处、全联动、可倒带」。</p>
+        <p><b>为什么坚持确定性内核？</b>投标与合规场景要经得起客户、代理与内部评审追问：这个 23.8 月怎么来的？去掉这条来源会怎样？如果把推演交给概率模型，答案无法复算，也无法追责。确定性内核给出同输入同输出、可复算哈希、可逐事件回放的结果——这是产品的地基，不是选项。</p>
+        <p><b>AI 放在哪里？</b>只放在最需要语义理解又允许出错的地方：读未决条款、起草澄清问题、生成待确认的建议。所有 AI 输出都只是事件日志里的「建议」，带「待确认」标签，必须由人点确认才进入矩阵；不配置 Key 时产品照样完整可用。</p>
+        <p><b>谁在用、什么时候用？</b>售前 / 投标负责人用它读标与判断 BID / NO-BID；方案与交付工程师用它跑 DES 推演、验收样本量与反推边界；合规与海外代理用它核对通关义务与费用区间；评审会用它做红队压测与双卷对读；最终把 <code>.manifest</code> 交给客户或归档。</p>
+        <p><b>最后交付什么？</b>不是一份不可追问的 PDF，而是四类可核验产物：合规矩阵与澄清问题单、DES 回放与经济账本、六域义务线路图与费用区间、带出处附录与状态哈希的可携带案卷。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sys-block" id="kernel">
+    <div class="sys-head"><b>B / 系统内核</b><h3>四台确定性引擎 <i>Kernel</i></h3><span>DETERMINISTIC · EVENT-SOURCED · PROVENANCE-FIRST</span></div>
+    <div class="kernel-grid">
+      <div class="kernel-card">
+        <span class="kc-tag">01 / EVENT SOURCING</span>
+        <h4>事件溯源 <i>CaseLog</i></h4>
+        <p>整份案卷只有一条事件日志：<code>CaseLog</code> 追加事件、<code>replayTo</code> 倒带、<code>forkAt</code> 分叉。当前状态永远等于「从头重放事件」的结果，每一步都算出一个 SHA-256 状态哈希（64 hex）。</p>
+        <ul>
+          <li><b>公开事件类型</b> — battery.set · cars.set · lidar.set · clause.decide · clarification.add/set · acceptance.set · assumption.set · whatif.set · backsolve.apply · redteam.note · dossier.append · evidence.attach/remove · ai.suggest · rule.add/remove</li>
+          <li><b>携带</b> — <code>.manifest</code> = schema（<code>cevtuo.manifest.case/2</code>，兼容迁移 v1）+ 事件日志 + 每步哈希 + 导出状态；可选 HMAC-SHA-256 签名 / 验签，篡改即拦截</li>
+          <li><b>可复算</b> — 同事件日志 → 同状态 → 同哈希；附录 A/B 与出处附录随案卷导出，Markdown / CSV / HTML / 打印 PDF 同源生成</li>
+        </ul>
+      </div>
+      <div class="kernel-card">
+        <span class="kc-tag">02 / DETERMINISTIC SIMULATION</span>
+        <h4>推演内核 <i>Prove</i></h4>
+        <p>DES 离散事件回放与闭式节拍模型 <code>cycleModel</code> 同源并由断言锁死一致：准备 + 编组 × 2 端 ×（采集 + 移动）。<code>simulateRun</code> 产出事件日志、复核队列、电量守恒与余量；输入哈希决定 runId（如 RUN #E08B）。</p>
+        <ul>
+          <li><b>经济账本</b> — CAPEX / OPEX / 5 年 TCO / ROI / 回本周期；A-01~A-13 假设账本全部标黄可改；三家云边端月费映射；敏感度龙卷风图</li>
+          <li><b>Acceptance Forge</b> — 正态近似 + Wilson 区间双口径取保守最小样本量 N，通过判定、复测规则、4×5 现场条件抽检矩阵；写入 <code>acceptance.set</code> 才进案卷</li>
+          <li><b>Backsolve 反推</b> — 单目标 × 单参数步进二分 + 敏感度排序，给出可行域边界、推荐值、包络与无解差距；仅可行时允许 <code>backsolve.apply</code></li>
+        </ul>
+      </div>
+      <div class="kernel-card">
+        <span class="kc-tag">03 / RULES &amp; PROVENANCE</span>
+        <h4>规则与出处引擎 <i>Clear &amp; Prov</i></h4>
+        <p>CLEAR 是 17 条六域规则引擎（初始 14 条激活，义务覆盖认证准入 / 电池运输 / 归类税费 / 数据安全 / 实体人员 / 售后合同）：每条规则强制三字段来源校验，失败级联排除；来源过期单独预警。</p>
+        <ul>
+          <li><b>依赖 DAG</b> — Kahn 拓扑 + 关键路径算最早发运日；What-if 开关只按精确 diff 增删预期站点与日期、费用区间、关键路径、风险</li>
+          <li><b>风险库与费用</b> — 8 条退运 / 合规风险挂义务、检查项与预防控制；费用低 / 中 / 高三档区间 + 固定免责声明；冲突 / 待核验不被绿色覆盖</li>
+          <li><b>出处账本</b> — <code>provenanceLedger</code> 分出处 / 假设 / 待核验 / AI 四类，Evidence Meter 计数 = 账本行数（30/13/2/3，48 行）；7 条出处链支持「去掉这条来源会怎样」降级实验</li>
+          <li><b>导出闸门</b> — 21/21 数值出处覆盖、隐私受限串扫描、过期检查、来源锚点；未过闸门禁用导出</li>
+        </ul>
+      </div>
+      <div class="kernel-card">
+        <span class="kc-tag">04 / COUNTERFACTUAL &amp; COUPLING</span>
+        <h4>压力与差异内核 <i>Red Team · Twins · X-Ray</i></h4>
+        <p>先自己把案子打崩，再拿两卷逐项对读，最后把「改一个参数会影响谁」画出来。所有扰动只在副本或派生分支上重跑，原案数值与哈希不变。</p>
+        <ul>
+          <li><b>红队风暴</b> — 6 张风暴卡按卡序累积施压，输出崩坏顺序（PROVE → BID → CLEAR）、最脆弱一环、三条杀手问题一键进澄清、补救杠杆；全关 = 原案负向对照</li>
+          <li><b>对案台 Case Twins</b> — <code>diffStates</code> 逐字段 diff：三关差异计数、因果芯片、只看差异、从任意历史时刻 <code>forkAt</code> 派生并保留原案、压入附录 B、外部双卷对比</li>
+          <li><b>X-Ray 耦合图</b> — <code>XRAY_GRAPH</code> 定义每个输入到下游输出的确定性耦合集；断言保证「耦合图 = 实际联动集」，丝线只画真实会变的那些数</li>
+          <li><b>可选 AI 建议</b> — OpenAI-compatible 端点，只发送未决条款原文与产品名；响应只写 <code>ai.suggest</code>，不写 <code>clause.decide</code>、不改数字；Key 仅存本机，不进状态哈希与 .manifest</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sys-block" id="architecture">
+    <div class="sys-head"><b>C / 系统架构</b><h3>一个内核，四种外壳 <i>Architecture</i></h3><span>ONE DETERMINISTIC CORE · WEB / MACOS / MCP / CLI</span></div>
+    <div class="arch-stack">
+      <div class="arch-layer">
+        <div class="al-name">外壳层 / Shells<small>呈现 · 交互 · 系统集成</small></div>
+        <div class="al-body"><b>Web PWA</b>（index.html / app.css / app.js + Service Worker 离线缓存）· <b>macOS 原生壳</b>（Swift AppKit + WKWebView、<code>cevtuo://</code> scheme、NSSavePanel / NSOpenPanel、原生打印、Keychain、拖放 <code>.manifest</code>、菜单快捷键、UTI、App Sandbox + hardened runtime）· <b>MCP Server</b>（stdio JSON-RPC 2.0，11 个只读 / what-if 工具）· 分发页与发布产物。</div>
+      </div>
+      <div class="arch-layer">
+        <div class="al-name">内核层 / Core<small>纯 ES 模块，零 DOM 依赖</small></div>
+        <div class="al-body">同一套确定性内核被 Web、macOS 壳、MCP、Node 测试与视频/GIF 录制共同复用——内核不依赖界面，所以可以脱离界面被断言、被回放、被 MCP 调用。
+          <div class="mod-chips"><span>case.js 事件日志/哈希</span><span>sha256.js</span><span>bid.js 读标</span><span>prove.js 推演</span><span>clear.js 通关</span><span>prov.js 出处</span><span>redteam.js</span><span>twins.js</span><span>dossier.js</span><span>newcase.js</span><span>caselaw.js</span><span>export.js</span><span>i18n.js</span></div>
+        </div>
+      </div>
+      <div class="arch-layer">
+        <div class="al-name">发布 / 验证<small>可复现产物与回归</small></div>
+        <div class="al-body"><b>site-dist/</b>（主站 + <code>distribution/</code> + <code>media/</code> + <code>downloads/</code>）· <b>scripts/build-videos.cjs</b>（8 段功能影片）· <b>scripts/build-gifs.cjs</b>（本页 10 段动效 GIF）· <b>perf/</b>（bench 60 fps / stress 200 条款 300 事件 / en-residual）· <b>core/verify-m0…m7.mjs</b> 共 541 条自动断言。</div>
+      </div>
+    </div>
+    <div class="flowline"><b>输入</b> 参考案 / 新建案 / .manifest <i>→</i> <b>CaseLog</b> 事件日志（每步 SHA-256） <i>→</i> <b>派生视图</b> derive · simulateRun · clearView · economicsOf · acceptanceProtocol · dossierAudit <i>→</i> <b>界面</b> 活舱单 / 三关折页 / 对案台 / 案卷 <i>→</i> <b>产物</b> .manifest · MD · CSV · HTML · PDF</div>
+    <div class="arch-cols">
+      <div>
+        <table class="sys-table">
+          <thead><tr><th>内核模块</th><th>职责</th></tr></thead>
+          <tbody>
+            <tr><td>case.js</td><td>四维状态模型、<code>derive</code>、<code>mutate</code>、<code>CaseLog</code>（append / replayTo / forkAt / manifest 往返）、<code>hashState</code>、HMAC 签名</td></tr>
+            <tr><td>prove.js</td><td>DES 回放、经济账本、假设账本、龙卷风、Acceptance Forge、Backsolve、X-Ray 耦合图</td></tr>
+            <tr><td>bid.js</td><td>条款矩阵判定、SL-01~08 体检、澄清状态机、BID/NO-BID 记分卡、AI 提案</td></tr>
+            <tr><td>clear.js</td><td>17 条六域规则、来源三字段校验、依赖 DAG / 关键路径、What-if 精确 diff、风险库、费用区间</td></tr>
+            <tr><td>prov.js / dossier.js</td><td>出处账本与证据链、Evidence Meter；导出闸门、隐私扫描、附录与状态摘要</td></tr>
+            <tr><td>redteam.js / twins.js</td><td>风暴卡副本压测与崩坏顺序；<code>diffStates</code> 逐字段差异与双卷对读</td></tr>
+            <tr><td>newcase.js / caselaw.js</td><td>结构化建案与 RFP 文本切条；先例匹配与先例库管理</td></tr>
+            <tr><td>export.js / i18n.js</td><td>Markdown / CSV / HTML 导出；中英界面词典与 DOM 翻译层</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <p><b>数据留在本机。</b>案卷基线、工作区最近 8 份、先例库与自定义规则都在 <code>localStorage</code>；macOS 壳里 AI Key 走 Keychain。产品没有后端账号体系，跨机器交接只靠导出的 <code>.manifest</code>，所以离线也能完整演示与评审。</p>
+        <p><b>隐私与脱敏是架构约束。</b>参考案是脱敏重写案例；公开构建禁止真实客户名、报价与未公开标书标识（<code>FORBIDDEN_TOKENS</code> 隐私闸门）。密钥不进状态哈希、不随 <code>.manifest</code> 导出；AI 请求只发送未决条款原文与产品名。</p>
+        <p><b>可访问性与主题。</b>浅 / 深主题 16 对颜色对比度 ≥4.5 AA；Under10Archive 纸面 + 钴蓝、零圆角零投影；skip-link、focus-visible、抽屉焦点陷阱 / 恢复、<code>prefers-reduced-motion</code> 终态降级、Plain 朴素模式。</p>
+        <p><b>测试与基准。</b>M0–M7 共 <b>541 pass</b>（24 / 47 / 111 / 90 / 95 / 54 / 52 / 68）；回放 60 fps / p95 16.7 ms，重渲染 4.9–13.6 ms；压力基准 200 条款 + 300 事件 replay 371 ms、derive 3 ms。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sys-block" id="unique">
+    <div class="sys-head"><b>D / 独特之处</b><h3>和常见工具不一样的地方 <i>What Stands Out</i></h3><span>TEN UNCOMMON CHOICES</span></div>
+    <div class="unique-list">
+      <div class="unique-item"><span class="un">01</span><div><h4>三关共享一份事件日志，而不是三个文件</h4><p>读标、推演、通关、案卷是同一份状态的不同视图；改一个输入，三关与哈希一起重算，<b>不存在对不上的第二份真相</b>。</p></div></div>
+      <div class="unique-item"><span class="un">02</span><div><h4>可倒带、可分叉的案卷</h4><p>底部胶片带拖到任意事件即进入只读回看；对案台可<b>从任意历史时刻派生新分支</b>且原案保留，适合投标前反复试算。</p></div></div>
+      <div class="unique-item"><span class="un">03</span><div><h4><a href="#atlas-xray">X-Ray 耦合丝线</a></h4><p>把「改这个参数会影响哪些数」直接画出来：按住滑块亮丝线、拖动只预演、松手才落事件——<b>预览与提交严格分离</b>。</p></div></div>
+      <div class="unique-item"><span class="un">04</span><div><h4><a href="#atlas-redteam">红队只在副本上重跑</a></h4><p>六张风暴卡累积施压，给出崩坏顺序、最脆弱一环与必须向客户澄清的杀手问题；<b>原案哈希不变</b>，可做负向对照。</p></div></div>
+      <div class="unique-item"><span class="un">05</span><div><h4><a href="#atlas-backsolve">反推可行域，而不只是正算</a></h4><p>给定「回本 ≤14 月」直接反推每个输入字段的可行边界；不可达时明确给差距与全局最佳杠杆，<b>不假装有解</b>。</p></div></div>
+      <div class="unique-item"><span class="un">06</span><div><h4><a href="#atlas-forge">验收协议可锻造、可落章</a></h4><p>正态 + Wilson 双口径样本量、通过判定与复测规则、4×5 现场条件抽检矩阵；预览不写案卷，<b>点「写入验收协议」才盖章</b>。</p></div></div>
+      <div class="unique-item"><span class="un">07</span><div><h4>无出处不出数的导出闸门</h4><p>21/21 数值出处覆盖、隐私扫描、过期检查逐条拦截；证据账本还支持<b>「去掉这条来源会怎样」降级实验</b>。</p></div></div>
+      <div class="unique-item"><span class="un">08</span><div><h4>可携带 .manifest 与防篡改</h4><p>单文件携带事件日志 + 每步 SHA-256 哈希 + 可选 HMAC 签名；可导入、可验签、可外部双卷对比，<b>跨机离线复算</b>。</p></div></div>
+      <div class="unique-item"><span class="un">09</span><div><h4>没有聊天框的 AI</h4><p>界面里没有 textarea / contenteditable；AI 只写「待确认」页边建议，<b>不写矩阵结论、不改任何数字</b>，不配 Key 也完整可用。</p></div></div>
+      <div class="unique-item"><span class="un">10</span><div><h4>同一内核，Web / macOS / MCP / 脚本共用</h4><p>确定性内核零 DOM 依赖：离线 PWA、原生 WKWebView 壳、stdio MCP 与自动断言/录屏脚本跑的是<b>同一套代码</b>。</p></div></div>
+    </div>
   </div>
 </section>
 
@@ -212,6 +553,208 @@ footer{padding:44px 0 60px;background:var(--paper)}
   </div>
 </section>
 
+<section class="sec wrap" id="atlas">
+  <div class="sec-head"><h2><i>Motion &amp;</i> Line Atlas</h2><span class="num">10 GIF · 动效与连线图鉴</span></div>
+  <p class="atlas-intro">应用里那些「好看的动画」和「滑动之后冒出来的连线」到底在做什么？下面 10 段 GIF 全部由真实运行的应用逐帧录制（参考案 <code>?sample=1</code>，1280×720 → 960 宽），每张卡按同一结构写清：<b>画面里发生什么</b>、<b>图例：每根线 / 颜色 / 符号代表什么</b>、<b>如何触发</b>、<b>写入哪个事件</b>。点击任意 GIF 可放大细看。</p>
+  <div class="atlas-note">
+    <div><b>01 / 真机录制</b><code>scripts/build-gifs.cjs</code> 用 Playwright CDP 截帧 + ffmpeg 调色板生成；GIF 左下角黑条是录制时叠加的操作说明，其余像素都来自应用本身。</div>
+    <div><b>02 / 先看线再看数</b>连线不是装饰：X-Ray 丝线来自确定性耦合图 <code>XRAY_GRAPH</code>，CLEAR 线路图来自依赖 DAG 与 Kahn 拓扑关键路径，对案台红线来自 <code>diffStates</code> 的逐字段差异。</div>
+    <div><b>03 / 都能在应用里复现</b>每张卡标了入口与按键；本页下方还有「读图约定」与「参考案数字字典」，解释每个颜色、标签和数字的含义。</div>
+  </div>
+  <div class="atlas-grid">
+
+    <article class="atlas-card wide" id="atlas-xray">
+      <button class="atlas-shot" type="button" data-zoom="media/gif/01-xray-wires.gif" data-cap="GIF 01 · X-Ray 耦合丝线：按住滑块 600ms 亮丝线，拖动实时预演，松手才落改动"><img src="media/gif/01-xray-wires.gif" alt="PROVE 推演中按住编组滑块 600ms 亮起 X-Ray 钴蓝耦合丝线，拖动实时预演的 GIF" loading="lazy"></button>
+      <div class="atlas-body">
+        <div class="atlas-top"><span>01 / 10 · PROVE 推演 · 01 RUN REPLAY</span><span class="trig">触发：按住滑块 600ms · 或按住 ⌥ 悬停 · 拖动后松手</span></div>
+        <h3>X-Ray 耦合丝线 <i>Silk Wires</i></h3>
+        <p class="atlas-what">在 PROVE 的「X-RAY 预演」区按住「编组」滑块 0.6 秒（或按住 ⌥ 把鼠标移到任意带蓝框提示的字段上），钴蓝丝线从输入字段射向本屏所有受影响的输出；按住拖动 29→27 节时，顶部出现「X 光预演（未写入）」实时条；松手才写入事件，回放区立刻出现 A / B 跑叠影。</p>
+        <dl class="atlas-legend">
+          <dt>钴蓝曲线</dt><dd><b>输入 → 下游输出的耦合关系。</b>由确定性耦合图 <code>XRAY_GRAPH</code> 给出：编组 cars 影响整列节拍、余量、PROVE 状态、采集点、复核队列、单日数据量 6 项。</dd>
+          <dt>蓝点终点 + 蓝框</dt><dd>该输出会被这次改动影响；终点落在哪个数值框，哪个框就被蓝框圈住（<code>.xray-hit</code>）。</dd>
+          <dt>右侧黑标签</dt><dd>「影响 6 项 · 1 关 PROVE」= 受影响输出总数、涉及关口；若出现阻塞项会额外标出「N 阻塞」。</dd>
+          <dt>顶部淡蓝条</dt><dd>「X 光预演（未写入）编组 29 节 → 27 节 · 整列节拍 28.1 → 26.2 min · 余量 +3.8 min」——拖动过程的实时预览，不改案卷、不写事件。</dd>
+          <dt>A / B 叠影</dt><dd>松手后 A 跑（旧）29 节 · 28:04 · 达标 +1.9 min；B 跑（当前）27 节 · 26:12 · 达标 +3.8 min；空心车厢 = 旧编组规模。</dd>
+          <dt>底部黑色 chip</dt><dd>「编组 29 → 27 节」改动摘要；顶栏 整列节拍 28.1→26.2、余量 +1.9→+3.8、事件 120→112 同步更新。</dd>
+        </dl>
+        <p class="atlas-event"><b>写入事件</b><span><code>cars.set</code> · 预演阶段零写入 · 松手追加一条事件并更新状态哈希 · Esc 或未改动松手即取消</span></p>
+      </div>
+    </article>
+
+    <article class="atlas-card wide" id="atlas-metro">
+      <button class="atlas-shot" type="button" data-zoom="media/gif/02-clear-metro.gif" data-cap="GIF 02 · 通关线路图：六域主线依次绘出，拨动 What-if 开关重算站点 / 关键路径 / 差异卡"><img src="media/gif/02-clear-metro.gif" alt="CLEAR 通关线路图主线绘出动画与 What-if 开关重算的 GIF" loading="lazy"></button>
+      <div class="atlas-body">
+        <div class="atlas-top"><span>02 / 10 · CLEAR 通关 · CLEARANCE METRO</span><span class="trig">触发：顶栏 CLEAR / 按 3 · 点右侧 What-if 开关</span></div>
+        <h3>通关线路图 <i>Clearance Metro</i></h3>
+        <p class="atlas-what">进入 CLEAR 折页，六条域主线从左向右依次绘出、站点圆点逐个弹出；拨动右侧「电池 2.0 kWh」「本地代理已签约」「数据跨境上云」开关，站点增删、主线与关键路径实时重算，右侧出现精确差异卡。</p>
+        <dl class="atlas-legend">
+          <dt>六条横线 mline</dt><dd><b>六个义务域</b> = 认证与准入 / 电池与运输 / 归类与税费 / 数据与网络安全 / 实体与人员 / 售后与合同；横轴 = 时间推进，站点下方标 D+最早开始→最早完成 · 工期。</dd>
+          <dt>钴蓝粗主线</dt><dd>关键路径所在域（右端标 CRITICAL · n 站），决定「最早发运」日；初始路径 MECH → EMC / UN383 → PACK · D+18。</dd>
+          <dt>站点圆点</dt><dd>一项义务（站点）。空心底 + 黑描边 = 普通义务；蓝描边 / 蓝字 = 关键路径上的义务；琥珀描边 = What-if 新增的「空运补充」站点（电池 ≥2.0 kWh 时 PACK 6→11 天）。</dd>
+          <dt>灰色短虚线 dep-line</dt><dd><b>义务之间的前置依赖</b>（A 完成后 B 才能开始）；变成钴蓝粗短虚线 = 关键路径上的依赖边。</dd>
+          <dt>虚线圆环 + 红 / 琥珀字</dt><dd>冲突 / 待核验义务（如 IPWASH 冲突、MCMC 待核验），不被绿色状态覆盖。</dd>
+          <dt>右侧 What-if 开关</dt><dd>电池 2.0 kWh（≥2.0 kWh 触发空运限制，发运 +5 天）/ 加装 LiDAR（+LASER，依赖 EMC，+2 天）/ 已有 CE 认证 / 本地代理已签约（移除 REG，ENTITY 12→4 天）/ 数据跨境上云（+DATA_X，4 天）。</dd>
+          <dt>精确差异卡</dt><dd>绿 chip = 新增站点、红 chip = 移除站点、黄 chip = 风险增减；下方列最早发运前后、费用区间前后、关键路径前后；顶栏义务数 / 发运 / 费用 / 风险 / 通关状态一起变化。</dd>
+          <dt>规则来源表</dt><dd>每条义务都带 source_url / source_org / verified_on 三字段；缺失或过期会被校验排除或预警（页面下方 RULE SOURCES）。</dd>
+        </dl>
+        <p class="atlas-event"><b>写入事件</b><span><code>whatif.set</code> / <code>battery.set</code> / <code>lidar.set</code> · 内核 <code>core/clear.js clearView()</code> · Kahn 拓扑 + 关键路径</span></p>
+      </div>
+    </article>
+
+    <article class="atlas-card" id="atlas-des">
+      <button class="atlas-shot" type="button" data-zoom="media/gif/03-des-replay.gif" data-cap="GIF 03 · 离散事件回放：机器块沿 29 节车厢前进，端点亮起、复核橙点、4× 跑完"><img src="media/gif/03-des-replay.gif" alt="PROVE 离散事件回放：蓝色机器块沿车厢移动、端点亮起、复核队列变橙的 GIF" loading="lazy"></button>
+      <div class="atlas-body">
+        <div class="atlas-top"><span>03 / 10 · PROVE · 01 RUN REPLAY</span><span class="trig">触发：打开自动回放 · ▶ 重跑 · 0.5×/1×/4×/16×</span></div>
+        <h3>离散事件回放 <i>Run Replay</i></h3>
+        <p class="atlas-what">黑底实验台里大时钟走秒，蓝色机器块沿 29 节车厢向右前进，每到一个端点亮起一个小蓝点（该端采集完成）；复核队列的橙点逐个变实心；切到 4× 跑完，事件计数走到 120/120，余量尺停在 +1.9 min。</p>
+        <dl class="atlas-legend">
+          <dt>大时钟 T+</dt><dd>离散事件模拟的虚拟时间；右边「/ 限制 30:00」是标书节拍上限，超过后时钟与余量变红。</dd>
+          <dt>车厢格子 + 小方点</dt><dd>每格一节车厢，左右两点是该节 A / B 两端；蓝点实心 = 该端完成采集（7 图 + ≥2s 视频）。</dd>
+          <dt>蓝色方块 robot</dt><dd>机器人当前位置；变琥珀色 = 正在等充电位（单充电桩阻塞），会弹出「等待 n s — 充电位被占用」并可跳到解除时刻。</dd>
+          <dt>橙色斜纹区 + 蓝竖线</dt><dd>超过 30 分钟限制的时间区与限制线 rail-limitline；滑轨铺满即达上限。</dd>
+          <dt>复核队列橙点</dt><dd>置信度 &lt;85% 的端（按复核率 5% 抽样）；半透明 = 未发生，实心橙 = 回放到达该时刻、转入人工复核。</dd>
+          <dt>电量条 batt-fill</dt><dd>按 0.15 kWh/h 消耗的剩余电量；最低电量 1.13 kWh 必须 ≥ 保留 20%。</dd>
+          <dt>余量尺 MARGIN</dt><dd>限制 30:00 − 当前节拍 = 余量；初始 +1.9 min。</dd>
+          <dt>事件日志</dt><dd>120 条 = 准备 1 + 移动 58 + 采集 58 + 复核 3 + 等待 0；展开可逐条对照。</dd>
+        </dl>
+        <p class="atlas-event"><b>只读回放</b><span><code>simulateRun()</code> 不写事件 · RUN #E08B · 输入哈希 E08BADBC（同输入同结果）</span></p>
+      </div>
+    </article>
+
+    <article class="atlas-card" id="atlas-linkage">
+      <button class="atlas-shot" type="button" data-zoom="media/gif/04-three-gate-linkage.gif" data-cap="GIF 04 · 三关联动与胶片带：电池 1.2→2.0 kWh 跨过空运阈值，拖胶片带倒带回看"><img src="media/gif/04-three-gate-linkage.gif" alt="活舱单电池步进触发三关联动与底部胶片带倒带的 GIF" loading="lazy"></button>
+      <div class="atlas-body">
+        <div class="atlas-top"><span>04 / 10 · 活舱单 · SHEET</span><span class="trig">触发：封面抽卷 · 电池 +/− · 拖底部胶片带 · ←/→</span></div>
+        <h3>三关联动与胶片带 <i>One State, Three Gates</i></h3>
+        <p class="atlas-what">从封面点右侧卷宗抽卷进入活舱单；连点电池 + 四次 1.2→2.0 kWh：旧值被划掉、新值滚动、底部改动摘要累积；跨过 2.0 kWh 时 CLEAR 变成「空运受限」、最早发运 D+18→D+23；最后把底部胶片带拖回 #0，整页进入「回看 #0 · 只读」，再点「回到现在」。</p>
+        <dl class="atlas-legend">
+          <dt>顶栏三关灯</dt><dd>BID / PROVE / CLEAR / 案卷 的当前状态灯 + 副文（未决数 / 余量 / 发运日或阻塞原因）。</dd>
+          <dt>删除线旧值</dt><dd>本次改动前的值（如 1.2 被划掉），只显示到下一次重绘。</dd>
+          <dt>滚动新值</dt><dd>刚被重算的数值；同一次改动影响的所有数字一起换。</dd>
+          <dt>改动摘要</dt><dd>这次改了什么、推动了哪几关（如红 chip「CLEAR · 空运受限 · 最早发运 +5 天」）。</dd>
+          <dt>左侧三关裁决</dt><dd>读标结论（有条件下投）/ 推演结论（达标 + 整列节拍）/ 通关结论（无阻塞 + 最早发运）。</dd>
+          <dt>底部胶片带</dt><dd>每个刻度 = 一条事件（case.init 为矮线，其余为高线）；拖滑块或按 ←/→ 倒带到任意历史时刻，整页只读；「回到现在」跳到最新。</dd>
+          <dt>证据表</dt><dd>顶栏 出处 30 / 假设 13 / 待核验 2 / AI 3 = 证据账本行数，点击打开证据账本抽屉。</dd>
+        </dl>
+        <p class="atlas-event"><b>写入事件</b><span><code>battery.set</code> ×4 · 每步追加事件并重算 SHA-256 状态哈希 · 可倒带 / 可复算</span></p>
+      </div>
+    </article>
+
+    <article class="atlas-card" id="atlas-redteam">
+      <button class="atlas-shot" type="button" data-zoom="media/gif/05-redteam-storm.gif" data-cap="GIF 05 · 红队风暴：红色扫描线扫过，三关按崩坏顺序依次翻红"><img src="media/gif/05-redteam-storm.gif" alt="红队风暴放风暴后三关依次翻红并显示最脆弱一环的 GIF" loading="lazy"></button>
+      <div class="atlas-body">
+        <div class="atlas-top"><span>05 / 10 · 红队 · RED TEAM</span><span class="trig">触发：顶栏「红队」/ 按 R · 点「⚡ 放风暴」</span></div>
+        <h3>红队风暴 <i>Storm Cards</i></h3>
+        <p class="atlas-what">六张风暴卡默认全开；点「⚡ 放风暴」，一条红色扫描线自上而下扫过舞台，三关卡片按崩坏顺序依次翻红并标出 #1 最脆弱 / #2 / #3；下方展开崩坏顺序、三条杀手问题与补救杠杆。</p>
+        <dl class="atlas-legend">
+          <dt>红色扫描线</dt><dd>压力测试正在<b>副本</b>上重跑确定性内核；原案数值与哈希不变。</dd>
+          <dt>六张风暴卡</dt><dd>当地人工成本 −40% / 识别率 −5pp / 设备单价 +15% / 认证周期 +3 周 / 高峰车流 ×2 / 断网 8h/天；按卡序累积施加（可关单卡做单因素，全关 = 原案负向对照）。</dd>
+          <dt>三关卡片</dt><dd>压力后状态；翻红 = 崩坏；右上角 #1 最脆弱 = 第一个崩坏的关口，#2 次之，#3 随后。</dd>
+          <dt>翻红顺序</dt><dd>初始演示里 PROVE 先崩（回本 39.7 月 &gt; 30 月）→ BID 次之（识别率假设 90% &lt; 95% 阈值）→ CLEAR 随后（断网 8h/天）。</dd>
+          <dt>最脆弱一环</dt><dd>左红条卡 = A-01 当地人工成本，附原因与量级。</dd>
+          <dt>杀手问题 RT-01/02/03</dt><dd>由压力测试反推出来、必须向客户澄清的问题；「加入澄清问题单 →」一键写入 BID。</dd>
+          <dt>硬阈值</dt><dd>回本 ≤30 月、发运截止 D+28 等阈值决定关口是否翻红。</dd>
+        </dl>
+        <p class="atlas-event"><b>写入事件</b><span>不改原案 · 仅「收为风险纪要 →」写 <code>redteam.note</code>（案卷附录 A） · 内核 <code>core/redteam.js</code></span></p>
+      </div>
+    </article>
+
+    <article class="atlas-card" id="atlas-twins">
+      <button class="atlas-shot" type="button" data-zoom="media/gif/06-twins-redlines.gif" data-cap="GIF 06 · 对案台红线：橙红细线连接左右差异项，中间是因果芯片"><img src="media/gif/06-twins-redlines.gif" alt="对案台拖动卷 A 后左右差异项由橙红细线相连的 GIF" loading="lazy"></button>
+      <div class="atlas-body">
+        <div class="atlas-top"><span>06 / 10 · 对案台 · CASE TWINS</span><span class="trig">触发：顶栏「双卷」/ 按 T · 拖卷 A 事件滑块 · 点因果芯片</span></div>
+        <h3>对案台红线 <i>Case Twins</i></h3>
+        <p class="atlas-what">先在活舱单改电池 / 编组，打开对案台，把卷 A 滑块拖到 #0（初始），卷 B 是当前；左右两张纸逐项列出数值，橙红细线连接每一行差异的左右两端，中间是因果芯片；点芯片时两端脉冲。</p>
+        <dl class="atlas-legend">
+          <dt>左右两卷</dt><dd>卷 A = 任意历史事件快照（或外部 .manifest）；卷 B = 当前卷（或外部卷）；两张纸各自是完整状态快照。</dd>
+          <dt>橙红细线</dt><dd>一行差异的左右连接线——线跨过哪一行，就表示该指标在 A / B 之间不同。</dd>
+          <dt>中间因果芯片</dt><dd>说明「是哪个改动造成」：如「电池容量 1.2 kWh → 1.6 kWh」「编组 29 节 → 26 节」；点击让红线两端脉冲。</dd>
+          <dt>顶部差异计数</dt><dd>BID 0（琥珀）/ PROVE 7（蓝）/ CLEAR 1（橙红）——三关各自的差异条数。</dd>
+          <dt>状态对比条</dt><dd>每个关口从旧状态→新状态（amber→amber、green→green…），底色红 / 黄 / 蓝对应结果色。</dd>
+          <dt>相同缝</dt><dd>相同项压成一条缝（「相同 34 项」）；点「只看差异」隐藏相同项。</dd>
+          <dt>动作按钮</dt><dd>「从此刻派生 →」生成新分支并保留原案；「压入案卷 →」把差异摘要写入附录 B；「载入两份 .manifest」做外部双卷对比。</dd>
+        </dl>
+        <p class="atlas-event"><b>内核</b><span><code>diffStates()</code> 逐字段确定性对比 · 压入才写 <code>dossier.append</code> · 原案哈希不变</span></p>
+      </div>
+    </article>
+
+    <article class="atlas-card" id="atlas-dossier">
+      <button class="atlas-shot" type="button" data-zoom="media/gif/07-dossier-press.gif" data-cap="GIF 07 · 案卷压印：三色印章依次盖下，导出闸门、附录与出处清单"><img src="media/gif/07-dossier-press.gif" alt="案卷压印三色印章依次盖下并展示导出闸门与附录的 GIF" loading="lazy"></button>
+      <div class="atlas-body">
+        <div class="atlas-top"><span>07 / 10 · 案卷 · DOSSIER</span><span class="trig">触发：顶栏「案卷」/ 按 4 · 向下滚动看闸门与附录</span></div>
+        <h3>案卷压印 <i>Dossier Press</i></h3>
+        <p class="atlas-what">打开案卷折页，三枚印章按时间差依次盖下（BID 黄、PROVE 黑、CLEAR 黑）；向下滚动可见导出闸门、数字摘要表、假设与未决、附录 A/B、出处附录、证据附件与导出按钮。</p>
+        <dl class="atlas-legend">
+          <dt>三色印章</dt><dd>颜色 = 关口状态：黑 = 通过（达标 / 无阻塞），黄 = 有缺口（有条件下投），红 = 阻塞 / 不建议投。</dd>
+          <dt>导出闸门</dt><dd>通过条件 = 数值出处覆盖 21/21、隐私闸门通过、案卷为最新；未通过时逐条列出拦截原因并禁用导出。</dd>
+          <dt>数字摘要表</dt><dd>产品 / 市场 / 电池 / 编组 / 节拍 / 余量 / 最早发运 / 义务 / 证据计数 / 回本 / TCO / 验收协议 / 反推次数 / 关键路径 / 费用区间 / 冲突待核验 / 激活风险 / 状态哈希（64 hex）。</dd>
+          <dt>假设 chips</dt><dd>A-01 ~ A-13 全部标黄——它们是可改的假设，不是结论。</dd>
+          <dt>附录与出处</dt><dd>附录 A = 红队风险纪要；附录 B = 对案台压入记录；出处附录 = 30 条来源 + 13 假设 + 2 待核验 + 3 AI 待确认，账本 48 行。</dd>
+          <dt>过期提示</dt><dd>压印后如果再改参数，顶部出现「案卷已过期，请重新压印」并禁用导出，压印 # 与哈希随之更新。</dd>
+          <dt>导出格式</dt><dd>.manifest（事件日志 + 每步哈希 + 可选 HMAC 签名）/ Markdown / CSV / HTML / 打印 PDF。</dd>
+        </dl>
+        <p class="atlas-event"><b>内核</b><span><code>dossierAudit()</code> · <code>hashState()</code> SHA-256 · 隐私闸门 FORBIDDEN_TOKENS · <code>core/dossier.js</code></span></p>
+      </div>
+    </article>
+
+    <article class="atlas-card" id="atlas-backsolve">
+      <button class="atlas-shot" type="button" data-zoom="media/gif/08-backsolve-slider.gif" data-cap="GIF 08 · Backsolve 反推：目标线、可行域、无解对比与应用至案卷"><img src="media/gif/08-backsolve-slider.gif" alt="Backsolve 反推目标线与可行域边界实时求根的 GIF" loading="lazy"></button>
+      <div class="atlas-body">
+        <div class="atlas-top"><span>08 / 10 · PROVE · 04 BACKSOLVE</span><span class="trig">触发：PROVE 滚到 04 段 · 点快捷靶线 / 杠杆 chips · 应用至案卷</span></div>
+        <h3>反推可行域 <i>Backsolve</i></h3>
+        <p class="atlas-what">选目标「回本 ≤14 月」→ 黑色现状条与蓝色目标线之间实时二分求根，得出「可行域：当地人工成本 ≥ ¥7,150/月」与推荐值、包络；换杠杆 A-06 设备单价 → 红色「无解 · 最好只能到 14.3 月」；换回 A-01 点「应用至案卷 →」，顶栏回本 23.8→14.0 月并出现反推 chip。</p>
+        <dl class="atlas-legend">
+          <dt>黑竖条 / 蓝目标线</dt><dd>现状值（23.8 月）与目标线（14.0 月）；在刻度条上拖动竖线可换目标，容差 ±0.05。</dd>
+          <dt>杠杆 chips</dt><dd>按敏感度（摆幅 span）排序的候选输入参数；选中的杠杆翻转黑底，如 A-02 可替代人工数 57.1、A-06 设备单价 35.7、A-01 当地人工成本 28.9。</dd>
+          <dt>绿色可行域</dt><dd>满足目标所需的边界（≥ 或 ≤）与推荐值；「当前已满足」表示不用改。</dd>
+          <dt>红色无解</dt><dd>该杠杆任何取值都到不了目标——给出差距与「全局最佳杠杆」，只展示差距，不允许应用。</dd>
+          <dt>可行域包络</dt><dd>对每个输入字段给出可行区间「[ ≥ ¥7,150/月 ]」或「[ 不可达 · 最好 xx ]」，右侧是当前值。</dd>
+          <dt>应用至案卷</dt><dd>把推荐边界写回案卷（追加事件、记入出处账本、触发 PROVE / CLEAR 联动）；不点只是预览。</dd>
+        </dl>
+        <p class="atlas-event"><b>写入事件</b><span><code>backsolve.apply</code>（仅可行时）· 内核 <code>core/prove.js backsolve()</code> + FIELDS</span></p>
+      </div>
+    </article>
+
+    <article class="atlas-card" id="atlas-forge">
+      <button class="atlas-shot" type="button" data-zoom="media/gif/09-forge-acceptance.gif" data-cap="GIF 09 · 验收锻造台：置信 / 误差实时重算最小样本量，写入验收协议才盖章"><img src="media/gif/09-forge-acceptance.gif" alt="Acceptance Forge 置信水平与允许误差改变后最小样本量重算并写入协议的 GIF" loading="lazy"></button>
+      <div class="atlas-body">
+        <div class="atlas-top"><span>09 / 10 · PROVE · 02 ACCEPTANCE FORGE</span><span class="trig">触发：PROVE 滚到 02 段 · 点置信 / 误差按钮 · 写入验收协议</span></div>
+        <h3>验收锻造台 <i>Acceptance Forge</i></h3>
+        <p class="atlas-what">置信 95% / ±3% 时右侧两张卡给出 N=388（正态 380 / Wilson 215）与 215；点 99% → N 变 669 / 370；再点 ±2% → N 变 1498 / 809；点「写入验收协议 →」右上角出现绿色「已写入 · 置信 99% / ±2%」，顶栏验收协议与 Acceptance N 同步更新。</p>
+        <dl class="atlas-legend">
+          <dt>大数字 N</dt><dd>最小样本量——同时用正态近似与 Wilson 区间两种口径，取更保守的结果；样本量随后写入验收协议。</dd>
+          <dt>置信水平 / 允许误差</dt><dd>90 / 95 / 99% 与 ±2 / 3 / 5 / 7%；按钮翻转黑底 = 当前预览参数（未写入前不改案卷）。</dd>
+          <dt>圆形覆盖率环</dt><dd>现场条件覆盖率 20/20 = 4 种光照 × 5 种角度·污损全部进入抽检矩阵。</dd>
+          <dt>通过判定 / 复测规则</dt><dd>例：抽检 1498 件，不合格（漏检 / 误识）≤119 件即通过；首轮不过 → 7 日内整改并复测 1 次，复测样本量 ceil(1.5×1498)=2247。</dd>
+          <dt>4×5 抽检矩阵</dt><dd>20 格 = 光照 × 角度·污损，每格最少样本，随参数实时重排。</dd>
+          <dt>非识别指标卡</dt><dd>端到端时延、续航等非准确率指标的测试步骤 + 证据 + 复测规则。</dd>
+          <dt>绿色已写入章</dt><dd>只有点「写入验收协议 → / 更新验收协议 →」才会落事件、盖章、进入案卷。</dd>
+        </dl>
+        <p class="atlas-event"><b>写入事件</b><span><code>acceptance.set</code> · 预览阶段不改案卷 · 内核 <code>core/prove.js acceptanceProtocol()</code></span></p>
+      </div>
+    </article>
+
+    <article class="atlas-card" id="atlas-bid">
+      <button class="atlas-shot" type="button" data-zoom="media/gif/10-bid-scan.gif" data-cap="GIF 10 · BID 读标：原文锚点与体检，条款偏离判定重算记分卡，澄清推进"><img src="media/gif/10-bid-scan.gif" alt="BID 读标界面条款判为偏离后记分卡变化与澄清问题推进的 GIF" loading="lazy"></button>
+      <div class="atlas-body">
+        <div class="atlas-top"><span>10 / 10 · BID 读标 · READ THE TENDER</span><span class="trig">触发：顶栏 BID / 按 1 · 点矩阵按钮 · 澄清「推进」</span></div>
+        <h3>读标与合规矩阵 <i>Read the Tender</i></h3>
+        <p class="atlas-what">进入 BID，左栏 RFP 原文带钴蓝高亮与书签，右栏 8 条需求体检；把条款 c04 判为「偏离」→ 记分卡从「有条件下投」变成「不建议投」，顶栏待定 / 符合计数随之变化；再点澄清问题单 C-01 的「推进」→ 已发出 → 已回复。</p>
+        <dl class="atlas-legend">
+          <dt>钴蓝高亮 mark</dt><dd>RFP 原文里的阈值与硬指标关键词；左边竖书签（红 / 琥珀 / 灰）= 该条款体检严重度。</dd>
+          <dt>右侧发现卡 SL-01~08</dt><dd>规则编号 + 严重度色 + 影响关口 + 原文锚点（§4.3 · P.6）+ 建议改写 + 引用事实。</dd>
+          <dt>合规矩阵五态</dt><dd><span class="chip verify">符合</span> <span class="chip assume">部分符合</span> <span class="chip sig">偏离</span> <span class="chip input">不适用</span> <span class="chip input">待定</span>；缺证据只能待定或偏离。</dd>
+          <dt>记分卡</dt><dd>三色关口 + 可解释依据，不打综合评分；改一条判定，顶栏 BID 灯 / 左列裁决 / 记分卡同时重算。</dd>
+          <dt>澄清问题单 C-01…</dt><dd>发现 → 澄清 → 已发出 → 已回复；右下角「推进」前进一个状态，红队杀手问题也可一键加入。</dd>
+          <dt>顶栏计数</dt><dd>条款 15 / 符合 8 / 部分 4 / 待定 3 / 体检 8 / 澄清 3。</dd>
+        </dl>
+        <p class="atlas-event"><b>写入事件</b><span><code>clause.decide</code> / <code>clarification.add</code> / <code>clarification.set</code> · AI 建议只做预填，须人工确认</span></p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
 <section class="sec wrap" id="chapters">
   <div class="sec-head"><h2><i>Work</i> — 六个章节</h2><span class="num">01 — 06 / THE SYSTEM</span></div>
 
@@ -227,7 +770,9 @@ footer{padding:44px 0 60px;background:var(--paper)}
         <li><b>合规矩阵</b><span>符合 / 部分符合 / 偏离 / 不适用 / 待定；缺证据只能待定或偏离；AI 建议须人工确认才写入矩阵。</span></li>
         <li><b>澄清问题单</b><span>发现 → 澄清 → 待发出 / 已发出 / 已回复；红队杀手问题可一键加入。</span></li>
         <li><b>记分卡</b><span>三色关口与可解释依据，不打不可综合的评分；改一条判定，左列裁决与顶栏 BID 灯同时重算。</span></li>
+        <li><b>读图要点</b><span>钴蓝高亮 = 询价原文里的阈值关键词；左侧竖书签（红 / 琥珀 / 灰）= 需求体检严重度；条款矩阵五态见「读图约定」。</span></li>
       </ul>
+      <p class="ch-link">对应动效：<a href="#atlas-bid">10 读标与合规矩阵 ↗</a></p>
     </div>
   </article>
 
@@ -243,7 +788,9 @@ footer{padding:44px 0 60px;background:var(--paper)}
         <li><b>经济账本</b><span>CAPEX / OPEX / 5 年 TCO / ROI / 回本周期（23.8 月）；A-01 ~ A-13 假设账本全部标黄；云边端三家月费映射；敏感度龙卷风图。</span></li>
         <li><b>Backsolve 反推</b><span>步进二分求目标边界、敏感度选杠杆、可行域包络与无解差距；应用即记入案卷事件与出处账本。</span></li>
         <li><b>X-Ray</b><span>按住或 ⌥ 显示输入到三关输出的耦合丝线，滑块实时预演、松手才落改动、Esc 取消零变化。</span></li>
+        <li><b>读图要点</b><span>黑底大时钟 + 蓝色机器块 = 回放时间线；橙色斜纹区 = 超时区；A / B 叠影 = 改动前后两跑；钴蓝丝线 = 输入到输出的影响线。</span></li>
       </ul>
+      <p class="ch-link">对应动效：<a href="#atlas-xray">01 X-Ray 耦合丝线 ↗</a><a href="#atlas-des">03 离散事件回放 ↗</a><a href="#atlas-forge">09 验收锻造台 ↗</a><a href="#atlas-backsolve">08 反推可行域 ↗</a></p>
     </div>
   </article>
 
@@ -259,7 +806,9 @@ footer{padding:44px 0 60px;background:var(--paper)}
         <li><b>What-if</b><span>电池 / LiDAR / CE / 本地代理 / 跨境上云开关与精确差异卡：只增删预期站点与日期、费用区间、关键路径、风险。</span></li>
         <li><b>风险库</b><span>8 条退运 / 合规风险，每条挂义务、检查项与预防控制；IPWASH 冲突与 MCMC 待核验不被绿色覆盖。</span></li>
         <li><b>费用区间</b><span>低 / 中 / 高之和 ¥8.35 万 – ¥28.9 万（中位 ¥16.75 万）；固定免责声明。</span></li>
+        <li><b>读图要点</b><span>钴蓝粗线 = 关键路径；灰色短虚线 = 义务依赖；虚线圆环 = 冲突 / 待核验；琥珀色站点 = 空运补充；右侧差异卡只增删预期站点与日期。</span></li>
       </ul>
+      <p class="ch-link">对应动效：<a href="#atlas-metro">02 通关线路图 ↗</a></p>
     </div>
   </article>
 
@@ -275,7 +824,9 @@ footer{padding:44px 0 60px;background:var(--paper)}
         <li><b>补救杠杆</b><span>反推边界与补救建议；可收为风险纪要写入案卷附录 A。</span></li>
         <li><b>对案台</b><span>卷 A 可拖到任意历史事件与当前卷 diff；三关差异计数、因果芯片、只看差异；从此刻派生新分支且原案保留；差异摘要压入附录 B。</span></li>
         <li><b>外部双卷</b><span>载入两份 .manifest 或壳内拖入即可对比，不改当前案卷。</span></li>
+        <li><b>读图要点</b><span>红色扫描线 = 副本压测进行中；三关翻红顺序 #1 最脆弱；对案台橙红细线 = 左右差异行，中间芯片 = 因果。</span></li>
       </ul>
+      <p class="ch-link">对应动效：<a href="#atlas-redteam">05 红队风暴 ↗</a><a href="#atlas-twins">06 对案台红线 ↗</a></p>
     </div>
   </article>
 
@@ -291,7 +842,9 @@ footer{padding:44px 0 60px;background:var(--paper)}
         <li><b>证据附件</b><span>上传原始文件计算 SHA-256 并内嵌保存；可关联案卷或具体条款（自动补入条款证据）；账本出现 SRC-ATT-*。</span></li>
         <li><b>完整性与迁移</b><span>SHA-256 状态哈希（64 hex）、schema v2 自动兼容迁移 v1 旧案；可选 HMAC-SHA-256 签名与验签。</span></li>
         <li><b>多格式导出</b><span>.manifest（事件日志 + 每步哈希 + 可选签名）、Markdown、CSV、可打印 HTML、打印 / PDF；附录 A 风险纪要 / 附录 B 对案台记录 / 出处附录。</span></li>
+        <li><b>读图要点</b><span>黑 / 黄 / 红印章 = 三关状态；「已过期」虚线框 = 压印后参数又变，需重新压印；闸门通过 = 21/21 数值出处覆盖 + 隐私闸门。</span></li>
       </ul>
+      <p class="ch-link">对应动效：<a href="#atlas-dossier">07 案卷压印 ↗</a></p>
     </div>
   </article>
 
@@ -307,9 +860,95 @@ footer{padding:44px 0 60px;background:var(--paper)}
         <li><b>规则库与先例</b><span>导入自定义 CLEAR 规则 JSON（强制来源 URL / 机构 / 核验日期），超 365 天过期预警；先例库支持搜索、删除、导入前隐私扫描。</span></li>
         <li><b>可选 AI 建议</b><span>可配置 OpenAI-compatible 接口与模型，AI 建议只写入 ai.suggest 事件供人工确认，不写矩阵结论、不改数字；密钥在 macOS 走 Keychain。</span></li>
         <li><b>Web / macOS / MCP</b><span>离线 PWA（Service Worker 全模块缓存）、macOS 原生 WKWebView 壳（沙盒、拖放、打印、Keychain）、stdio MCP 11 个只读 / what-if 工具。</span></li>
+        <li><b>读图要点</b><span>底部胶片带每个刻度 = 一条事件；删除线 = 改动前旧值；黄色 = 假设；状态哈希每一步重算。</span></li>
       </ul>
+      <p class="ch-link">对应动效：<a href="#atlas-linkage">04 三关联动与胶片带 ↗</a></p>
     </div>
   </article>
+</section>
+
+<section class="sec wrap" id="legend">
+  <div class="sec-head"><h2><i>Read</i> the Screen — 读图约定</h2><span class="num">COLOR · LINE · CHIP · STATUS</span></div>
+  <p class="atlas-intro">整个界面只用三类视觉语言：<b>状态色 + 钴蓝信息色</b>、<b>十种线型 / 图形</b>、<b>六类标签</b>。先认这些约定，再看任何一屏都不会误读。</p>
+  <div class="legend-grid">
+    <div class="legend-block">
+      <h3>A / 颜色语义 COLOR</h3>
+      <div class="lg-row"><div class="swatch"><i class="sq blue"></i>钴蓝 COBALT</div><div><b>#2743E0 / #4D6BFF</b>：关键路径、当前选中与聚焦、X-Ray 耦合丝线、可点击的出处链接、扫描线。蓝不是「好」，而是「正在被解释 / 可追溯」。</div></div>
+      <div class="lg-row"><div class="swatch"><i class="sq amber"></i>琥珀 WARN</div><div><b>#E7A43A</b>：假设（全部可改）、部分符合 / 有缺口、未决条款、待核验、复核队列、空运受限、过期提示。</div></div>
+      <div class="lg-row"><div class="swatch"><i class="sq red"></i>红 DANGER</div><div><b>#B3261E / #FF7A55</b>：偏离、冲突、超时 / 阻塞、崩坏、对案台差异红线。</div></div>
+      <div class="lg-row"><div class="swatch"><i class="sq green"></i>绿 OK</div><div><b>#0E5A3A</b>：已核验来源、符合、达标、通过 / 无阻塞、可导出。</div></div>
+      <div class="lg-row"><div class="swatch"><i class="sq"></i>黑 / 纸白</div><div>Under10Archive 纸面 + 黑底实验台；零圆角、零投影。三色印章里的<b>黑章</b>表示关口通过。</div></div>
+    </div>
+
+    <div class="legend-block">
+      <h3>B / 线型与图形 LINE &amp; SHAPE</h3>
+      <div class="lg-row"><div class="swatch"><i class="bar cobalt"></i>钴蓝曲线</div><div><b>X-Ray 丝线</b>：输入字段 → 受影响的输出数值（来自耦合图 XRAY_GRAPH）；终点蓝点 = 该输出被影响。</div></div>
+      <div class="lg-row"><div class="swatch"><i class="bar cobalt"></i>钴蓝粗主线</div><div><b>关键路径所在域</b>：CLEAR 六域线路图中决定最早发运日的那条域主线，右端标 CRITICAL · n 站。</div></div>
+      <div class="lg-row"><div class="swatch"><i class="bar thin"></i>细实线</div><div><b>普通域主线</b>：六域之一（认证准入 / 电池运输 / 归类税费 / 数据安全 / 实体人员 / 售后合同），横轴为时间推进。</div></div>
+      <div class="lg-row"><div class="swatch"><i class="bar dash"></i>灰色短虚线</div><div><b>义务依赖边</b>（dep-line）：A 完成后 B 才能开始；变成钴蓝粗虚线 = 关键路径上的依赖。</div></div>
+      <div class="lg-row"><div class="swatch"><i class="bar redline"></i>橙红细线</div><div><b>对案台差异行连接线</b>：横跨左右两张纸，线经过哪一行 = 该指标在卷 A / 卷 B 之间不同。</div></div>
+      <div class="lg-row"><div class="swatch"><i class="bar hatch"></i>橙色斜纹区</div><div><b>超时区</b>：DES 回放中超过 30:00 限制的时间段；左侧紧贴的蓝竖线是限制线 rail-limitline。</div></div>
+      <div class="lg-row"><div class="swatch"><i class="sq blue"></i>蓝色方块</div><div><b>机器人当前位置</b>（robot2）；变琥珀 = 正在等充电位。回放里端点亮起的小蓝点 = 该端采集完成。</div></div>
+      <div class="lg-row"><div class="swatch"><i class="ring"></i>虚线圆环</div><div><b>冲突 / 待核验义务</b>（红环 = 冲突，琥珀环 = 待核验），不被绿色状态覆盖。</div></div>
+      <div class="lg-row"><div class="swatch"><i class="sq paper"></i>印章 STAMP</div><div><b>三关状态落章</b>：黑 = 通过，黄 = 有缺口，红 = 阻塞 / 不建议投；依次盖入案卷。</div></div>
+      <div class="lg-row"><div class="swatch"><i class="bar thin"></i>胶片带刻度</div><div><b>每条事件一个刻度</b>（底部 filmstrip）：矮线 = case.init，高线 = 后续事件；拖动 = 倒带只读回看。</div></div>
+      <div class="lg-row"><div class="swatch"><i class="bar thin"></i>红 / 蓝扫描线</div><div><b>红扫描线</b> = 红队副本压测扫过舞台；<b>蓝扫描线</b> = 打开 BID 时扫过 RFP 原文。</div></div>
+      <div class="lg-row"><div class="swatch"><i class="ring amber"></i>覆盖率圆环</div><div><b>现场条件覆盖率</b>：20 格（4 光照 × 5 角度·污损）中进入抽检矩阵的比例。</div></div>
+    </div>
+
+    <div class="legend-block">
+      <h3>C / 标签 CHIPS</h3>
+      <div class="chip-row"><span class="chip verify">已核验</span><span class="chip assume">假设 A-01</span><span class="chip sig">偏离</span><span class="chip input">输入</span><span class="chip rfp">RFP 锚点</span><span class="chip rule">规则出处</span></div>
+      <div class="lg-row"><div class="swatch"><span class="chip verify">绿框</span></div><div><b>已核验 / 符合 / 通过</b>：来源三字段齐全、当前状态满足；或用来标「− 移除」的利好差异。</div></div>
+      <div class="lg-row"><div class="swatch"><span class="chip assume">黄框</span></div><div><b>假设 / 待核验 / 部分符合 / 有缺口</b>：数字成立依赖可改的假设（A-01 ~ A-13），或需要人工复核。</div></div>
+      <div class="lg-row"><div class="swatch"><span class="chip sig">红框</span></div><div><b>偏离 / 冲突 / 超限 / 阻塞</b>：硬门槛未过、来源冲突、超时或空运受限。</div></div>
+      <div class="lg-row"><div class="swatch"><span class="chip input">灰框</span></div><div><b>原始输入 / 中性信息</b>：来自案卷字段的输入值，或待定这类未判定状态。</div></div>
+      <div class="lg-row"><div class="swatch"><span class="chip rfp">蓝框</span></div><div><b>RFP 条款原文锚点</b>：点击可跳到对应条款；出现在风险卡、指标 chips 与出处链。</div></div>
+      <div class="lg-row"><div class="swatch"><span class="chip rule">虚框</span></div><div><b>规则 / 模型出处</b>：如「CL-demo-battery · ≥2.0 kWh 触发空运限制」，点击打开出处链抽屉。</div></div>
+    </div>
+
+    <div class="legend-block">
+      <h3>D / 状态词与关键术语 STATUS &amp; TERMS</h3>
+      <div class="lg-row"><div class="swatch">BID 读标</div><div><span class="chip verify">可投标</span> <span class="chip assume">有条件下投</span> <span class="chip sig">不建议投</span>：由条款矩阵三色关口决定，不打综合评分。</div></div>
+      <div class="lg-row"><div class="swatch">PROVE 推演</div><div><span class="chip verify">达标</span> <span class="chip assume">有缺口</span> <span class="chip sig">超时</span>：整列节拍 ≤ 30:00 即达标；余量 = 30:00 − 节拍（可负）。</div></div>
+      <div class="lg-row"><div class="swatch">CLEAR 通关</div><div><span class="chip verify">无阻塞</span> <span class="chip assume">空运受限</span>：电池 ≥2.0 kWh 触发 UN38.3 + MSDS 补件、发运 +5 天；冲突 / 待核验单独列出。</div></div>
+      <div class="lg-row"><div class="swatch">最早发运 D+n</div><div>由依赖 DAG 的<b>关键路径</b>决定的最早可发运天数；改电池 / LiDAR / 代理 / 跨境上云会改关键路径。</div></div>
+      <div class="lg-row"><div class="swatch">回本（毛）</div><div>CAPEX ÷ 月度人工节省；阈值 ≤30 月（红队与 Backsolve 用同一阈值）。</div></div>
+      <div class="lg-row"><div class="swatch">5 年 TCO</div><div>CAPEX + 5 年 OPEX − 人工节省；<b>负值 = 净收益</b>（如 −¥70.5 万）。</div></div>
+      <div class="lg-row"><div class="swatch">证据表</div><div>顶栏「出处 / 假设 / 待核验 / AI」四个计数 = 出处账本行数，不是估算；点击打开证据账本抽屉。</div></div>
+      <div class="lg-row"><div class="swatch">状态哈希</div><div>每一步事件后的状态 SHA-256（64 位十六进制）；.manifest 可带可选 HMAC-SHA-256 签名。</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="numbers">
+  <div class="sec-head"><h2><i>Reference</i> Case — 数字字典</h2><span class="num">WHAT EVERY NUMBER MEANS</span></div>
+  <p class="atlas-intro">以下数字对应分发默认参考案（脱敏「铁路货场车体智能巡检」，<code>?sample=1</code>）在初始状态下的一屏。它们不是写死的文案：任何一个输入变动，整张表由确定性内核一起重算，并追加到事件日志里可倒带复看。</p>
+  <div class="table-wrap">
+  <table class="num-table">
+    <thead><tr><th>屏幕上的数字</th><th>它是什么</th><th>怎么来的 / 什么时候会变</th></tr></thead>
+    <tbody>
+      <tr><td>29 节 · 1 台 · 1 充电位</td><td>编组 / 机器人台数 / 充电位</td><td>现场输入；只有 1 个充电位，所以多台机器人时会出现等待；编组是 PROVE 与 CLEAR 的共同输入。</td></tr>
+      <tr><td>25 s · 3 s</td><td>单点采集耗时 / 相邻点移动定位耗时</td><td>每端采集 7 张图 + ≥2 s 视频 → 单点 25 s；移动到下一端点 3 s。X-Ray 滑块可直接调。</td></tr>
+      <tr><td>28.1 min · 30:00 · +1.9 min</td><td>整列节拍 / 标书上限 / 余量</td><td>节拍 = 准备 + 编组 × 2 端 × (采集 + 移动)；余量 = 限制 − 节拍。超过 30:00 即 PROVE 超标变红。</td></tr>
+      <tr><td>120 事件</td><td>DES 事件日志条数</td><td>准备 1 + 移动 58 + 采集 58 + 复核 3 + 等待 0；回放与事件日志是同一份数据。</td></tr>
+      <tr><td>58 端 · 3 点/列</td><td>采集点 / 复核队列</td><td>采集点 = 29 节 × 2 端；复核 = 按复核率 5% 抽出的低置信度端，进入人工复核队列。</td></tr>
+      <tr><td>4.98 GB · 14.1 Mbps</td><td>单日数据量 / 峰值上行带宽</td><td>每点 44 MB × 58 端 × 日均列数；峰值 = 每点数据 × 8 ÷ 采集秒数。</td></tr>
+      <tr><td>1.2 kWh · 8.0 h · 1.13 kWh</td><td>电池容量 / 单班续航 / 最低电量</td><td>续航 = 电池 ÷ 0.15 kWh/h；最低电量 = 电池 − 回放全程耗电，必须 ≥ 保留 20%。</td></tr>
+      <tr><td>≥2.0 kWh</td><td>空运限制阈值</td><td>电池达到 2.0 kWh 触发空运受限：新增 UN38.3 / MSDS 补件，PACK 6→11 天，最早发运 +5 天。</td></tr>
+      <tr><td>CAPEX ¥60 万</td><td>一次性投入</td><td>设备硬件（单价 × 台数）+ 集成部署与培训；按 A-06 / A-08 假设计算。</td></tr>
+      <tr><td>回本 23.8 月</td><td>回本周期（毛）</td><td>CAPEX ÷ 月度人工节省（可替代人工数 × 当地人工成本）。</td></tr>
+      <tr><td>5 年 TCO −¥70.5 万</td><td>5 年总持有成本（负 = 净收益）</td><td>CAPEX + 5 年 OPEX − 人工节省；切换云服务映射或改假设，TCO 与龙卷风图同步重算。</td></tr>
+      <tr><td>14 项 · D+18 · ¥8.3–28.9 万</td><td>义务数 / 最早发运 / 费用区间</td><td>CLEAR 六域规则引擎按当前开关激活的义务站数、关键路径天数与低–中–高费用（中位 ¥16.8 万）。</td></tr>
+      <tr><td>7 / 8 · 1 / 1</td><td>激活风险 / 待核验与冲突</td><td>8 条风险中激活 7 条；1 个冲突（IPWASH）与 1 个待核验（MCMC）单独标出，不被绿色覆盖。</td></tr>
+      <tr><td>388 / 215 · 20/20</td><td>最小样本量 N（两种口径）/ 现场条件覆盖率</td><td>置信 95% / ±3% / 目标 ≥98% 下，正态 388、Wilson 215 取保守值 388；20 格光照×角度组合全部进入抽检矩阵。</td></tr>
+      <tr><td>30 / 13 / 2 / 3 · 账本 48 行</td><td>出处 / 假设 / 待核验 / AI 待确认</td><td>证据表计数等于出处账本行数；每个数字都挂到条款、规则来源、假设或推导。</td></tr>
+      <tr><td>21 / 21</td><td>数值出处覆盖</td><td>导出闸门检查：21 个数值全部带出处或假设标记才允许导出；缺出处会被拦截。</td></tr>
+      <tr><td>#E08B · E08BADBC</td><td>RUN ID · 输入哈希前 8 位</td><td>DES 输入（编组 / 采集 / 移动 / 台数 / 充电位 / 图数 / 复核率 / 电池）的确定性哈希；同输入必得同一结果。</td></tr>
+      <tr><td>状态哈希 · 64 hex</td><td>案卷状态 SHA-256</td><td>每追加一条事件重算一次；.manifest 携带事件日志与每步哈希，可验证未被篡改。</td></tr>
+    </tbody>
+  </table>
+  </div>
 </section>
 
 <section class="sec wrap" id="matrix">
@@ -341,7 +980,7 @@ footer{padding:44px 0 60px;background:var(--paper)}
       <tr><td>macOS 壳</td><td>Swift AppKit + WKWebView、cevtuo:// scheme、NSSavePanel / NSOpenPanel / 打印、Keychain、拖放 .manifest、菜单快捷键、UTI、App Sandbox + hardened runtime、app 图标</td><td>原生 App</td></tr>
       <tr><td>MCP</td><td>stdio JSON-RPC 2.0；initialize / tools/list / tools/call；11 个只读 / what-if 工具，支持 events / manifest 覆盖只读模拟</td><td>命令行</td></tr>
       <tr><td>性能与压力</td><td>回放 60 fps / p95 16.7 ms；重渲染 4.9–13.6 ms；200 条款 + 300 事件 replay 371 ms / derive 3 ms</td><td>自动基准</td></tr>
-      <tr><td>验证</td><td>M0–M7 共 537 条自动断言：24 / 47 / 111 / 90 / 95 / 54 / 52 / 64；英文残留、压力与 60fps 基准</td><td>脚本</td></tr>
+      <tr><td>验证</td><td>M0–M7 共 541 条自动断言：24 / 47 / 111 / 90 / 95 / 54 / 52 / 68；英文残留、压力与 60fps 基准；动效图鉴 10 段 GIF 由 scripts/build-gifs.cjs 重录</td><td>脚本</td></tr>
     </tbody>
   </table>
   </div>
@@ -358,7 +997,7 @@ footer{padding:44px 0 60px;background:var(--paper)}
     </div>
     <div class="dl-actions">
       <a class="btn solid" href="downloads/CEVTUOManifest.dmg" download>↓ 下载 macOS 版 .dmg</a>
-      <a class="btn line" href="/manifest-site/web/">打开 Web 版 ↗</a>
+      <a class="btn line" href="/">打开 Web 版 ↗</a>
       <a class="btn line" href="downloads/SHA256SUMS.txt">SHA-256 校验文件</a>
       <p class="sha">SHA-256<br>8d3574327f991e8e5d7fb7f21992ccc4842db9de96798fb49f8b9ac1af6b3ffe</p>
     </div>
@@ -376,6 +1015,7 @@ footer{padding:44px 0 60px;background:var(--paper)}
       <div>
         <p class="small" style="font-size:14px"><b>隐私与脱敏。</b>参考案为脱敏重写案例，公开构建禁止真实客户名、报价与未公开标书标识；导出前执行隐私闸门扫描；密钥不进状态哈希、不随 .manifest 导出；本机工作区与先例库仅存 localStorage。</p>
         <p class="small" style="font-size:14px"><b>已知边界。</b>真实 Apple Developer 公证需用户证书与凭据；Sparkle 自动更新未内置（macOS/RELEASING.md 给出接入点）；英文模式自动断言覆盖界面骨架、操作区与表单，核心数据的专业术语保留原语言；正式规则与费用须按项目逐条复核来源与核验日期。</p>
+        <p class="small" style="font-size:14px"><b>本页更新（2026-12-22）。</b>新增「动效与连线图鉴」10 段真机 GIF、读图约定与参考案数字字典；验证基线更新为 M0–M7 共 541 pass（24 / 47 / 111 / 90 / 95 / 54 / 52 / 68）；补上 BID / PROVE / CLEAR / 红队 / 对案台 / 案卷 / 反推 / 锻造台与工作区的逐屏动效说明。</p>
         <p class="small" style="font-size:14px"><b>开源与案例。</b>本页为 CEVTUO MANIFEST 分发页；主站与 Web 应用位于 <a href="/" style="text-decoration:underline">manifest.cevtuo.com</a>，更多软件见 <a href="https://apps.cevtuogrnd.com" style="text-decoration:underline">apps.cevtuogrnd.com</a>。</p>
       </div>
     </div>
@@ -387,7 +1027,7 @@ footer{padding:44px 0 60px;background:var(--paper)}
   <div class="wrap foot">
     <div>© 2026 CEVTUO · CEVTUO MANIFEST<br>读标 · 推演 · 通关 · 数据对应 · 出处可查</div>
     <div class="foot-links">
-      <a href="https://manifest.cevtuo.com/">manifest.cevtuo.com ↗</a>
+      <a href="/">manifest.cevtuo.com ↗</a>
       <a href="https://apps.cevtuogrnd.com">apps.cevtuogrnd.com ↗</a>
       <a href="downloads/CEVTUOManifest.dmg">Download .dmg</a>
       <a href="https://github.com/cevtuocjw" target="_blank" rel="noopener">GitHub ↗</a>
@@ -396,9 +1036,11 @@ footer{padding:44px 0 60px;background:var(--paper)}
   </div>
 </footer>
 
-<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="演示视频">
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="演示视频与动效放大">
   <button type="button" id="lbClose">关闭 ✕ ESC</button>
   <video id="lbVideo" controls playsinline></video>
+  <img id="lbImg" alt="">
+  <div class="lb-cap" id="lbCap"></div>
 </div>
 
 <script>
@@ -406,24 +1048,39 @@ footer{padding:44px 0 60px;background:var(--paper)}
 (() => {
   const films = [...document.querySelectorAll('video[data-film]')];
   const lb = document.getElementById('lightbox'), lbv = document.getElementById('lbVideo');
+  const lbi = document.getElementById('lbImg'), lbc = document.getElementById('lbCap');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
         const v = e.target;
-        if (e.isIntersecting) { v.play().catch(() => {}); }
+        if (e.isIntersecting && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.play().catch(() => {}); }
         else { v.pause(); }
       }
     }, { threshold: 0.25 });
     films.forEach((v) => io.observe(v));
   } else films.forEach((v) => v.play().catch(() => {}));
   films.forEach((v) => v.addEventListener('click', () => {
+    lbi.classList.remove('on'); lbc.classList.remove('on');
+    lbv.classList.add('on');
     lbv.src = v.currentSrc || v.src;
     lbv.poster = v.poster;
     lb.classList.add('on');
     lbv.currentTime = 0;
     lbv.play().catch(() => {});
   }));
-  const close = () => { lb.classList.remove('on'); lbv.pause(); lbv.removeAttribute('src'); lbv.load(); };
+  document.querySelectorAll('[data-zoom]').forEach((el) => el.addEventListener('click', () => {
+    lbv.pause(); lbv.classList.remove('on'); lbv.removeAttribute('src'); lbv.load();
+    lbi.src = el.dataset.zoom;
+    lbi.alt = el.dataset.cap || '';
+    lbc.textContent = el.dataset.cap || '';
+    lbi.classList.add('on'); lbc.classList.add('on');
+    lb.classList.add('on');
+  }));
+  const close = () => {
+    lb.classList.remove('on');
+    lbv.pause(); lbv.classList.remove('on'); lbv.removeAttribute('src'); lbv.load();
+    lbi.classList.remove('on'); lbi.removeAttribute('src'); lbc.classList.remove('on'); lbc.textContent = '';
+  };
   document.getElementById('lbClose').addEventListener('click', close);
   lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.contains('on')) close(); });
