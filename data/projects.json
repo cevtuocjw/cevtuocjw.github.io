@@ -83,11 +83,11 @@
             "label": "打开 Web 应用 ↗"
           },
           {
-            "href": "https://apps.cevtuogrnd.com/manifest/distribution/",
+            "href": "https://apps.cevtuogrnd.com/manifest-site/distribution/",
             "label": "镜像分发页 ↗"
           },
           {
-            "href": "https://apps.cevtuogrnd.com/manifest/web/",
+            "href": "https://apps.cevtuogrnd.com/manifest-site/web/",
             "label": "镜像 Web 应用 ↗"
           }
         ]
@@ -109,7 +109,7 @@
           "primary": true
         },
         {
-          "href": "https://apps.cevtuogrnd.com/manifest/web/",
+          "href": "https://apps.cevtuogrnd.com/manifest-site/web/",
           "label": "镜像 Web 应用"
         }
       ]
