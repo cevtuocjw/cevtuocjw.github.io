@@ -8,6 +8,103 @@
   },
   "projects": [
     {
+      "slug": "shift",
+      "name": "CEVTUO SHIFT",
+      "cn": "工业 AI 持证上岗 · 三岗班组台",
+      "category": "AI LICENSING · LOCAL-FIRST · MACOS / WEB / MCP",
+      "date": "2026-12-23",
+      "version": "1.2.0",
+      "platform": "macOS / Web / MCP",
+      "status": "released",
+      "statusLabel": "已发布",
+      "logo": "assets/logos/shift.png",
+      "cover": "assets/shots/shift-cover.jpg",
+      "gallery": [
+        "assets/shots/shift-cover.jpg",
+        "assets/shots/shift-certify.jpg",
+        "assets/shots/shift-shift.jpg",
+        "assets/shots/shift-audit.jpg",
+        "assets/shots/shift-roster.jpg",
+        "assets/shots/shift-download.jpg"
+      ],
+      "tagline": "不是更聪明的模型，是更负责的放行制度：先考标样集拿上岗证，才允许自动放行；护栏击穿自动停权；全程哈希链账本。",
+      "body": [
+        "CEVTUO SHIFT 是本地优先的工业 AI 持证上岗与审计台：一个班次、三个岗位（SIGHT 视觉质检员 / PULSE 设备值守员 / GUARD 安全合规员），一套「标样集 → 统计考试发证 → 值班 → 人机双签复核与盲审 → 自动停权 → 交接班三签」的确定性制度。上岗证只认 Wilson 95% 下界、ECE、分片召回、复核产能与期望代价；无证、停权、变更阈值一律转人工；GUARD 高风险硬规则零自动通过。",
+        "内置制造夜班基准案例（T3 产线外观质检、3 台关键设备、作业许可与合规），并保留第二份落地案例：场站 / 特殊监管区 AI 审核上岗（闸口箱况与铅封、岸桥与冷箱机组值守、危化品限制空间 / 动火 / 高压与外包资质硬拦截）。不换内核只换标样集：三套场站标样集各 300 条可直接下载导入，任何岗位导入错岗 CSV 自动识别换到对应岗位；另有 PULSE 10 列 300 窗口时序 CSV 模板，pred / slice 由 score、资产与温度纯函数推导。",
+        "确定性内核为纯 ES 模块事件溯源：SHA-256 哈希链、规范化 JSON、固定种子 PRNG，同一事件序列同一 stateHash；.shift 归档支持 HMAC-SHA256 签名与验签（缺密钥 / 密钥不符 / 被改动均拒绝），支持离线回放与篡改拒绝；可选只读 AI 副驾（OpenAI 兼容端点，预置 DeepSeek）提供测试连接、问本班 / 口径（可调用只读工具查标样集统计与发证判据）、交接班 AI 读本班与 Badcase 归因——只传入账事实 JSON，永不改判定 / 阈值 / 证书 / 账本。本地 5 种操作身份与 13 项写权限门控；严格 CSP（无内联脚本）；Web 端 AI Key 默认仅会话存储，macOS 走 Keychain。",
+        "交付形态：Web PWA（离线可用、14 段功能 GIF / 视频、两份案例、可一键离线缓存 59 个媒体文件）、macOS 原生壳（WKWebView + 自定义 scheme、菜单栏值班灯、本地通知、Keychain、拖放 .shift、.app 与 .dmg，ad-hoc 签名）、stdio MCP 只读服务（7 个工具 + 4 个资源）。全套断言：内核 279 + 签名 24 + 时序 34 + MCP 53 + Web 157 + 性能基准 18 + macOS 壳自测 8，bash scripts/ci.sh 一键全跑。"
+      ],
+      "features": [
+        [
+          "标样集与统计发证",
+          "三岗内置标样集各 300 条（SIGHT 180/40/40/40 · PULSE 200/60/40 · GUARD 180/60/60）；Wilson 95% 下界、ECE ≤ 0.08、阈值代价与产能投影；缺口清单给出可执行补样建议。"
+        ],
+        [
+          "三岗值班闭环",
+          "SIGHT 2,000 件 / PULSE 480 窗口 / GUARD 240 事件；复核双签、盲审校准、护栏分片召回 / 滚动漏检流出 / 高风险零自动通过，击穿自动停权并记入事故账本。"
+        ],
+        [
+          "确定性账本与归档",
+          "事件溯源 + SHA-256 哈希链 + 规范化 JSON；回放不改状态；.shift 导出 / 导入校验 schema、断链、伪造整链、状态哈希；HMAC-SHA256 签名与验签。"
+        ],
+        [
+          "操作身份与权限",
+          "本地 5 种身份（演示管理员 / 值班长 / 质量负责人 / 风控 EHS / 审计只读），13 项写操作门控：开班、复核、盲审、签发、漂移 / SOP、交接班三签、导入、清空、AI 配置、签名密钥。"
+        ],
+        [
+          "只读 AI 副驾（可选）",
+          "DeepSeek 预设 / 任意 OpenAI 兼容端点：测试连接、问本班 / 口径（function calling 调用只读工具）、AI 读本班、Badcase 归因；只传事实 JSON、强制只读声明、失败降级本地摘要。"
+        ],
+        [
+          "两份落地案例",
+          "案例 01 制造夜班三岗（基准保留）；案例 02 场站 / 特殊监管区 AI 审核上岗，三套场站标样集（各 300 条，默认阈值可签发）与 PULSE 时序 CSV 模板。"
+        ],
+        [
+          "CSV 换角色模板",
+          "三岗模板 = 内置标样集完整 CSV（含 GUARD 硬规则列 H1–H5 / M1–M5 / L1–L5）；错岗导入自动换角色；行号级报错；PULSE 10 列时序 CSV 导入。"
+        ],
+        [
+          "macOS 原生壳",
+          "WKWebView + cevtuo-shift:// 自定义 scheme、离线内置资源、菜单栏值班灯、本地通知、Keychain、拖放 / Finder 打开 .shift、UTI 与菜单快捷键；macOS 13+ Apple Silicon。"
+        ],
+        [
+          "MCP 只读服务与 CI",
+          "零依赖 stdio MCP（list_roles / golden_summary / evaluate_license / recommend_threshold / guard_rules / verify_archive / replay_kpis）；内核 279 + 签名 24 + 时序 34 + MCP 53 + Web 157 + 性能 18 + 壳自测 8 条断言。"
+        ]
+      ],
+      "links": {
+        "download": "https://shift.cevtuo.com/dist/CEVTUO-SHIFT.dmg",
+        "downloadLabel": "下载 macOS 版 (.dmg) ↓",
+        "github": "",
+        "page": "https://shift.cevtuo.com/#/download",
+        "pageLabel": "打开分发页 ↗",
+        "pageNewTab": true,
+        "extra": [
+          {
+            "href": "https://shift.cevtuo.com/",
+            "label": "打开 Web 应用 ↗"
+          }
+        ]
+      },
+      "href": "/p/shift.html",
+      "note": "macOS 13+（Apple Silicon，ad-hoc 签名需右键打开）· Web PWA 离线可用 · 本页截图为实机画面 · 内置制造夜班与场站 / 特殊监管区两份案例。",
+      "topLinks": [
+        {
+          "href": "https://shift.cevtuo.com/",
+          "label": "打开 Web 应用 ↗"
+        },
+        {
+          "href": "https://shift.cevtuo.com/#/download",
+          "label": "打开分发页 ↗"
+        },
+        {
+          "href": "https://shift.cevtuo.com/dist/CEVTUO-SHIFT.dmg",
+          "label": "下载 macOS 版 (.dmg) ↓",
+          "primary": true
+        }
+      ]
+    },
+    {
       "slug": "manifest",
       "name": "CEVTUO MANIFEST",
       "cn": "具身出海工作台 · 读标 / 推演 / 通关",
