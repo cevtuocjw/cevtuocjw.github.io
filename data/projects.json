@@ -74,8 +74,8 @@
     "pageNewTab": true,
     "extra": [
      {
-      "href": "https://capperr.cevtuo.com/dist/localsend-koplugin-v1.4.8-cevtuo.zip",
-      "label": "下载 LocalSend（三文件夹版）.zip ↓"
+      "href": "https://capperr.cevtuo.com/dist/cevlocalsend-koplugin-v1.4.8-cevtuo.zip",
+      "label": "下载 cevlocalsend（三文件夹版）.zip ↓"
      },
      {
       "href": "https://z.cevtuo.com/paperr",
@@ -94,8 +94,8 @@
      "primary": true
     },
     {
-     "href": "https://capperr.cevtuo.com/dist/localsend-koplugin-v1.4.8-cevtuo.zip",
-     "label": "下载 LocalSend（三文件夹版）↓"
+     "href": "https://capperr.cevtuo.com/dist/cevlocalsend-koplugin-v1.4.8-cevtuo.zip",
+     "label": "下载 cevlocalsend（三文件夹版）↓"
     },
     {
      "href": "https://capperr.cevtuo.com/dist/cevtuo-capperr.koplugin.zip",
@@ -106,7 +106,7 @@
      "label": "GitHub 源码 ↗"
     }
    ],
-   "note": "v1.2.0 · KOReader v2026.07.1 验证 · 112 条离线断言 · 插件 /mnt/us/koreader/plugins/cevtuo-capperr.koplugin/ · 配置 /mnt/us/koreader/settings/cevtuo-capperr.conf.json · 书库文件夹在 /mnt/us 根目录：news1 / magzine1 / oribooks1 · 配套 LocalSend（v1.4.8 cevtuo 版）启动接收服务时弹窗选择保存目录。"
+   "note": "v1.2.0 · KOReader v2026.07.1 验证 · 112 条离线断言 · 插件 /mnt/us/koreader/plugins/cevtuo-capperr.koplugin/ · 配置 /mnt/us/koreader/settings/cevtuo-capperr.conf.json · 书库文件夹在 /mnt/us 根目录：news1 / magzine1 / oribooks1 · 配套 cevlocalsend（v1.4.8 cevtuo 版，改名版）启动接收服务时弹窗选择保存目录。"
   },
   {
    "slug": "trace",
