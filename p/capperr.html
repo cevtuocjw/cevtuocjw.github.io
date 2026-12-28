@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>CEVTUO CAPPERR — CEVTUOGRND APPS</title>
+<meta name="description" content="把 Kindle 上 KOReader 的阅读统计——每本书、每一天、每个小时——自动推送到 z.cevtuo.com 的阅读仪表盘。一次安装，连上 WiFi 就不再需要你动手。"/>
+<link rel="icon" href="/assets/favicon.png"/>
+<meta property="og:title" content="CEVTUO CAPPERR — CEVTUOGRND APPS"/>
+<meta property="og:description" content="把 Kindle 上 KOReader 的阅读统计——每本书、每一天、每个小时——自动推送到 z.cevtuo.com 的阅读仪表盘。一次安装，连上 WiFi 就不再需要你动手。"/>
+<meta property="og:image" content="/assets/shots/capperr-cover.jpg"/>
+<link rel="stylesheet" href="/assets/css/site.css"/>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__in">
+    <nav class="topbar__side topbar__side--left" aria-label="Primary">
+      <a href="/index.html">INDEX</a>
+      <a href="/stats.html">STATS</a>
+    </nav>
+    <a class="wordmark" href="/index.html" aria-label="CEVTUOGRND APPS home"><img src="/assets/favicon.png" alt="" aria-hidden="true"><span>CEVTUOGRND APPS</span></a>
+    <nav class="topbar__side topbar__side--right" aria-label="Elsewhere">
+      <a class="mobile-stats" href="/stats.html">STATS</a>
+      <a href="https://github.com/cevtuocjw" target="_blank" rel="noopener">GITHUB ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="detail">
+  <div class="crumbs"><a href="/index.html">INDEX</a><span>/</span><span>capperr</span></div>
+  <div class="quicklinks" role="group" aria-label="主要链接"><a class="primary" href="https://capperr.cevtuo.com/" target="_blank" rel="noopener">打开插件官网 ↗</a><a class="" href="https://capperr.cevtuo.com/dist/cevtuo-capperr.koplugin.zip" target="_blank" rel="noopener">下载插件 (.zip) ↓</a><a class="" href="https://github.com/cevtuocjw/CEVTUO-CAPPERR" target="_blank" rel="noopener">GitHub 源码 ↗</a></div>
+  <div class="detail__grid">
+    <div class="media">
+      <div class="stage"><img id="stage" src="/assets/shots/capperr-cover.jpg" alt="CEVTUO CAPPERR 界面截图"></div>
+      <div class="thumbs" role="group" aria-label="截图"><button class="thumb" type="button" data-src="/assets/shots/capperr-cover.jpg" aria-current="true" aria-label="查看第 1 张截图"><img src="/assets/shots/capperr-cover.jpg" alt="" loading="lazy"></button><button class="thumb" type="button" data-src="/assets/shots/capperr-features.jpg" aria-current="false" aria-label="查看第 2 张截图"><img src="/assets/shots/capperr-features.jpg" alt="" loading="lazy"></button><button class="thumb" type="button" data-src="/assets/shots/capperr-install.jpg" aria-current="false" aria-label="查看第 3 张截图"><img src="/assets/shots/capperr-install.jpg" alt="" loading="lazy"></button></div>
+    </div>
+    <aside class="info">
+      <img class="p-logo" src="/assets/logos/capperr.png" alt="CEVTUO CAPPERR 标识">
+      <p class="p-cat">READING STATS · KINDLE KOREADER PLUGIN · LUA · 2026-12-28</p>
+      <h1 class="p-title">CEVTUO CAPPERR</h1>
+      <p class="p-cn">Kindle KOReader 阅读统计插件 · 自动同步 z.cevtuo.com</p>
+      <p class="p-tagline">把 Kindle 上 KOReader 的阅读统计——每本书、每一天、每个小时——自动推送到 z.cevtuo.com 的阅读仪表盘。一次安装，连上 WiFi 就不再需要你动手。</p>
+      <div class="p-body"><p>CEVTUO CAPPERR 是一个 KOReader 插件（koreader/plugins/cevtuo-capperr.koplugin）：在 KOReader 进程内直接读取 statistics.sqlite3（只读，只有 SELECT 与 PRAGMA，不改一条阅读记录），把书籍、进度、每日 / 每小时 / 每月阅读时长导出成 JSON，并在连上 WiFi 后自动推送到 z.cevtuo.com。</p><p>联网、启动、合书、休眠前四个钩子静默执行，15 分钟去抖，只有推送成功才推进时间戳；网络没连时绝不主动拉起 WiFi，请求带 20 秒超时。URL 与 token 放在设备上的 koreader/settings/cevtuo-capperr.conf.json，不写进插件源码。</p><p>v1.2.0 新增：每本书的 folder 分类——每次导出都会扫描 /mnt/us/news1、/mnt/us/magzine1、/mnt/us/oribooks1，用 partial MD5 匹配统计库里的书，仪表盘据此把杂志单独列出；支持 HTTPS 直推 https://z.cevtuo.com/api/paperr；支持 deviceId 多设备同步——服务器按设备各存一份快照再合并，旧记录一直在，新设备读的也会并进来。配套 LocalSend 插件新增 Receive folder 三选一（news1 / magzine1 / oribooks1），收到的书自动落进对应文件夹。</p></div>
+      <ul class="p-features"><li><b>完整导出</b><span>用 ljsqlite3 在 KOReader 进程内读 statistics.sqlite3，WAL 模式下也不会读到旧快照；书籍 / 进度 / 每日 / 每小时 / 每月全量导出。</span></li><li><b>WiFi 自动同步</b><span>联网、启动、合书、休眠前四个钩子静默推送；15 分钟去抖；失败不推进时间戳；20 秒超时防卡死界面。</span></li><li><b>三个书库文件夹</b><span>每次导出扫描 news1 / magzine1 / oribooks1，按 partial MD5 匹配 book.md5 标上 folder；杂志在仪表盘「杂志」筛选中单独列出。</span></li><li><b>多设备合并</b><span>配置里写 deviceId（kpw12 / scribe3），服务器按设备各存一份再合并：书目并集、时长 / 页数 / 每日 / 每月累加，旧记录不丢。</span></li><li><b>HTTPS 直连</b><span>支持 https://z.cevtuo.com/api/paperr（LuaSec ssl.https），服务端回执明确区分 committed / unchanged / rejected。</span></li><li><b>只读与隐私</b><span>只有 SELECT 和 PRAGMA；输出 cevtuo-capperr.json 到设备根目录；token 与 URL 存放在设备配置文件中，不进入源码。</span></li></ul>
+      <table class="p-meta">
+        <tr><th>平台</th><td>Kindle / KOReader</td></tr>
+        <tr><th>版本</th><td>1.2.0</td></tr>
+        <tr><th>更新</th><td>2026-12-28</td></tr>
+        <tr><th>状态</th><td>已发布</td></tr>
+      </table>
+      <div class="p-actions">
+      <a class="btn" href="https://capperr.cevtuo.com/dist/cevtuo-capperr.koplugin.zip" target="_blank" rel="noopener">下载插件 (.zip) ↓</a>
+      <a class="ghost" href="https://github.com/cevtuocjw/CEVTUO-CAPPERR" target="_blank" rel="noopener">GITHUB 源码 ↗</a>
+      <a class="ghost" href="https://capperr.cevtuo.com/" target="_blank" rel="noopener">打开插件官网 ↗</a>
+      <a class="ghost" href="https://z.cevtuo.com/paperr" target="_blank" rel="noopener">打开阅读仪表盘 ↗</a>
+      <a class="ghost" href="https://github.com/cevtuocjw/CEVTUO-CAPPERR/releases/latest" target="_blank" rel="noopener">GitHub Releases ↗</a>
+      </div>
+      <p class="note">v1.2.0 · KOReader v2026.07.1 验证 · 112 条离线断言 · 插件文件在 koreader/plugins/cevtuo-capperr.koplugin/ · 配置在 koreader/settings/cevtuo-capperr.conf.json。</p>
+    </aside>
+  </div>
+  <section class="gallery">
+  <h2>SCREENS</h2>
+  <div class="gallery-grid"><figure><img src="/assets/shots/capperr-cover.jpg" alt="CEVTUO CAPPERR 截图 1" loading="lazy"><figcaption>CEVTUO CAPPERR · 01</figcaption></figure><figure><img src="/assets/shots/capperr-features.jpg" alt="CEVTUO CAPPERR 截图 2" loading="lazy"><figcaption>CEVTUO CAPPERR · 02</figcaption></figure><figure><img src="/assets/shots/capperr-install.jpg" alt="CEVTUO CAPPERR 截图 3" loading="lazy"><figcaption>CEVTUO CAPPERR · 03</figcaption></figure></div>
+</section>
+  <section class="next">
+  <a href="/p/trace.html">
+    <span>NEXT PROJECT</span>
+    <b>CEVTUO TRACE</b>
+    <i>单件工艺护照 · 一物一账 · 一码三面 →</i>
+  </a>
+</section>
+</main>
+<footer class="footer">
+  <div>© 2026 CEVTUOGRND APPS</div>
+  <div class="fine">apps.cevtuogrnd.com · 所有软件由 CEVTUO 独立构建</div>
+  <div><a href="/index.html">APPS</a> &nbsp;·&nbsp; <a href="/stats.html">STATS</a> &nbsp;·&nbsp; <a href="/privacy.html">PRIVACY</a></div>
+</footer>
+<script src="/assets/js/project.js" defer></script>
+</body>
+</html>
