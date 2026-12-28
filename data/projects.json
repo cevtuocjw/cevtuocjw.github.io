@@ -17,13 +17,13 @@
    "platform": "Kindle 5.x / KOReader v2026.07.1",
    "status": "released",
    "statusLabel": "已发布",
-   "logo": "assets/logos/capperr.png",
-   "cover": "assets/shots/capperr-cover.jpg",
+   "logo": "assets/logos/capperr-v2.png",
+   "cover": "assets/shots/capperr-cover-v2.jpg",
    "gallery": [
-    "assets/shots/capperr-cover.jpg",
-    "assets/shots/capperr-spec.jpg",
-    "assets/shots/capperr-modules.jpg",
-    "assets/shots/capperr-install.jpg"
+    "assets/shots/capperr-cover-v2.jpg",
+    "assets/shots/capperr-spec-v2.jpg",
+    "assets/shots/capperr-modules-v2.jpg",
+    "assets/shots/capperr-install-v2.jpg"
    ],
    "tagline": "Kindle KOReader 阅读统计插件：进程内只读 statistics.sqlite3，四钩子静默 HTTPS POST 到 z.cevtuo.com/api/paperr；partial-MD5 书库文件夹分类；deviceId 多设备快照合并；112 条离线断言。",
    "body": [
@@ -74,6 +74,10 @@
     "pageNewTab": true,
     "extra": [
      {
+      "href": "https://capperr.cevtuo.com/dist/localsend-koplugin-v1.4.8-cevtuo.zip",
+      "label": "下载 LocalSend（三文件夹版）.zip ↓"
+     },
+     {
       "href": "https://z.cevtuo.com/paperr",
       "label": "打开阅读仪表盘 ↗"
      },
@@ -90,6 +94,10 @@
      "primary": true
     },
     {
+     "href": "https://capperr.cevtuo.com/dist/localsend-koplugin-v1.4.8-cevtuo.zip",
+     "label": "下载 LocalSend（三文件夹版）↓"
+    },
+    {
      "href": "https://capperr.cevtuo.com/dist/cevtuo-capperr.koplugin.zip",
      "label": "下载插件 (.zip) ↓"
     },
@@ -98,7 +106,7 @@
      "label": "GitHub 源码 ↗"
     }
    ],
-   "note": "v1.2.0 · KOReader v2026.07.1 验证 · 112 条离线断言 · 插件 /mnt/us/koreader/plugins/cevtuo-capperr.koplugin/ · 配置 /mnt/us/koreader/settings/cevtuo-capperr.conf.json · 文件放在 /mnt/us 根目录的 news1 / magzine1 / oribooks1。"
+   "note": "v1.2.0 · KOReader v2026.07.1 验证 · 112 条离线断言 · 插件 /mnt/us/koreader/plugins/cevtuo-capperr.koplugin/ · 配置 /mnt/us/koreader/settings/cevtuo-capperr.conf.json · 书库文件夹在 /mnt/us 根目录：news1 / magzine1 / oribooks1 · 配套 LocalSend（v1.4.8 cevtuo 版）启动接收服务时弹窗选择保存目录。"
   },
   {
    "slug": "trace",
