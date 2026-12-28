@@ -4,10 +4,10 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>CEVTUO CAPPERR — CEVTUOGRND APPS</title>
-<meta name="description" content="把 Kindle 上 KOReader 的阅读统计——每本书、每一天、每个小时——自动推送到 z.cevtuo.com 的阅读仪表盘。一次安装，连上 WiFi 就不再需要你动手。"/>
+<meta name="description" content="Kindle KOReader 阅读统计插件：进程内只读 statistics.sqlite3，四钩子静默 HTTPS POST 到 z.cevtuo.com/api/paperr；partial-MD5 书库文件夹分类；deviceId 多设备快照合并；112 条离线断言。"/>
 <link rel="icon" href="/assets/favicon.png"/>
 <meta property="og:title" content="CEVTUO CAPPERR — CEVTUOGRND APPS"/>
-<meta property="og:description" content="把 Kindle 上 KOReader 的阅读统计——每本书、每一天、每个小时——自动推送到 z.cevtuo.com 的阅读仪表盘。一次安装，连上 WiFi 就不再需要你动手。"/>
+<meta property="og:description" content="Kindle KOReader 阅读统计插件：进程内只读 statistics.sqlite3，四钩子静默 HTTPS POST 到 z.cevtuo.com/api/paperr；partial-MD5 书库文件夹分类；deviceId 多设备快照合并；112 条离线断言。"/>
 <meta property="og:image" content="/assets/shots/capperr-cover.jpg"/>
 <link rel="stylesheet" href="/assets/css/site.css"/>
 </head>
@@ -27,22 +27,22 @@
 </header>
 <main class="detail">
   <div class="crumbs"><a href="/index.html">INDEX</a><span>/</span><span>capperr</span></div>
-  <div class="quicklinks" role="group" aria-label="主要链接"><a class="primary" href="https://capperr.cevtuo.com/" target="_blank" rel="noopener">打开插件官网 ↗</a><a class="" href="https://capperr.cevtuo.com/dist/cevtuo-capperr.koplugin.zip" target="_blank" rel="noopener">下载插件 (.zip) ↓</a><a class="" href="https://github.com/cevtuocjw/CEVTUO-CAPPERR" target="_blank" rel="noopener">GitHub 源码 ↗</a></div>
+  <div class="quicklinks" role="group" aria-label="主要链接"><a class="primary" href="https://capperr.cevtuo.com/" target="_blank" rel="noopener">查看技术说明 ↗</a><a class="" href="https://capperr.cevtuo.com/dist/cevtuo-capperr.koplugin.zip" target="_blank" rel="noopener">下载插件 (.zip) ↓</a><a class="" href="https://github.com/cevtuocjw/CEVTUO-CAPPERR" target="_blank" rel="noopener">GitHub 源码 ↗</a></div>
   <div class="detail__grid">
     <div class="media">
       <div class="stage"><img id="stage" src="/assets/shots/capperr-cover.jpg" alt="CEVTUO CAPPERR 界面截图"></div>
-      <div class="thumbs" role="group" aria-label="截图"><button class="thumb" type="button" data-src="/assets/shots/capperr-cover.jpg" aria-current="true" aria-label="查看第 1 张截图"><img src="/assets/shots/capperr-cover.jpg" alt="" loading="lazy"></button><button class="thumb" type="button" data-src="/assets/shots/capperr-features.jpg" aria-current="false" aria-label="查看第 2 张截图"><img src="/assets/shots/capperr-features.jpg" alt="" loading="lazy"></button><button class="thumb" type="button" data-src="/assets/shots/capperr-install.jpg" aria-current="false" aria-label="查看第 3 张截图"><img src="/assets/shots/capperr-install.jpg" alt="" loading="lazy"></button></div>
+      <div class="thumbs" role="group" aria-label="截图"><button class="thumb" type="button" data-src="/assets/shots/capperr-cover.jpg" aria-current="true" aria-label="查看第 1 张截图"><img src="/assets/shots/capperr-cover.jpg" alt="" loading="lazy"></button><button class="thumb" type="button" data-src="/assets/shots/capperr-spec.jpg" aria-current="false" aria-label="查看第 2 张截图"><img src="/assets/shots/capperr-spec.jpg" alt="" loading="lazy"></button><button class="thumb" type="button" data-src="/assets/shots/capperr-modules.jpg" aria-current="false" aria-label="查看第 3 张截图"><img src="/assets/shots/capperr-modules.jpg" alt="" loading="lazy"></button><button class="thumb" type="button" data-src="/assets/shots/capperr-install.jpg" aria-current="false" aria-label="查看第 4 张截图"><img src="/assets/shots/capperr-install.jpg" alt="" loading="lazy"></button></div>
     </div>
     <aside class="info">
       <img class="p-logo" src="/assets/logos/capperr.png" alt="CEVTUO CAPPERR 标识">
-      <p class="p-cat">READING STATS · KINDLE KOREADER PLUGIN · LUA · 2026-12-28</p>
+      <p class="p-cat">READING TELEMETRY · KOREADER PLUGIN · LUAJIT / LUA · 2026-12-28</p>
       <h1 class="p-title">CEVTUO CAPPERR</h1>
-      <p class="p-cn">Kindle KOReader 阅读统计插件 · 自动同步 z.cevtuo.com</p>
-      <p class="p-tagline">把 Kindle 上 KOReader 的阅读统计——每本书、每一天、每个小时——自动推送到 z.cevtuo.com 的阅读仪表盘。一次安装，连上 WiFi 就不再需要你动手。</p>
-      <div class="p-body"><p>CEVTUO CAPPERR 是一个 KOReader 插件（koreader/plugins/cevtuo-capperr.koplugin）：在 KOReader 进程内直接读取 statistics.sqlite3（只读，只有 SELECT 与 PRAGMA，不改一条阅读记录），把书籍、进度、每日 / 每小时 / 每月阅读时长导出成 JSON，并在连上 WiFi 后自动推送到 z.cevtuo.com。</p><p>联网、启动、合书、休眠前四个钩子静默执行，15 分钟去抖，只有推送成功才推进时间戳；网络没连时绝不主动拉起 WiFi，请求带 20 秒超时。URL 与 token 放在设备上的 koreader/settings/cevtuo-capperr.conf.json，不写进插件源码。</p><p>v1.2.0 新增：每本书的 folder 分类——每次导出都会扫描 /mnt/us/news1、/mnt/us/magzine1、/mnt/us/oribooks1，用 partial MD5 匹配统计库里的书，仪表盘据此把杂志单独列出；支持 HTTPS 直推 https://z.cevtuo.com/api/paperr；支持 deviceId 多设备同步——服务器按设备各存一份快照再合并，旧记录一直在，新设备读的也会并进来。配套 LocalSend 插件新增 Receive folder 三选一（news1 / magzine1 / oribooks1），收到的书自动落进对应文件夹。</p></div>
-      <ul class="p-features"><li><b>完整导出</b><span>用 ljsqlite3 在 KOReader 进程内读 statistics.sqlite3，WAL 模式下也不会读到旧快照；书籍 / 进度 / 每日 / 每小时 / 每月全量导出。</span></li><li><b>WiFi 自动同步</b><span>联网、启动、合书、休眠前四个钩子静默推送；15 分钟去抖；失败不推进时间戳；20 秒超时防卡死界面。</span></li><li><b>三个书库文件夹</b><span>每次导出扫描 news1 / magzine1 / oribooks1，按 partial MD5 匹配 book.md5 标上 folder；杂志在仪表盘「杂志」筛选中单独列出。</span></li><li><b>多设备合并</b><span>配置里写 deviceId（kpw12 / scribe3），服务器按设备各存一份再合并：书目并集、时长 / 页数 / 每日 / 每月累加，旧记录不丢。</span></li><li><b>HTTPS 直连</b><span>支持 https://z.cevtuo.com/api/paperr（LuaSec ssl.https），服务端回执明确区分 committed / unchanged / rejected。</span></li><li><b>只读与隐私</b><span>只有 SELECT 和 PRAGMA；输出 cevtuo-capperr.json 到设备根目录；token 与 URL 存放在设备配置文件中，不进入源码。</span></li></ul>
+      <p class="p-cn">Kindle KOReader 阅读统计插件 · 只读 SQLite → HTTPS → 多设备合并</p>
+      <p class="p-tagline">Kindle KOReader 阅读统计插件：进程内只读 statistics.sqlite3，四钩子静默 HTTPS POST 到 z.cevtuo.com/api/paperr；partial-MD5 书库文件夹分类；deviceId 多设备快照合并；112 条离线断言。</p>
+      <div class="p-body"><p>CEVTUO CAPPERR 是一个 KOReader 插件（/mnt/us/koreader/plugins/cevtuo-capperr.koplugin/），只依赖 KOReader 自带的 ljsqlite3、LuaSec 与 ltn12。读取路径：通过 ljsqlite3 的 prepare()/step() 遍历 statistics.sqlite3 的 book 与 page_stat_data 表，列名先经 PRAGMA table_info 探测以兼容旧 schema；进度由 page_stat_data 中 page &gt; 0 且 MAX(start_time) 的最新一行除以 pages 推导；每日 / 每小时 / 每月聚合在 SQL 内完成（localtime），cdata&lt;int64_t&gt; 统一经 tonumber() 转换。输出 schemaVersion 1 JSON：books[]（id / title / authors / pages / totalReadPages / totalReadTime / lastOpen / progressPct / highlights / notes / folder）、daily[]、hourly[]、monthly[]、totals{}、pluginVersion、deviceId、exportedAt。</p><p>推送生命周期：NetworkConnected +3s、KOReader 启动 +12s、文档关闭 +1s、休眠前 +8s 四个钩子；共用 15 分钟（minIntervalMinutes）去抖闸门，仅 HTTP 2xx 写入 cevtuo-capperr.state.json 的 lastPushAt；同步请求 http.TIMEOUT=20s（suspend 路径 8s）；仅在 NetworkMgr:isConnected() 为真时推送，绝不拉起 WiFi。HTTPS 走 LuaSec ssl.https，请求头 Authorization: Bearer &lt;token&gt;；token 与 endpoint 存放于设备配置 /mnt/us/koreader/settings/cevtuo-capperr.conf.json，不进入插件源码。</p><p>文件夹路由与多设备合并：每次导出扫描 /mnt/us/news1、/mnt/us/magzine1、/mnt/us/oribooks1 顶层的 epub/pdf/mobi/azw3/txt/cbz/cbr/fb2，调用 util.partialMD5(file) 与统计库 book.md5 匹配，为每本书写入 folder（缺失目录或哈希失败静默跳过）。服务端按 deviceId（kpw12 / scribe3）分别保存原始字节快照到 data/paperr/devices/&lt;id&gt;.json，再按 partial MD5（缺省 title+authors）合并书目：totalReadTime / totalReadPages / highlights / notes 求和，progressPct 与 pages 取 lastOpen 较新的设备；daily / hourly / monthly 累加为 merged raw-koreader.json 后由转换器生成 data/paperr/index.json。幂等判重使用忽略 exportedAt 的内容哈希：一致返回 200 unchanged 不写盘不发布；变化返回 202 committed。测试：main 51 / legacy 21 / nopagestat 19 / notime 4 / auto 46 = 112 条断言，LuaJIT + 真实 sqlite3 fixture + ljsqlite3 cdata shim。</p></div>
+      <ul class="p-features"><li><b>读取路径（只读）</b><span>ljsqlite3 prepare/step 遍历；PRAGMA 探测旧 schema；WAL 模式下进程内读取不会读到旧快照；仅 SELECT/PRAGMA，零写库。</span></li><li><b>四钩子推送生命周期</b><span>NetworkConnected +3s · 启动 +12s · 关书 +1s · 休眠 +8s；15 分钟去抖；2xx 才推进时间戳；20s 超时 / suspend 8s；不主动拉起 WiFi。</span></li><li><b>partial-MD5 文件夹路由</b><span>每次导出扫描 news1 / magzine1 / oribooks1 顶层文件，util.partialMD5(file) ↔ book.md5 → folder 字段；仪表盘「杂志」按 magzine1 归类。</span></li><li><b>deviceId 多设备合并</b><span>服务端按设备保存快照 data/paperr/devices/&lt;id&gt;.json，再按 md5（缺省 title+authors）合并：时长/页数求和、进度取 lastOpen 较新设备、daily/hourly/monthly 累加。</span></li><li><b>幂等与发布</b><span>忽略 exportedAt 的内容哈希判重：200 unchanged 不写盘不转换不发布；202 committed 保存原始字节后重建 index.json 并发布。</span></li><li><b>传输与凭据</b><span>HTTPS POST https://z.cevtuo.com/api/paperr；Bearer device token 仅可提交导出；配置存设备端；常量时间比较、IP 限流、默认 1 MiB 请求上限。</span></li><li><b>响应语义</b><span>200 unchanged · 202 committed · 400 rejected（schema/空 books）· 401 token 不符 · 413 超过字节上限；设备端弹窗与日志按 status 区分。</span></li><li><b>离线验证</b><span>112 条断言：main 51 / legacy 21 / nopagestat 19 / notime 4 / auto 46；真实 sqlite3 fixture + cdata&lt;int64_t&gt; 保真 shim；cd koreader-plugin/test &amp;&amp; ./test.sh。</span></li></ul>
       <table class="p-meta">
-        <tr><th>平台</th><td>Kindle / KOReader</td></tr>
+        <tr><th>平台</th><td>Kindle 5.x / KOReader v2026.07.1</td></tr>
         <tr><th>版本</th><td>1.2.0</td></tr>
         <tr><th>更新</th><td>2026-12-28</td></tr>
         <tr><th>状态</th><td>已发布</td></tr>
@@ -50,16 +50,16 @@
       <div class="p-actions">
       <a class="btn" href="https://capperr.cevtuo.com/dist/cevtuo-capperr.koplugin.zip" target="_blank" rel="noopener">下载插件 (.zip) ↓</a>
       <a class="ghost" href="https://github.com/cevtuocjw/CEVTUO-CAPPERR" target="_blank" rel="noopener">GITHUB 源码 ↗</a>
-      <a class="ghost" href="https://capperr.cevtuo.com/" target="_blank" rel="noopener">打开插件官网 ↗</a>
+      <a class="ghost" href="https://capperr.cevtuo.com/" target="_blank" rel="noopener">查看技术说明 ↗</a>
       <a class="ghost" href="https://z.cevtuo.com/paperr" target="_blank" rel="noopener">打开阅读仪表盘 ↗</a>
       <a class="ghost" href="https://github.com/cevtuocjw/CEVTUO-CAPPERR/releases/latest" target="_blank" rel="noopener">GitHub Releases ↗</a>
       </div>
-      <p class="note">v1.2.0 · KOReader v2026.07.1 验证 · 112 条离线断言 · 插件文件在 koreader/plugins/cevtuo-capperr.koplugin/ · 配置在 koreader/settings/cevtuo-capperr.conf.json。</p>
+      <p class="note">v1.2.0 · KOReader v2026.07.1 验证 · 112 条离线断言 · 插件 /mnt/us/koreader/plugins/cevtuo-capperr.koplugin/ · 配置 /mnt/us/koreader/settings/cevtuo-capperr.conf.json · 文件放在 /mnt/us 根目录的 news1 / magzine1 / oribooks1。</p>
     </aside>
   </div>
   <section class="gallery">
   <h2>SCREENS</h2>
-  <div class="gallery-grid"><figure><img src="/assets/shots/capperr-cover.jpg" alt="CEVTUO CAPPERR 截图 1" loading="lazy"><figcaption>CEVTUO CAPPERR · 01</figcaption></figure><figure><img src="/assets/shots/capperr-features.jpg" alt="CEVTUO CAPPERR 截图 2" loading="lazy"><figcaption>CEVTUO CAPPERR · 02</figcaption></figure><figure><img src="/assets/shots/capperr-install.jpg" alt="CEVTUO CAPPERR 截图 3" loading="lazy"><figcaption>CEVTUO CAPPERR · 03</figcaption></figure></div>
+  <div class="gallery-grid"><figure><img src="/assets/shots/capperr-cover.jpg" alt="CEVTUO CAPPERR 截图 1" loading="lazy"><figcaption>CEVTUO CAPPERR · 01</figcaption></figure><figure><img src="/assets/shots/capperr-spec.jpg" alt="CEVTUO CAPPERR 截图 2" loading="lazy"><figcaption>CEVTUO CAPPERR · 02</figcaption></figure><figure><img src="/assets/shots/capperr-modules.jpg" alt="CEVTUO CAPPERR 截图 3" loading="lazy"><figcaption>CEVTUO CAPPERR · 03</figcaption></figure><figure><img src="/assets/shots/capperr-install.jpg" alt="CEVTUO CAPPERR 截图 4" loading="lazy"><figcaption>CEVTUO CAPPERR · 04</figcaption></figure></div>
 </section>
   <section class="next">
   <a href="/p/trace.html">
