@@ -31,7 +31,7 @@
     "自动同步触发时机（v1.3.0 共六种）：① NetworkConnected +3s（WiFi 连上后）；② NetworkDisconnecting 0s（WiFi 关闭前，8s 超时趁 socket 未断推一次）；③ KOReader 启动 +12s（补漏：启动时已在线）；④ 文档关闭 +1s；⑤ Suspend 同步（休眠前，8s 超时）；⑥ 工具菜单「导出阅读统计（CEVTUO）」手动立即推送，不受去抖限制。自动触发共享 15 分钟（minIntervalMinutes）去抖闸门；仅 HTTP 2xx 写入 lastPushAt，失败不推进时间、下次重试；仅在 NetworkMgr:isConnected() 为真时执行、绝不拉起 WiFi；http.TIMEOUT 20s（断网前/休眠 8s）。",
     "v1.3.0 新增笔记 → Notion：在 KOReader 选中文字 → 添加笔记（或仅划线）即可，无需额外操作。每天第一次成功同步时，插件扫描 /mnt/us/news1、magzine1、oribooks1 中每本书的 sidecar（<书名>.sdr/metadata.<ext>.lua 的 annotations），取 datetime 晚于上次笔记同步时间的批注，随统计一起 POST（notes[] + notesSince + notesUntil + notesBatch）；当天后续推送不再带笔记（lastNotesPushDate 节流），次日首次同步再把区间补齐。服务端写入 Notion Learn 页面：找到或新建当天顶层 YYYY-MM-DD toggle，在其内新增嵌套 toggle，标题为「YYYY-MM-DD HH:mm 到 YYYY-MM-DD HH:mm KOReader 笔记」，内容为每条批注：加粗划线原文、笔记：…（若有）、灰色斜体《书名》 · 章节 · 第 N 页 · 时间；服务端按 notesBatch 去重，失败不影响统计入库。",
     "文件夹路由与多设备合并：每次导出扫描 news1 / magzine1 / oribooks1 顶层的 epub/pdf/mobi/azw3/txt/cbz/cbr/fb2，util.partialMD5(file) 匹配 book.md5 写入 folder。服务端按 deviceId（kpw12 / scribe3）保存原始快照 data/paperr/devices/<id>.json，再按 md5（缺省 title+authors）合并：时长/页数/划线/笔记求和，progressPct 与 pages 取 lastOpen 较新设备，daily/hourly/monthly 累加。幂等判重忽略 exportedAt 的内容哈希：200 unchanged 不写盘不发布；202 committed 保存原始字节并重建 index.json。测试：main 51 / legacy 21 / nopagestat 19 / notime 4 / auto 46 = 112 条断言。",
-    "配套 cevlocalsend 接收端（基于 kaikozlov/localsend.koplugin v1.4.8，armv7，CEVTUO 定制）：点 Start server 先弹出 `cevlocalsend — Receive into folder` 三选一（news1 / magzine1 / oribooks1），选定后接收进程以 -d 写入该目录；菜单 Receive folder 可预改默认（默认 news1），插件初始化自动创建三个文件夹。下载按钮见上方操作区。"
+    "配套 cevlocalsend 接收端（基于 kaikozlov/localsend.koplugin v1.4.9，armv7，CEVTUO 定制）：点 Start server 先弹出 `cevlocalsend — Receive into folder` 三选一（news1 / magzine1 / oribooks1），选定后接收进程以 -d 写入该目录；菜单 Receive folder 可预改默认（默认 news1），插件初始化自动创建三个文件夹。下载按钮见上方操作区。"
    ],
    "features": [
     [
@@ -63,7 +63,7 @@
      "忽略 exportedAt 的内容哈希判重：200 unchanged / 202 committed / 400 rejected / 401 token 不符 / 413 超限；202 message 附带 Notion 写入结果。"
     ],
     [
-     "配套 cevlocalsend v1.4.8-cevtuo",
+     "配套 cevlocalsend v1.4.9-cevtuo",
      "点 Start server 弹窗选 news1 / magzine1 / oribooks1 三文件夹，选定后 -d 写入；Receive folder 菜单可改默认；下载按钮见操作区。"
     ],
     [
@@ -80,7 +80,7 @@
     "pageNewTab": true,
     "extra": [
      {
-      "href": "https://capperr.cevtuo.com/dist/cevlocalsend-koplugin-v1.4.8-cevtuo.zip",
+      "href": "https://capperr.cevtuo.com/dist/cevlocalsend-koplugin-v1.4.9-cevtuo.zip",
       "label": "下载 cevlocalsend（三文件夹版）.zip ↓"
      },
      {
@@ -100,7 +100,7 @@
      "primary": true
     },
     {
-     "href": "https://capperr.cevtuo.com/dist/cevlocalsend-koplugin-v1.4.8-cevtuo.zip",
+     "href": "https://capperr.cevtuo.com/dist/cevlocalsend-koplugin-v1.4.9-cevtuo.zip",
      "label": "下载 cevlocalsend（三文件夹版）↓"
     },
     {
