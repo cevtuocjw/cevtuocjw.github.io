@@ -10,11 +10,11 @@
   {
    "slug": "f4d",
    "name": "CEVTUO F4D",
-   "cn": "下载影视 · 豆瓣链接/片名 → 在线片源 → Downie 4 整季下载",
-   "category": "MOVIE DOWNLOADER · TUNA SCRIPT · PYTHON 3.9 + DOWNIE 4",
+   "cn": "下载影视 · 片名或链接 → 在线片源 → Downie 4 整季下载",
+   "category": "MOVIE DOWNLOADER · MACOS APP + TUNA SCRIPT · PYTHON 3.9 + DOWNIE 4",
    "date": "2026-12-30",
-   "version": "1.0.0",
-   "platform": "macOS · Tuna · Downie 4 4.13+",
+   "version": "1.0.1",
+   "platform": "macOS 12+ · Downie 4 4.13+",
    "status": "released",
    "statusLabel": "已发布",
    "logo": "assets/logos/f4d.png",
@@ -23,18 +23,17 @@
     "assets/shots/f4d-cover.jpg",
     "assets/shots/f4d-builder.jpg",
     "assets/shots/f4d-cases.jpg",
-    "assets/shots/f4d-faq.jpg",
-    "assets/shots/f4d-cta.jpg"
+    "assets/shots/f4d-demo.jpg"
    ],
-   "tagline": "Cevtuo F4D 是一个 macOS Tuna 脚本：给出豆瓣链接、播放页链接或片名，自动找在线片源、真校验 m3u8 能播，再交给 Downie 4 下载；电视剧整季一次下完。",
+   "tagline": "Cevtuo F4D 是一个 macOS 图形程序（附 Tuna 脚本）：输入片名年份、条目链接、播放页链接或 m3u8 地址，自动找在线片源、真校验能播，再交给 Downie 4 下载；电视剧整季一次下完。",
    "features": [
     [
      "六种输入都认",
-     "豆瓣条目链接 / id: / 播放页链接 / IMDb / TMDB / 片名+年份 / 剪贴板；歧义片名只列候选不下载、不弹窗。"
+     "条目链接 / id: / 播放页链接 / IMDb / TMDB / 片名+年份 / 剪贴板；歧义片名只列候选不下载、不弹窗。"
     ],
     [
-     "国外引擎 + 努努直搜",
-     "先直搜努努影院 /so?q=，再按 google → brave → duckduckgo → bing 顺序找候选（不用百度）；被拦引擎自动冷却跳下一个，DuckDuckGo 稳定可用。"
+     "国外引擎 + 站点直搜",
+     "先直搜目标站点，再按 google → brave → duckduckgo → bing 顺序找候选（不用百度）；被拦引擎自动冷却跳下一个，DuckDuckGo 稳定可用。"
     ],
     [
      "真校验三道关",
@@ -49,8 +48,8 @@
      "≥2 个带集号才算剧集；季号取「第二季 / Season N」；建子目录「剧名 (年份)/」，文件「剧名 S02E01.mp4」。"
     ],
     [
-     "重复下载规避",
-     "提交前比对 History.db 的 URL，优先挑没下过的源；本地已有同名文件直接跳过；--force 强制重下。"
+     "图形界面（全英文黑白）",
+     "任务列表里每条线路都是按钮，一键切源重提交；暂停 / 停止 / 重试；进度与 Downie 对齐（含写入量与速度）；已结束任务默认折叠；可改保存位置；删除单条或清空记录；退出 App 不留后台进程。"
     ],
     [
      "实测",
@@ -58,12 +57,20 @@
     ]
    ],
    "links": {
-    "download": "https://f4d.cevtuo.com/dist/cevtuo-f4d-1.0.zip",
-    "downloadLabel": "下载 Tuna 脚本 (.zip) ↓",
+    "download": "https://f4d.cevtuo.com/dist/CEVTUO-F4D-1.0.app.zip",
+    "downloadLabel": "下载 macOS App (.zip) ↓",
     "page": "https://f4d.cevtuo.com/",
     "pageLabel": "打开分发页 ↗",
     "pageNewTab": true,
     "extra": [
+     {
+      "href": "https://f4d.cevtuo.com/#demo",
+      "label": "看演示视频 (18 s) ↗"
+     },
+     {
+      "href": "https://f4d.cevtuo.com/dist/cevtuo-f4d-1.0.zip",
+      "label": "下载 Tuna 脚本 (.zip) ↓"
+     },
      {
       "href": "https://f4d.cevtuo.com/#cli",
       "label": "命令行速查 ↗"
@@ -78,17 +85,21 @@
      "primary": true
     },
     {
+     "href": "https://f4d.cevtuo.com/dist/CEVTUO-F4D-1.0.app.zip",
+     "label": "下载 macOS App (.zip) ↓"
+    },
+    {
      "href": "https://f4d.cevtuo.com/dist/cevtuo-f4d-1.0.zip",
-     "label": "下载脚本 (.zip) ↓"
+     "label": "下载 Tuna 脚本 (.zip) ↓"
     }
    ],
-   "note": "macOS + Downie 4（实测 4.13.9）+ 系统 /usr/bin/python3（3.9），无 pip 依赖 · Tuna 动作名「下载影视」· 本页截图为分发页实拍。",
+   "note": "macOS 12+（Apple Silicon / Intel）· Downie 4（实测 4.13.9）· 图形程序约 175 KB · Tuna 动作名「下载影视」· 本页截图为实机画面。",
    "body": [
-    "CEVTUO F4D（「下载影视」）是运行在 Tuna 里的一个 Python 脚本：输入豆瓣条目链接、播放页链接、IMDb / TMDB 链接、片名+年份，或直接读剪贴板，先由豆瓣 suggest 与 rexxar 接口确定片名、年份、是否剧集和集数，再搜在线片源。",
-    "找源先直搜努努影院（nnyy.in），再用国外搜索引擎按 google → brave → duckduckgo → bing 找候选，按站点、标题、年份和「在线观看」字样打分，噪声域名剔除。解析侧真解 m3u8：努努 /_gp 接口、苹果 CMS player_aaaa、var now、iframe 与页面字面量地址都认。",
-    "校验不是看链接是否存在：GET Range 拉主清单，取最高 BANDWIDTH 变体，子清单必须有 #EXTINF，再拉第一个 ts 必须 200/206 且非空。通过校验的按分辨率排序，首个做主源，其余 1~2 个做备源；提交给 Downie 4 的是 downie://XUOpenURL 的 m3u8 直链（HLSDirectDownloader）。",
-    "后台独立进程监视 Downie 的 History.db 与 .downiepart：完成弹系统通知，排队不误判，45 秒宽限期无进展自动换下一个备源重提交；同 URL 已下载过会弹确认框卡队列，所以提交前比对历史并优先挑没下过的源，本地已有同名文件直接跳过。电视剧整季一次下完，命名「剧名 S02E01.mp4」，保存在子目录「剧名 (年份)/」。",
-    "实测（2026-12-30）：《米诺陶》(2026) 1080p 完整下载落盘 1,372,020,893 字节，job 状态全部完成（1/1）；《甜豌豆》第二季 dry-run 6/6 集校验可播；IMDb tt0133093 → 黑客帝国 (1999) 720p。分发页 https://f4d.cevtuo.com/（纯黑白，含片名 → 文件名现场演示与命令行速查）。"
+    "CEVTUO F4D（「下载影视」）提供 macOS 图形程序与 Tuna 脚本两种用法：输入条目链接、播放页链接、IMDb / TMDB 链接、m3u8 地址、片名+年份，或直接读剪贴板，先确定片名、年份、是否剧集和集数，再搜在线片源。",
+    "找源先直搜目标站点，再用国外搜索引擎按 google → brave → duckduckgo → bing 找候选，按站点、标题、年份和「在线观看」字样打分，噪声域名剔除。解析侧真解 m3u8：站点接口、苹果 CMS player_aaaa、var now、iframe 与页面字面量地址都认。",
+    "校验不是看链接是否存在：GET Range 拉主清单，取最高 BANDWIDTH 变体，子清单必须有 #EXTINF，再拉第一个 ts 必须 200/206 且非空。通过校验的按分辨率排序，首个做主源，其余做备源；提交给 Downie 4 的是 downie://XUOpenURL 的 m3u8 直链（HLSDirectDownloader）。",
+    "图形程序由本地后端跟踪 Downie 的 .downiepart 与成片文件：进度百分比、已写大小、速度与 Downie 对齐；每条线路都是按钮，点一下就切源重提交；支持暂停、停止、重试、已结束折叠、删除单条或清空记录、修改保存位置；遇到人机校验页面可一键交给 Downie 4 直接嗅探；退出 App 后端随之退出，不留后台进程。",
+    "实测（2026-12-30）：《米诺陶》(2026) 1080p 完整下载落盘 1,372,020,893 字节，job 状态全部完成（1/1）；《甜豌豆》第二季 dry-run 6/6 集校验可播；IMDb tt0133093 → 黑客帝国 (1999) 720p。分发页 https://f4d.cevtuo.com/（纯黑白，含 18 秒演示视频与命令行速查）。"
    ]
   },
   {
