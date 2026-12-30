@@ -386,7 +386,7 @@ def stats_page() -> str:
         for k, v in m["months"]
     )
     rows = "".join(
-        f'<tr><td>{e(name)}</td><td>{e(lang)}</td><td>{stars}</td><td>{e(rel)}</td><td>{e(upd)}</td>'
+        f'<tr><td>{e(name)}</td><td>{e(lang)}</td><td>{e(rel)}</td><td>{e(upd)}</td>'
         f'<td><span class="pill{" pill--live" if rel != "—" else ""}">{"released" if rel != "—" else "source"}</span></td></tr>'
         for name, lang, stars, rel, upd in REPOS
     )
@@ -443,7 +443,7 @@ def stats_page() -> str:
     <div class="panel-head"><h2>REPOSITORIES</h2><span>{len(REPOS)} REPOS · {n_private} PRIVATE · 近 12 个月有推送</span></div>
     <div class="table-wrap">
       <table class="repo-table">
-        <thead><tr><th>REPOSITORY</th><th>STACK</th><th>STARS</th><th>RELEASE</th><th>UPDATED</th><th>STATUS</th></tr></thead>
+        <thead><tr><th>REPOSITORY</th><th>STACK</th><th>RELEASE</th><th>UPDATED</th><th>STATUS</th></tr></thead>
         <tbody id="repoRows">{rows}</tbody>
       </table>
     </div>
