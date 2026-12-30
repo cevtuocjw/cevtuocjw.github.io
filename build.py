@@ -416,8 +416,6 @@ def stats_page() -> str:
 {topbar("stats")}
 <main class="stats">
   <h1>DASHBOARD</h1>
-  <p class="lede">GitHub 贡献热力图与项目看板。数据截至 {CONTRIB_LAST}，统计口径为 cevtuocjw 账号。
-    <span class="sync" id="syncStamp" data-ts="{e(fetched_ts)}">自动同步于 {e(FETCHED_AT_BJ)}（北京时间 · 每小时）</span></p>
 
   <div class="metric-grid">
     <div class="metric"><b>{m['total']:,}</b><span>CONTRIBUTIONS · 过去一年</span></div>
