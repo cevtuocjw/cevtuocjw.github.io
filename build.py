@@ -17,8 +17,9 @@ SITE = DATA["site"]
 # Repos and contribution data are refreshed by fetch_stats.py (live GitHub API).
 # Do NOT hardcode dates or repo metadata here — that is what made stats.html freeze.
 REPO_DATA = json.loads((ROOT / "data/repos.json").read_text(encoding="utf-8"))
+# Private repos stay in the table like any other; their names are NOT decorated with "private".
 REPOS = [
-    (r["name"] + (" · private" if r.get("private") else ""), r["lang"], r["stars"], r["release"], r["updated"])
+    (r["name"], r["lang"], r["stars"], r["release"], r["updated"])
     for r in REPO_DATA
 ]
 REPO_PAGE_SIZE = 8
@@ -440,7 +441,7 @@ def stats_page() -> str:
   </section>
 
   <section class="panel">
-    <div class="panel-head"><h2>REPOSITORIES</h2><span>{len(REPOS)} REPOS · {n_private} PRIVATE · 近 12 个月有推送</span></div>
+    <div class="panel-head"><h2>REPOSITORIES</h2><span>{len(REPOS)} REPOS · 近 12 个月有推送</span></div>
     <div class="table-wrap">
       <table class="repo-table">
         <thead><tr><th>REPOSITORY</th><th>STACK</th><th>RELEASE</th><th>UPDATED</th><th>STATUS</th></tr></thead>
