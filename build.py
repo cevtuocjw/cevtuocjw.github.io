@@ -468,7 +468,7 @@ def stats_page() -> str:
   </div>
 
   <section class="panel">
-    <div class="panel-head"><h2>CONTRIBUTION GRAPH</h2><span>{CONTRIB_FIRST} → {CONTRIB_LAST} · 最高单日 {m['best_day'][1]} 次（{m['best_day'][0]}）· 色阶按活跃日四分位</span></div>
+    <div class="panel-head"><h2>CONTRIBUTION GRAPH</h2><span>{CONTRIB_FIRST} → {CONTRIB_LAST} · 最高单日 {m['best_day'][1]} 次（{m['best_day'][0]}）</span></div>
     {heatmap()}
   </section>
 
