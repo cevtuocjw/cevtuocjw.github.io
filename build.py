@@ -14,19 +14,18 @@ CONTRIB = json.loads((ROOT / "data/contributions.json").read_text(encoding="utf-
 PROJECTS = sorted(DATA["projects"], key=lambda p: p["date"], reverse=True)
 SITE = DATA["site"]
 
-RELEASE_DOWNLOADS = 98  # GitHub release assets, checked 2026-11-23
+# Repos and contribution data are refreshed by fetch_stats.py (live GitHub API).
+# Do NOT hardcode dates or repo metadata here — that is what made stats.html freeze.
 REPOS = [
-    ("CEVTUO-CWC", "Python", 0, "v0.1.0", "2026-11-30"),
-    ("cevtuo-causa", "TypeScript", 0, "v0.5.1", "2026-11-19"),
-    ("CEVTUO-Z", "TypeScript", 1, "v2026.10.08", "2026-11-12"),
-    ("CEVTUO-RWP", "Python", 1, "v1.8", "2026-10-26"),
-    ("blendergate", "Python", 0, "v1.1.0", "2026-11-02"),
-    ("CEVTUO-C4EMEM", "—", 0, "v0.2.4", "2026-10-16"),
-    ("syncmusic", "HTML", 0, "—", "2026-11-09"),
-    ("music-sync · private", "Python", 0, "—", "2026-11-09"),
-    ("alterego · private", "TypeScript", 0, "—", "2026-11-20"),
-    ("cevtuo-health · private", "Kotlin", 0, "—", "2026-09-28"),
+    (r["name"], r["lang"], r["stars"], r["release"], r["updated"])
+    for r in json.loads((ROOT / "data/repos.json").read_text(encoding="utf-8"))
 ]
+
+def _contrib_days() -> list[dict]:
+    return [d for w in CONTRIB["weeks"] for d in w["contributionDays"]]
+
+CONTRIB_FIRST = _contrib_days()[0]["date"]
+CONTRIB_LAST = _contrib_days()[-1]["date"]
 
 STATUS_LABEL = {
     "released": "已发布",
@@ -282,9 +281,12 @@ def metrics() -> dict:
     for c in counts:
         cur = cur + 1 if c > 0 else 0
         longest = max(longest, cur)
-    # current streak: walk backwards from last day
+    # current streak: walk backwards from last day; today with 0 so far doesn't break a streak
+    rev = list(reversed(counts))
+    if days and days[-1] == dt.date.today() and rev and rev[0] == 0:
+        rev = rev[1:]
     streak = 0
-    for c in reversed(counts):
+    for c in rev:
         if c > 0:
             streak += 1
         else:
@@ -334,7 +336,7 @@ def stats_page() -> str:
 {topbar("stats")}
 <main class="stats">
   <h1>DASHBOARD</h1>
-  <p class="lede">GitHub 贡献热力图与项目看板。数据截至 2026-11-23，统计口径为 cevtuocjw 账号。</p>
+  <p class="lede">GitHub 贡献热力图与项目看板。数据截至 {CONTRIB_LAST}，统计口径为 cevtuocjw 账号。</p>
 
   <div class="metric-grid">
     <div class="metric"><b>{m['total']:,}</b><span>CONTRIBUTIONS · 过去一年</span></div>
@@ -344,7 +346,7 @@ def stats_page() -> str:
   </div>
 
   <section class="panel">
-    <div class="panel-head"><h2>CONTRIBUTION GRAPH</h2><span>2025-11-23 → 2026-11-23 · 最高单日 {m['best_day'][1]} 次（{m['best_day'][0]}）</span></div>
+    <div class="panel-head"><h2>CONTRIBUTION GRAPH</h2><span>{CONTRIB_FIRST} → {CONTRIB_LAST} · 最高单日 {m['best_day'][1]} 次（{m['best_day'][0]}）</span></div>
     {heatmap()}
   </section>
 
