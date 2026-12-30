@@ -15,6 +15,8 @@ OWNER, REPO, BRANCH = "cevtuocjw", "cevtuocjw.github.io", "main"
 API = f"https://api.github.com/repos/{OWNER}/{REPO}"
 DEPLOY_FILES = [
     "stats.html",
+    "index.html",
+    "data/projects.json",
     "build.py",
     "fetch_stats.py",
     "deploy.py",
@@ -72,8 +74,10 @@ def sync_once(dry: bool) -> bool:
     _, tree = api("GET", f"/git/trees/{base_tree}?recursive=1")
     remote = {x["path"]: x["sha"] for x in tree.get("tree", []) if x.get("type") == "blob"}
 
+    # p/*.html are generated project pages; include any that differ (e.g. new GitHub link).
+    files = list(DEPLOY_FILES) + [str(x.relative_to(ROOT)) for x in sorted((ROOT / "p").glob("*.html"))]
     changed = []
-    for rel in DEPLOY_FILES:
+    for rel in files:
         f = ROOT / rel
         if not f.exists():
             print(f"[skip] {rel} (missing locally)")
