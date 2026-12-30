@@ -379,6 +379,42 @@ STATS_JS = """
 """.replace("__PAGE__", str(REPO_PAGE_SIZE))
 
 
+STATUS_ACTIVE_DAYS = 30
+
+
+def _repo_status(r: dict, today: dt.date) -> tuple[str, str]:
+    """STATUS is derived from two GitHub facts, nothing hand-assigned:
+    released = has a GitHub Release (latestRelease tag);
+    active   = no release, pushed within STATUS_ACTIVE_DAYS;
+    idle     = no release, last push older than STATUS_ACTIVE_DAYS."""
+    if r.get("release") and r["release"] != "—":
+        return "released", f"有 GitHub Release（{r['release']}）"
+    try:
+        d = dt.date.fromisoformat(r.get("updated", ""))
+    except ValueError:
+        return "idle", "无 Release，且没有推送记录"
+    days = (today - d).days
+    if days <= STATUS_ACTIVE_DAYS:
+        return "active", f"无 Release；{days} 天内有推送"
+    return "idle", f"无 Release；已 {days} 天未推送"
+
+
+def _status_cell(r: dict, today: dt.date) -> str:
+    st, why = _repo_status(r, today)
+    cls = {"released": " pill--live", "active": "", "idle": " pill--idle"}[st]
+    return f'<span class="pill{cls}" title="{e(why)}">{st}</span>'
+
+
+def _stack_cell(r: dict) -> str:
+    langs = [l for l in (r.get("langs") or []) if l.get("name")]
+    if not langs:
+        lang = r.get("lang") or "—"
+        return e(lang)
+    text = " · ".join(l["name"] for l in langs)
+    tip = " · ".join(f"{l['name']} {l['pct']:g}%" for l in langs)
+    return f'<span title="{e(tip)}">{e(text)}</span>'
+
+
 def stats_page() -> str:
     m = metrics()
     maxm = max(v for _, v in m["months"]) or 1
@@ -386,14 +422,20 @@ def stats_page() -> str:
         f'<div class="bar" title="{k} · {v} 次"><i style="height:{max(2, round(v/maxm*150))}px"></i><span>{k[5:]}月</span><b>{v}</b></div>'
         for k, v in m["months"]
     )
+    today = dt.date.today()
     rows = "".join(
-        f'<tr><td>{e(name)}</td><td>{e(lang)}</td><td>{e(rel)}</td><td>{e(upd)}</td>'
-        f'<td><span class="pill{" pill--live" if rel != "—" else ""}">{"released" if rel != "—" else "source"}</span></td></tr>'
-        for name, lang, stars, rel, upd in REPOS
+        f'<tr><td>{e(r["name"])}</td><td>{_stack_cell(r)}</td><td>{e(r["release"])}</td>'
+        f'<td>{e(r["updated"])}</td><td>{_status_cell(r, today)}</td></tr>'
+        for r in REPO_DATA
     )
+    # STACK MIX counts every language a repo contains (GitHub languages breakdown), not just the primary one.
     lang_counts: dict[str, int] = {}
     for r in REPO_DATA:
-        lang_counts[r["lang"]] = lang_counts.get(r["lang"], 0) + 1
+        names = [l["name"] for l in (r.get("langs") or []) if l.get("name")]
+        if not names and r.get("lang") not in (None, "—"):
+            names = [r["lang"]]
+        for nm in names:
+            lang_counts[nm] = lang_counts.get(nm, 0) + 1
     stack_max = max(lang_counts.values()) if lang_counts else 1
     stacks = "".join(
         f'<div class="stack"><span class="stack__name">{e(lang)}</span>'
@@ -436,7 +478,7 @@ def stats_page() -> str:
   </section>
 
   <section class="panel">
-    <div class="panel-head"><h2>STACK MIX</h2><span>{len(REPO_DATA)} REPOS · {len(lang_counts)} LANGUAGES</span></div>
+    <div class="panel-head"><h2>STACK MIX</h2><span>{len(REPO_DATA)} REPOS · {len(lang_counts)} LANGUAGES · 按仓库包含的全部语言统计</span></div>
     <div class="stacks">{stacks}</div>
   </section>
 
@@ -448,6 +490,7 @@ def stats_page() -> str:
         <tbody id="repoRows">{rows}</tbody>
       </table>
     </div>
+    <p class="repo-legend">STATUS 口径：RELEASED = 有 GitHub Release ｜ ACTIVE = 无 Release 且 30 天内有推送 ｜ IDLE = 无 Release 且超过 30 天未推送。STACK 列出仓库包含的全部语言（悬停看占比）。</p>
     <div class="pager" id="repoPager">
       <span class="pager__info" id="pagerInfo"></span>
       <div class="pager__btns">

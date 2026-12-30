@@ -108,7 +108,7 @@ def fetch_repos(today: dt.date) -> list[dict]:
     repositories(first: 100, ownerAffiliations: [OWNER], isFork: false, isArchived: false{after},
                  orderBy: {{field: PUSHED_AT, direction: DESC}}) {{
       pageInfo {{ hasNextPage endCursor }}
-      nodes {{ name isPrivate primaryLanguage {{ name }} stargazerCount pushedAt latestRelease {{ tagName }} }}
+      nodes {{ name isPrivate primaryLanguage {{ name }} languages(first: 10) {{ totalSize edges {{ size node {{ name }} }} }} stargazerCount pushedAt latestRelease {{ tagName }} }}
     }}
   }}
 }}'''
@@ -125,10 +125,15 @@ def fetch_repos(today: dt.date) -> list[dict]:
         pushed = (n.get("pushedAt") or "")[:10]
         if not pushed or dt.date.fromisoformat(pushed) < cutoff:
             continue
+        edges = ((n.get("languages") or {}).get("edges")) or []
+        raw = sorted(((ed["node"]["name"], ed.get("size") or 0) for ed in edges), key=lambda x: -x[1])
+        total = sum(sz for _, sz in raw) or 1
+        langs = [{"name": nm, "pct": round(sz * 100 / total, 1)} for nm, sz in raw if sz > 0]
         repos.append({
-            "name": name,               # build.py appends " · private" for private repos
+            "name": name,
             "repo": name,
-            "lang": (n.get("primaryLanguage") or {}).get("name") or "—",
+            "lang": (n.get("primaryLanguage") or {}).get("name") or (langs[0]["name"] if langs else "—"),
+            "langs": langs,
             "stars": n.get("stargazerCount") or 0,
             "release": (n.get("latestRelease") or {}).get("tagName") or "—",
             "updated": pushed,
