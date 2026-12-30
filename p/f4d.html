@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>CEVTUO F4D — CEVTUOGRND APPS</title>
+<meta name="description" content="Cevtuo F4D 是一个 macOS Tuna 脚本：给出豆瓣链接、播放页链接或片名，自动找在线片源、真校验 m3u8 能播，再交给 Downie 4 下载；电视剧整季一次下完。"/>
+<link rel="icon" href="/assets/favicon.png"/>
+<meta property="og:title" content="CEVTUO F4D — CEVTUOGRND APPS"/>
+<meta property="og:description" content="Cevtuo F4D 是一个 macOS Tuna 脚本：给出豆瓣链接、播放页链接或片名，自动找在线片源、真校验 m3u8 能播，再交给 Downie 4 下载；电视剧整季一次下完。"/>
+<meta property="og:image" content="/assets/shots/f4d-cover.jpg"/>
+<link rel="stylesheet" href="/assets/css/site.css"/>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__in">
+    <nav class="topbar__side topbar__side--left" aria-label="Primary">
+      <a href="/index.html">INDEX</a>
+      <a href="/stats.html">STATS</a>
+    </nav>
+    <a class="wordmark" href="/index.html" aria-label="CEVTUOGRND APPS home"><img src="/assets/favicon.png" alt="" aria-hidden="true"><span>CEVTUOGRND APPS</span></a>
+    <nav class="topbar__side topbar__side--right" aria-label="Elsewhere">
+      <a class="mobile-stats" href="/stats.html">STATS</a>
+      <a href="https://github.com/cevtuocjw" target="_blank" rel="noopener">GITHUB ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="detail">
+  <div class="crumbs"><a href="/index.html">INDEX</a><span>/</span><span>f4d</span></div>
+  <div class="quicklinks" role="group" aria-label="主要链接"><a class="primary" href="https://f4d.cevtuo.com/" target="_blank" rel="noopener">打开分发页 ↗</a><a class="" href="https://f4d.cevtuo.com/dist/cevtuo-f4d-1.0.zip" target="_blank" rel="noopener">下载脚本 (.zip) ↓</a></div>
+  <div class="detail__grid">
+    <div class="media">
+      <div class="stage"><img id="stage" src="/assets/shots/f4d-cover.jpg" alt="CEVTUO F4D 界面截图"></div>
+      <div class="thumbs" role="group" aria-label="截图"><button class="thumb" type="button" data-src="/assets/shots/f4d-cover.jpg" aria-current="true" aria-label="查看第 1 张截图"><img src="/assets/shots/f4d-cover.jpg" alt="" loading="lazy"></button><button class="thumb" type="button" data-src="/assets/shots/f4d-builder.jpg" aria-current="false" aria-label="查看第 2 张截图"><img src="/assets/shots/f4d-builder.jpg" alt="" loading="lazy"></button><button class="thumb" type="button" data-src="/assets/shots/f4d-cases.jpg" aria-current="false" aria-label="查看第 3 张截图"><img src="/assets/shots/f4d-cases.jpg" alt="" loading="lazy"></button><button class="thumb" type="button" data-src="/assets/shots/f4d-faq.jpg" aria-current="false" aria-label="查看第 4 张截图"><img src="/assets/shots/f4d-faq.jpg" alt="" loading="lazy"></button><button class="thumb" type="button" data-src="/assets/shots/f4d-cta.jpg" aria-current="false" aria-label="查看第 5 张截图"><img src="/assets/shots/f4d-cta.jpg" alt="" loading="lazy"></button></div>
+    </div>
+    <aside class="info">
+      <img class="p-logo" src="/assets/logos/f4d.png" alt="CEVTUO F4D 标识">
+      <p class="p-cat">MOVIE DOWNLOADER · TUNA SCRIPT · PYTHON 3.9 + DOWNIE 4 · 2026-12-30</p>
+      <h1 class="p-title">CEVTUO F4D</h1>
+      <p class="p-cn">下载影视 · 豆瓣链接/片名 → 在线片源 → Downie 4 整季下载</p>
+      <p class="p-tagline">Cevtuo F4D 是一个 macOS Tuna 脚本：给出豆瓣链接、播放页链接或片名，自动找在线片源、真校验 m3u8 能播，再交给 Downie 4 下载；电视剧整季一次下完。</p>
+      <div class="p-body"><p>CEVTUO F4D（「下载影视」）是运行在 Tuna 里的一个 Python 脚本：输入豆瓣条目链接、播放页链接、IMDb / TMDB 链接、片名+年份，或直接读剪贴板，先由豆瓣 suggest 与 rexxar 接口确定片名、年份、是否剧集和集数，再搜在线片源。</p><p>找源先直搜努努影院（nnyy.in），再用国外搜索引擎按 google → brave → duckduckgo → bing 找候选，按站点、标题、年份和「在线观看」字样打分，噪声域名剔除。解析侧真解 m3u8：努努 /_gp 接口、苹果 CMS player_aaaa、var now、iframe 与页面字面量地址都认。</p><p>校验不是看链接是否存在：GET Range 拉主清单，取最高 BANDWIDTH 变体，子清单必须有 #EXTINF，再拉第一个 ts 必须 200/206 且非空。通过校验的按分辨率排序，首个做主源，其余 1~2 个做备源；提交给 Downie 4 的是 downie://XUOpenURL 的 m3u8 直链（HLSDirectDownloader）。</p><p>后台独立进程监视 Downie 的 History.db 与 .downiepart：完成弹系统通知，排队不误判，45 秒宽限期无进展自动换下一个备源重提交；同 URL 已下载过会弹确认框卡队列，所以提交前比对历史并优先挑没下过的源，本地已有同名文件直接跳过。电视剧整季一次下完，命名「剧名 S02E01.mp4」，保存在子目录「剧名 (年份)/」。</p><p>实测（2026-12-30）：《米诺陶》(2026) 1080p 完整下载落盘 1,372,020,893 字节，job 状态全部完成（1/1）；《甜豌豆》第二季 dry-run 6/6 集校验可播；IMDb tt0133093 → 黑客帝国 (1999) 720p。分发页 https://f4d.cevtuo.com/（纯黑白，含片名 → 文件名现场演示与命令行速查）。</p></div>
+      <ul class="p-features"><li><b>六种输入都认</b><span>豆瓣条目链接 / id: / 播放页链接 / IMDb / TMDB / 片名+年份 / 剪贴板；歧义片名只列候选不下载、不弹窗。</span></li><li><b>国外引擎 + 努努直搜</b><span>先直搜努努影院 /so?q=，再按 google → brave → duckduckgo → bing 顺序找候选（不用百度）；被拦引擎自动冷却跳下一个，DuckDuckGo 稳定可用。</span></li><li><b>真校验三道关</b><span>GET Range 拉主清单 → 取最高 BANDWIDTH 变体 → 子清单必须有 #EXTINF → 首片 ts 200/206 且非空；通过的按分辨率排序，首个主源、其余备源。</span></li><li><b>失败自动换源</b><span>Downie 并发 3；空槽位 + 45 秒宽限仍无 .downiepart / 完成记录 → 判源失败换下一个备源重提交；Downie 被杀 25 秒内自动拉起续上。</span></li><li><b>整季一次下完</b><span>≥2 个带集号才算剧集；季号取「第二季 / Season N」；建子目录「剧名 (年份)/」，文件「剧名 S02E01.mp4」。</span></li><li><b>重复下载规避</b><span>提交前比对 History.db 的 URL，优先挑没下过的源；本地已有同名文件直接跳过；--force 强制重下。</span></li><li><b>实测</b><span>米诺陶 (2026) 1080p 完成落盘 1,372,020,893 字节（3 条 1080p 线路校验通过，约 23 分钟）；甜豌豆 第二季 dry-run 6/6 集校验可播；黑客帝国 (1999) 720p。</span></li></ul>
+      <table class="p-meta">
+        <tr><th>平台</th><td>macOS · Tuna · Downie 4 4.13+</td></tr>
+        <tr><th>版本</th><td>1.0.0</td></tr>
+        <tr><th>更新</th><td>2026-12-30</td></tr>
+        <tr><th>状态</th><td>已发布</td></tr>
+      </table>
+      <div class="p-actions">
+      <a class="btn" href="https://f4d.cevtuo.com/dist/cevtuo-f4d-1.0.zip" target="_blank" rel="noopener">下载 Tuna 脚本 (.zip) ↓</a>
+      <a class="ghost" href="https://f4d.cevtuo.com/" target="_blank" rel="noopener">打开分发页 ↗</a>
+      <a class="ghost" href="https://f4d.cevtuo.com/#cli" target="_blank" rel="noopener">命令行速查 ↗</a>
+      </div>
+      <p class="note">macOS + Downie 4（实测 4.13.9）+ 系统 /usr/bin/python3（3.9），无 pip 依赖 · Tuna 动作名「下载影视」· 本页截图为分发页实拍。</p>
+    </aside>
+  </div>
+  <section class="gallery">
+  <h2>SCREENS</h2>
+  <div class="gallery-grid"><figure><img src="/assets/shots/f4d-cover.jpg" alt="CEVTUO F4D 截图 1" loading="lazy"><figcaption>CEVTUO F4D · 01</figcaption></figure><figure><img src="/assets/shots/f4d-builder.jpg" alt="CEVTUO F4D 截图 2" loading="lazy"><figcaption>CEVTUO F4D · 02</figcaption></figure><figure><img src="/assets/shots/f4d-cases.jpg" alt="CEVTUO F4D 截图 3" loading="lazy"><figcaption>CEVTUO F4D · 03</figcaption></figure><figure><img src="/assets/shots/f4d-faq.jpg" alt="CEVTUO F4D 截图 4" loading="lazy"><figcaption>CEVTUO F4D · 04</figcaption></figure><figure><img src="/assets/shots/f4d-cta.jpg" alt="CEVTUO F4D 截图 5" loading="lazy"><figcaption>CEVTUO F4D · 05</figcaption></figure></div>
+</section>
+  <section class="next">
+  <a href="/p/capperr.html">
+    <span>NEXT PROJECT</span>
+    <b>CEVTUO CAPPERR</b>
+    <i>Kindle KOReader 阅读统计插件 · 只读 SQLite → HTTPS → 多设备合并 →</i>
+  </a>
+</section>
+</main>
+<footer class="footer">
+  <div>© 2026 CEVTUOGRND APPS</div>
+  <div class="fine">apps.cevtuogrnd.com · 所有软件由 CEVTUO 独立构建</div>
+  <div><a href="/index.html">APPS</a> &nbsp;·&nbsp; <a href="/stats.html">STATS</a> &nbsp;·&nbsp; <a href="/privacy.html">PRIVACY</a></div>
+</footer>
+<script src="/assets/js/project.js" defer></script>
+</body>
+</html>
