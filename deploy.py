@@ -18,6 +18,7 @@ DEPLOY_FILES = [
     "build.py",
     "fetch_stats.py",
     "deploy.py",
+    "assets/css/site.css",
     "data/contributions.json",
     "data/repos.json",
 ]

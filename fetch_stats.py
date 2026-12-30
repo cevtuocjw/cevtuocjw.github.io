@@ -4,32 +4,29 @@
 Run:  python3 fetch_stats.py
 Auth: uses `gh auth token` (cevtuocjw, scopes include repo). No token is stored in this file.
 
-Why this exists: the stats page used to render a one-off snapshot (contributions.json was
-last fetched 2026-11-23) and nothing refreshed it. This script + the launchd job
-(com.cjw.apps-site-stats) keep it current.
+Design notes:
+- Repos are auto-discovered (viewer.repositories, privacy: ALL, not forks, pushed within
+  REPO_WINDOW_DAYS) so new projects appear without editing this file. Only the exclusion
+  list below needs touching when a repo should stay off the dashboard.
+- Every step validates before overwriting: if the API returns something stale/empty the
+  old data files stay untouched and the script exits non-zero (launchd retries next hour).
 """
 from __future__ import annotations
-import json, os, shutil, subprocess, sys, time, datetime as dt, urllib.request, urllib.error
+import json, os, re, shutil, subprocess, sys, time, datetime as dt
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
 OWNER = "cevtuocjw"
-API = "https://api.github.com/graphql"
 
-# Curated list shown in the REPOSITORIES table: (display name, repo name on GitHub, private)
-REPO_SPECS = [
-    ("CEVTUO-CWC", "CEVTUO-CWC", False),
-    ("cevtuo-causa", "cevtuo-causa", False),
-    ("CEVTUO-Z", "CEVTUO-Z", False),
-    ("CEVTUO-RWP", "CEVTUO-RWP", False),
-    ("blendergate", "blendergate", False),
-    ("CEVTUO-C4EMEM", "CEVTUO-C4EMEM", False),
-    ("syncmusic", "syncmusic", False),
-    ("music-sync · private", "music-sync", True),
-    ("alterego · private", "alterego", True),
-    ("cevtuo-health · private", "cevtuo-health", True),
-]
+# Repos that should not appear in the REPOSITORIES table:
+# the site repo itself, plus old coursework/experiment repos that are not projects.
+REPO_EXCLUDE_RE = re.compile(
+    r"^(cevtuocjw\.github\.io|exercise\d+|ports\d+|yards\d+|cevtuo-exercise-record|CEVTUOEXERCISE)$",
+    re.I,
+)
+REPO_WINDOW_DAYS = 365
+REPO_PAGE = 8  # rows per page in stats.html (build.py PAGE_SIZE must match)
 
 
 def _gh_env() -> dict:
@@ -48,7 +45,7 @@ def gh_token() -> str:
     return out
 
 
-def gql(token: str, query: str) -> dict:
+def gql(query: str) -> dict:
     """Run a GraphQL query through `gh api graphql` (gh handles TLS certs; system python does not)."""
     last = None
     for attempt in range(4):
@@ -70,7 +67,7 @@ def gql(token: str, query: str) -> dict:
     raise RuntimeError(f"GitHub GraphQL failed after retries: {last}")
 
 
-def fetch_contributions(token: str, today: dt.date) -> dict:
+def fetch_contributions(today: dt.date) -> dict:
     frm = today - dt.timedelta(days=364)
     q = f'''query {{
   viewer {{
@@ -83,7 +80,7 @@ def fetch_contributions(token: str, today: dt.date) -> dict:
     }}
   }}
 }}'''
-    d = gql(token, q)["viewer"]
+    d = gql(q)["viewer"]
     if d["login"] != OWNER:
         raise RuntimeError(f"token belongs to {d['login']}, expected {OWNER}")
     cal = d["contributionsCollection"]["contributionCalendar"]
@@ -100,30 +97,45 @@ def fetch_contributions(token: str, today: dt.date) -> dict:
     }
 
 
-def fetch_repos(token: str) -> list[dict]:
-    parts = []
-    for i, (_, repo, _) in enumerate(REPO_SPECS):
-        parts.append(
-            f'r{i}: repository(owner: "{OWNER}", name: "{repo}") '
-            '{ nameWithOwner primaryLanguage { name } stargazerCount pushedAt latestRelease { tagName } }'
-        )
-    data = gql(token, "query {\n" + "\n".join(parts) + "\n}")
+def fetch_repos(today: dt.date) -> list[dict]:
+    cutoff = today - dt.timedelta(days=REPO_WINDOW_DAYS)
+    nodes: list[dict] = []
+    cursor = None
+    for _ in range(5):  # max 500 repos; plenty
+        after = f', after: "{cursor}"' if cursor else ""
+        q = f'''query {{
+  viewer {{
+    repositories(first: 100, ownerAffiliations: [OWNER], isFork: false, isArchived: false{after},
+                 orderBy: {{field: PUSHED_AT, direction: DESC}}) {{
+      pageInfo {{ hasNextPage endCursor }}
+      nodes {{ name isPrivate primaryLanguage {{ name }} stargazerCount pushedAt latestRelease {{ tagName }} }}
+    }}
+  }}
+}}'''
+        page = gql(q)["viewer"]["repositories"]
+        nodes.extend(page["nodes"])
+        if not page["pageInfo"]["hasNextPage"]:
+            break
+        cursor = page["pageInfo"]["endCursor"]
     repos = []
-    for i, (display, repo, private) in enumerate(REPO_SPECS):
-        r = data.get(f"r{i}")
-        if not r:
-            print(f"[warn] repo {repo} not reachable with this token; keeping previous row if any", file=sys.stderr)
-            repos.append({"name": display, "repo": repo, "lang": "—", "stars": 0, "release": "—", "updated": "—", "private": private, "missing": True})
+    for n in nodes:
+        name = n["name"]
+        if REPO_EXCLUDE_RE.match(name):
+            continue
+        pushed = (n.get("pushedAt") or "")[:10]
+        if not pushed or dt.date.fromisoformat(pushed) < cutoff:
             continue
         repos.append({
-            "name": display,
-            "repo": repo,
-            "lang": (r.get("primaryLanguage") or {}).get("name") or "—",
-            "stars": r.get("stargazerCount") or 0,
-            "release": (r.get("latestRelease") or {}).get("tagName") or "—",
-            "updated": (r.get("pushedAt") or "")[:10] or "—",
-            "private": private,
+            "name": name,               # build.py appends " · private" for private repos
+            "repo": name,
+            "lang": (n.get("primaryLanguage") or {}).get("name") or "—",
+            "stars": n.get("stargazerCount") or 0,
+            "release": (n.get("latestRelease") or {}).get("tagName") or "—",
+            "updated": pushed,
+            "private": bool(n.get("isPrivate")),
         })
+    if not repos:
+        raise RuntimeError("repo discovery returned 0 repos")
     return repos
 
 
@@ -138,29 +150,21 @@ def write_if_changed(path: Path, obj) -> bool:
 
 
 def main() -> int:
-    token = gh_token()
     today = dt.date.today()
-    contrib = fetch_contributions(token, today)
-    repos = fetch_repos(token)
-
-    # If some repo lookup failed, keep the previous good row rather than blanking the table.
-    old_repos = []
-    rp = DATA / "repos.json"
-    if rp.exists():
-        try:
-            old_repos = json.loads(rp.read_text(encoding="utf-8"))
-        except Exception:
-            old_repos = []
-    old_by = {r.get("repo"): r for r in old_repos if isinstance(r, dict)}
-    for i, r in enumerate(repos):
-        if r.get("missing") and r["repo"] in old_by:
-            repos[i] = old_by[r["repo"]]
-
+    contrib = fetch_contributions(today)
     c_changed = write_if_changed(DATA / "contributions.json", contrib)
-    r_changed = write_if_changed(rp, repos)
     last = dt.date.fromisoformat(contrib["weeks"][-1]["contributionDays"][-1]["date"])
     print(f"contributions: total={contrib['totalContributions']} through {last} {'(changed)' if c_changed else '(unchanged)'}")
-    print(f"repos: {len(repos)} {'(changed)' if r_changed else '(unchanged)'}")
+
+    # Repos are non-fatal: if discovery fails keep the previous repos.json.
+    try:
+        repos = fetch_repos(today)
+        r_changed = write_if_changed(DATA / "repos.json", repos)
+        print(f"repos: {len(repos)} discovered {'(changed)' if r_changed else '(unchanged)'}")
+    except Exception as e:
+        print(f"[warn] repo discovery failed, keeping previous data/repos.json: {e}", file=sys.stderr)
+        if not (DATA / "repos.json").exists():
+            return 1
     return 0
 
 

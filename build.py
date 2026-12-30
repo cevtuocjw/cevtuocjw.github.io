@@ -16,16 +16,39 @@ SITE = DATA["site"]
 
 # Repos and contribution data are refreshed by fetch_stats.py (live GitHub API).
 # Do NOT hardcode dates or repo metadata here — that is what made stats.html freeze.
+REPO_DATA = json.loads((ROOT / "data/repos.json").read_text(encoding="utf-8"))
 REPOS = [
-    (r["name"], r["lang"], r["stars"], r["release"], r["updated"])
-    for r in json.loads((ROOT / "data/repos.json").read_text(encoding="utf-8"))
+    (r["name"] + (" · private" if r.get("private") else ""), r["lang"], r["stars"], r["release"], r["updated"])
+    for r in REPO_DATA
 ]
+REPO_PAGE_SIZE = 8
 
 def _contrib_days() -> list[dict]:
     return [d for w in CONTRIB["weeks"] for d in w["contributionDays"]]
 
 CONTRIB_FIRST = _contrib_days()[0]["date"]
 CONTRIB_LAST = _contrib_days()[-1]["date"]
+FETCHED_AT = CONTRIB.get("fetchedAt", "")
+try:
+    _ft = dt.datetime.strptime(FETCHED_AT, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+    FETCHED_AT_BJ = _ft.astimezone(dt.timezone(dt.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
+except ValueError:
+    FETCHED_AT_BJ = "—"
+
+# Heatmap levels use quartiles of non-zero days (labels are relative: LESS → MORE).
+# Fixed thresholds (<=2 / <=5 / <=9) collapsed every day into the darkest bucket once the
+# daily counts grew to 100+.
+def _heat_thresholds() -> tuple[int, int, int]:
+    nz = sorted(d["contributionCount"] for d in _contrib_days() if d["contributionCount"] > 0)
+    if not nz:
+        return (1, 2, 3)
+    q = lambda p: nz[min(len(nz) - 1, int(len(nz) * p))]
+    t = (q(.25), q(.5), q(.75))
+    if not (t[0] <= t[1] <= t[2]):
+        t = tuple(sorted(t))
+    return t
+
+HEAT_T = _heat_thresholds()
 
 STATUS_LABEL = {
     "released": "已发布",
@@ -235,11 +258,12 @@ def level(day: dict) -> int:
     c = day["contributionCount"]
     if c == 0:
         return 0
-    if c <= 2:
+    t1, t2, t3 = HEAT_T
+    if c <= t1:
         return 1
-    if c <= 5:
+    if c <= t2:
         return 2
-    if c <= 9:
+    if c <= t3:
         return 3
     return 4
 
@@ -259,7 +283,12 @@ def heatmap() -> str:
             segs.append((cur_label, i - start))
             cur_month, cur_label, start = key, d.strftime("%b").upper(), i
     segs.append((cur_label, len(weeks) - start))
-    label_cells = [f'<span style="grid-column:span {n}">{mon}</span>' for mon, n in segs if n > 0]
+    # A partial first month narrower than 2 columns gets a placeholder (its label
+    # would overflow into the next month's label and render as "DECJAN").
+    label_cells = [
+        f'<span style="grid-column:span {n}">{" " if (i == 0 and n < 2) else mon}</span>'
+        for i, (mon, n) in enumerate(segs) if n > 0
+    ]
     cells = []
     for w in weeks:
         for day in w["contributionDays"]:
@@ -270,7 +299,7 @@ def heatmap() -> str:
     return f"""<div class="heat" role="img" aria-label="GitHub 贡献热力图，过去一年共 {CONTRIB['totalContributions']} 次贡献">
   <div class="heat__months">{''.join(label_cells)}</div>
   <div class="heat__grid">{''.join(cells)}</div>
-  <div class="legend">LESS <i></i><i data-l1></i><i data-l2></i><i data-l3></i><i data-l4></i> MORE</div>
+  <div class="legend">LESS <i title="0 次"></i><i data-l1 title="1–{HEAT_T[0]} 次"></i><i data-l2 title="{HEAT_T[0]+1}–{HEAT_T[1]} 次"></i><i data-l3 title="{HEAT_T[1]+1}–{HEAT_T[2]} 次"></i><i data-l4 title="{HEAT_T[2]+1}+ 次"></i> MORE</div>
 </div>"""
 
 def metrics() -> dict:
@@ -307,6 +336,48 @@ def metrics() -> dict:
         "months": [(k, months[k]) for k in keys],
     }
 
+STATS_JS = """
+(function(){
+  // Repo table pagination: all rows are in the DOM; JS shows one page at a time.
+  var PAGE = __PAGE__;
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#repoRows tr'));
+  var total = rows.length, pages = Math.max(1, Math.ceil(total / PAGE)), page = 1;
+  var info = document.getElementById('pagerInfo'), nums = document.getElementById('pagerNums');
+  var prev = document.querySelector('[data-page-prev]'), next = document.querySelector('[data-page-next]');
+  function render(){
+    rows.forEach(function(r, i){ r.style.display = (i >= (page-1)*PAGE && i < page*PAGE) ? '' : 'none'; });
+    var from = total ? (page-1)*PAGE + 1 : 0, to = Math.min(total, page*PAGE);
+    if (info) info.textContent = from + '–' + to + ' / ' + total + ' REPOS';
+    if (nums) {
+      nums.innerHTML = '';
+      for (var p = 1; p <= pages; p++) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = p; b.className = 'pager__num' + (p === page ? ' is-active' : '');
+        b.setAttribute('aria-label', 'Page ' + p);
+        b.addEventListener('click', (function(n){ return function(){ page = n; render(); }; })(p));
+        nums.appendChild(b);
+      }
+    }
+    if (prev) prev.disabled = page <= 1;
+    if (next) next.disabled = page >= pages;
+  }
+  if (prev) prev.addEventListener('click', function(){ if (page > 1) { page--; render(); } });
+  if (next) next.addEventListener('click', function(){ if (page < pages) { page++; render(); } });
+  if (total) render();
+
+  // Freshness badge: fetchedAt older than 3h means the hourly sync stopped running.
+  var stamp = document.getElementById('syncStamp');
+  if (stamp) {
+    var ts = Date.parse(stamp.getAttribute('data-ts'));
+    if (!isNaN(ts)) {
+      var h = (Date.now() - ts) / 3600000;
+      if (h > 3) { stamp.classList.add('sync--stale'); stamp.textContent = stamp.textContent + ' · 同步延迟 ' + Math.round(h) + 'h'; }
+    }
+  }
+})();
+""".replace("__PAGE__", str(REPO_PAGE_SIZE))
+
+
 def stats_page() -> str:
     m = metrics()
     maxm = max(v for _, v in m["months"]) or 1
@@ -319,9 +390,18 @@ def stats_page() -> str:
         f'<td><span class="pill{" pill--live" if rel != "—" else ""}">{"released" if rel != "—" else "source"}</span></td></tr>'
         for name, lang, stars, rel, upd in REPOS
     )
-    released = sum(1 for p in PROJECTS if p["status"] == "released")
-    beta = sum(1 for p in PROJECTS if p["status"] == "beta")
-    internal = sum(1 for p in PROJECTS if p["status"] == "internal")
+    lang_counts: dict[str, int] = {}
+    for r in REPO_DATA:
+        lang_counts[r["lang"]] = lang_counts.get(r["lang"], 0) + 1
+    stack_max = max(lang_counts.values()) if lang_counts else 1
+    stacks = "".join(
+        f'<div class="stack"><span class="stack__name">{e(lang)}</span>'
+        f'<div class="stack__track"><i style="width:{max(6, round(n / stack_max * 100))}%"></i></div>'
+        f'<b>{n}</b></div>'
+        for lang, n in sorted(lang_counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    )
+    n_private = sum(1 for r in REPO_DATA if r.get("private"))
+    fetched_ts = FETCHED_AT or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -336,7 +416,8 @@ def stats_page() -> str:
 {topbar("stats")}
 <main class="stats">
   <h1>DASHBOARD</h1>
-  <p class="lede">GitHub 贡献热力图与项目看板。数据截至 {CONTRIB_LAST}，统计口径为 cevtuocjw 账号。</p>
+  <p class="lede">GitHub 贡献热力图与项目看板。数据截至 {CONTRIB_LAST}，统计口径为 cevtuocjw 账号。
+    <span class="sync" id="syncStamp" data-ts="{e(fetched_ts)}">自动同步于 {e(FETCHED_AT_BJ)}（北京时间 · 每小时）</span></p>
 
   <div class="metric-grid">
     <div class="metric"><b>{m['total']:,}</b><span>CONTRIBUTIONS · 过去一年</span></div>
@@ -346,7 +427,7 @@ def stats_page() -> str:
   </div>
 
   <section class="panel">
-    <div class="panel-head"><h2>CONTRIBUTION GRAPH</h2><span>{CONTRIB_FIRST} → {CONTRIB_LAST} · 最高单日 {m['best_day'][1]} 次（{m['best_day'][0]}）</span></div>
+    <div class="panel-head"><h2>CONTRIBUTION GRAPH</h2><span>{CONTRIB_FIRST} → {CONTRIB_LAST} · 最高单日 {m['best_day'][1]} 次（{m['best_day'][0]}）· 色阶按活跃日四分位</span></div>
     {heatmap()}
   </section>
 
@@ -356,17 +437,31 @@ def stats_page() -> str:
   </section>
 
   <section class="panel">
-    <div class="panel-head"><h2>REPOSITORIES</h2><span>{len(REPOS)} PROJECT REPOS</span></div>
+    <div class="panel-head"><h2>STACK MIX</h2><span>{len(REPO_DATA)} REPOS · {len(lang_counts)} LANGUAGES</span></div>
+    <div class="stacks">{stacks}</div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>REPOSITORIES</h2><span>{len(REPOS)} REPOS · {n_private} PRIVATE · 近 12 个月有推送</span></div>
     <div class="table-wrap">
       <table class="repo-table">
         <thead><tr><th>REPOSITORY</th><th>STACK</th><th>STARS</th><th>RELEASE</th><th>UPDATED</th><th>STATUS</th></tr></thead>
-        <tbody>{rows}</tbody>
+        <tbody id="repoRows">{rows}</tbody>
       </table>
+    </div>
+    <div class="pager" id="repoPager">
+      <span class="pager__info" id="pagerInfo"></span>
+      <div class="pager__btns">
+        <button type="button" class="pager__nav" data-page-prev aria-label="上一页">← PREV</button>
+        <span class="pager__nums" id="pagerNums"></span>
+        <button type="button" class="pager__nav" data-page-next aria-label="下一页">NEXT →</button>
+      </div>
     </div>
   </section>
 
 </main>
 {footer()}
+<script>{STATS_JS}</script>
 </body>
 </html>
 """

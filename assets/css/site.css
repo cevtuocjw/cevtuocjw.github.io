@@ -261,6 +261,24 @@ button{font:inherit;color:inherit}
 .repo-table .pill{display:inline-block;border:1px solid var(--line-strong);border-radius:999px;padding:2px 8px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .repo-table .pill--live{border-color:#1f6f38;color:#1f6f38}
 
+.pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.pager__btns{display:flex;align-items:center;gap:6px}
+.pager__nav,.pager__num{appearance:none;background:transparent;border:1px solid var(--line-strong);border-radius:999px;padding:6px 12px;font:10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.pager__nav:hover:not(:disabled),.pager__num:hover{border-color:var(--ink);color:var(--ink)}
+.pager__nav:disabled{opacity:.35;cursor:default}
+.pager__num{min-width:28px;padding:6px 8px;text-align:center;letter-spacing:0}
+.pager__num.is-active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.pager__nums{display:inline-flex;gap:4px}
+
+.stacks{display:flex;flex-direction:column;gap:10px}
+.stack{display:grid;grid-template-columns:120px 1fr 36px;align-items:center;gap:14px;font-size:11.5px}
+.stack__name{font-family:var(--mono);font-size:11px;letter-spacing:.04em}
+.stack__track{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.stack__track i{display:block;height:100%;background:var(--ink);opacity:.82;border-radius:999px}
+.stack b{font-weight:400;font-size:10.5px;color:var(--faint);text-align:right;letter-spacing:.06em}
+.sync{display:inline-block;margin-left:6px;padding:2px 8px;border:1px solid var(--line-strong);border-radius:999px;font-size:10px;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+.sync--stale{border-color:#b42318;color:#b42318}
+
 .status-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
 .status-item{background:#fff;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
 .status-item:last-child:nth-child(odd){grid-column:1/-1}
