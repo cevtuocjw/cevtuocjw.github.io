@@ -15,34 +15,39 @@
   html,body{margin:0;background:var(--bg);color:var(--ink);
     font:16px/1.7 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB",sans-serif}
   a{color:var(--ink);text-underline-offset:3px}
-  .wrap{max-width:780px;margin:0 auto;padding:0 22px}
+  .wrap{max-width:800px;margin:0 auto;padding:0 22px}
   header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5}
-  .top .wrap{display:flex;align-items:center;gap:14px;height:58px}
-  .mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;background:#000;color:#fff;
-    font-weight:700;font-size:15px;letter-spacing:.04em;text-decoration:none}
+  .top .wrap{display:flex;align-items:center;gap:12px;height:58px}
+  .mark{display:inline-block;width:30px;height:30px;border-radius:7px;background:#000;color:#fff;
+    font:700 13px/30px Helvetica,Arial,sans-serif;text-align:center;text-decoration:none;letter-spacing:.02em}
   .brand{font-weight:700;letter-spacing:.02em;text-decoration:none;font-size:17px}
-  nav{margin-left:auto;display:flex;gap:16px;align-items:center;font-size:13.5px}
+  nav{margin-left:auto;display:flex;gap:14px;align-items:center;font-size:13px;flex-wrap:wrap;justify-content:flex-end}
   nav a{text-decoration:none;color:var(--muted)}
   nav a:hover{color:var(--ink)}
   .lang{border:1px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-size:12.5px;padding:3px 9px;cursor:pointer}
   .lang:hover{background:#000;color:#fff}
-  main{padding:52px 0 30px}
-  h1{font-size:44px;line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
-  .lead{font-size:18px;color:var(--muted);margin:0 0 22px;max-width:62ch}
-  .meta{font:12.5px/1.5 ui-monospace,Menlo,monospace;color:var(--muted);margin:0 0 26px;letter-spacing:.02em}
-  .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
-  .btn,button.btn{display:inline-block;border:1px solid #000;background:#000;color:#fff;padding:10px 16px;text-decoration:none;
+  main{padding:48px 0 30px}
+  h1{font-size:42px;line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 20px;max-width:64ch}
+  .meta{font:12.5px/1.5 ui-monospace,Menlo,monospace;color:var(--muted);margin:0 0 24px;letter-spacing:.02em}
+  .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+  .btn{display:inline-block;border:1px solid #000;background:#000;color:#fff;padding:10px 16px;text-decoration:none;
     font-size:14px;line-height:1.3;cursor:pointer}
   .btn.ghost{background:#fff;color:#000}
-  .btn:hover{opacity:.88}
-  h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:46px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-  p{margin:0 0 14px}
+  .btn:hover{opacity:.86}
+  h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  h3{font-size:15px;margin:22px 0 6px}
+  p{margin:0 0 13px}
   ul.feat{list-style:none;padding:0;margin:0}
   ul.feat li{border-bottom:1px solid var(--line);padding:11px 0}
   ul.feat li b{display:block;font-weight:600;font-size:15px}
   ul.feat li span{color:var(--muted);font-size:14px}
   .tag{display:inline-block;font:11.5px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);color:var(--muted);padding:1px 6px;margin-left:8px;vertical-align:2px}
   .file{border:1px solid var(--line);padding:14px 16px;background:var(--soft);font:12.5px/1.7 ui-monospace,Menlo,monospace;word-break:break-all;margin:0 0 12px}
+  table.spec{width:100%;border-collapse:collapse;font-size:14px}
+  table.spec th,table.spec td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.spec th{width:34%;font-weight:600;color:var(--muted);font-size:12.5px}
+  pre{border:1px solid var(--line);background:var(--soft);padding:12px 14px;overflow:auto;font:12px/1.6 ui-monospace,Menlo,monospace;margin:0 0 14px}
   .warn{border:1px solid #000;padding:16px 18px;margin:26px 0 0;background:#fff}
   .warn b{display:block;margin-bottom:4px;letter-spacing:.04em}
   ol.steps{padding-left:22px;margin:0}
@@ -60,7 +65,8 @@
   <a class="brand" href="#top">ReflectaFW</a>
   <nav aria-label="Main">
     <a href="#features" data-lang="en">Features</a><a href="#features" data-lang="zh">功能</a>
-    <a href="#firmware" data-lang="en">Firmware</a><a href="#firmware" data-lang="zh">固件</a>
+    <a href="#inside" data-lang="en">Inside</a><a href="#inside" data-lang="zh">内部实现</a>
+    <a href="#specs" data-lang="en">Specs</a><a href="#specs" data-lang="zh">规格</a>
     <a href="#flashing" data-lang="en">Flashing</a><a href="#flashing" data-lang="zh">刷写</a>
     <a href="https://github.com/cevtuocjw/ReflectaFW" target="_blank" rel="noopener">GitHub ↗</a>
     <button class="lang" id="langBtn" type="button" aria-label="Switch language">中文</button>
@@ -69,9 +75,9 @@
 
 <main class="wrap" id="top">
   <h1>ReflectaFW</h1>
-  <p class="lead" data-lang="en">A standalone firmware build for reflective LCD (RLCD) monitors — quiet, bright-agnostic and made for long reading sessions.</p>
-  <p class="lead" data-lang="zh">为反射式液晶（RLCD）显示器独立制作的固件——安静、低亮度友好，适合长时间阅读。</p>
-  <p class="meta">Realtek RTD2556 · 8051 · 1 MiB SPI flash · v5c experimental · 2026-12-31</p>
+  <p class="lead" data-lang="en">A standalone firmware image for reflective LCD (RLCD) monitors built on the Realtek RTD2556 platform — low default brightness, its own EDID and DDC identity, extended timings, and a set of low-level control features written directly in 8051 machine code.</p>
+  <p class="lead" data-lang="zh">面向 Realtek RTD2556 平台反射式液晶（RLCD）显示器的独立固件镜像——默认低亮度、自有 EDID 与 DDC 身份、扩展显示时序，并直接在 8051 机器码层实现了一组底层控制功能。</p>
+  <p class="meta">Realtek RTD2556 · 8051 core · 1 MiB SPI flash (JEDEC 5E 60 14) · v5c experimental · 2026-12-31</p>
   <div class="btnrow">
     <a class="btn" href="dist/ReflectaFW_v5c_experimental_1MiB.bin" download data-lang="en">Download firmware (1 MiB) ↓</a>
     <a class="btn" href="dist/ReflectaFW_v5c_experimental_1MiB.bin" download data-lang="zh">下载固件（1 MiB）↓</a>
@@ -79,43 +85,94 @@
   </div>
 
   <h2 data-lang="en">Overview</h2><h2 data-lang="zh">概述</h2>
-  <p data-lang="en">ReflectaFW is a self-contained firmware image written for RLCD monitors built on the Realtek RTD2556 platform. It boots with a restrained black-and-white mark, starts at a low default brightness, identifies the display with its own EDID and DDC identity, and exposes extra timing and control features for everyday reading.</p>
-  <p data-lang="en">The image is 1,048,576 bytes and is written to the monitor's SPI flash. It is an experimental build: review the feature tags below and read the flashing notes carefully before writing.</p>
-  <p data-lang="zh">ReflectaFW 是面向 Realtek RTD2556 平台反射式液晶（RLCD）显示器编写的独立固件镜像。开机显示克制的黑白标记，默认以低亮度点亮，使用自己的 EDID 与 DDC 标识，并提供额外的显示时序与控制功能，适合日常阅读。</p>
-  <p data-lang="zh">镜像大小 1,048,576 字节，写入显示器的 SPI flash。当前为实验版本：请先查看下方功能标记并仔细阅读刷写说明。</p>
+  <p data-lang="en">ReflectaFW is a self-contained 1,048,576-byte firmware image written for RLCD monitors on the Realtek RTD2556 scaler platform. It is a black-and-white, minimal build: a restrained <b>RF</b> boot mark, a low default brightness, its own display identity, and a small runtime layer that adds reading and power features.</p>
+  <p data-lang="en">Everything in the image is stored in the monitor's single SPI NOR flash. The image is built from the ground up for this board: three EDID copies, the DDC capability string, a parameter table, an OSD glyph atlas and two small code hooks are all patched in place, with checksums recalculated after every table edit.</p>
+  <p data-lang="zh">ReflectaFW 是面向 Realtek RTD2556 缩放芯片平台 RLCD 显示器的独立固件镜像，大小 1,048,576 字节。整体为黑白极简风格：克制的 <b>RF</b> 开机标记、低默认亮度、自有显示身份，以及一层用于阅读与功耗控制的小型运行时逻辑。</p>
+  <p data-lang="zh">镜像全部内容存放在显示器单颗 SPI NOR flash 中：三份 EDID 副本、DDC 能力字符串、参数默认表、OSD 字形图集与两处代码钩子均在原地址区间内改写，并在每次修改表项后重算校验和。</p>
 
-  <h2 id="features" data-lang="en">Features</h2><h2 data-lang="zh">功能</h2>
+  <h2 id="features" data-lang="en">Features</h2><h2 id="features" data-lang="zh">功能明细</h2>
   <ul class="feat">
-    <li data-lang="en"><b>Low default brightness</b><span>Boots at brightness 10 instead of a harsh default — gentle on the eyes from the first second.</span></li>
-    <li data-lang="zh"><b>默认低亮度</b><span>开机默认亮度 10，而不是刺眼的默认值，第一秒起就柔和护眼。</span></li>
-    <li data-lang="en"><b>Own EDID identity</b><span>Manufacturer CJW, display name CJW-RLCD, serial CJW-20261231, product code 0x1501 — all three EDID blocks rebuilt with fresh checksums.</span></li>
-    <li data-lang="zh"><b>独立 EDID 标识</b><span>厂商 CJW、显示器名 CJW-RLCD、序列号 CJW-20261231、产品码 0x1501，三份 EDID 副本全部重算校验和。</span></li>
-    <li data-lang="en"><b>DDC model tag</b><span>Monitor model reports as CJW in the DDC capability string.</span></li>
-    <li data-lang="zh"><b>DDC 型号标识</b><span>DDC 能力字符串中的型号标识为 CJW。</span></li>
-    <li data-lang="en"><b>Extended video timings</b><span>Adds 1080p50, 720p50, 1080p24/25/30 and 1080i60 to the supported timing list for wider source compatibility.</span></li>
-    <li data-lang="zh"><b>扩展视频时序</b><span>在原有模式基础上增加 1080p50、720p50、1080p24/25/30、1080i60，兼容更多信号源。</span></li>
-    <li data-lang="en"><b>Black-and-white boot mark</b><span>A minimal “RF” mark replaces the factory splash, stored as a packed glyph atlas.</span></li>
-    <li data-lang="zh"><b>黑白开机标记</b><span>以极简的 “RF” 字母标记作为开机画面，使用压缩字形图集存储。</span></li>
+    <li data-lang="en"><b>Low default brightness — 10</b><span>Parameter table byte at <code>0x7413</code> set to <code>0x0A</code>; the boot hook also loads the value from a constant at <code>0xFFF0</code> into the brightness variable (<code>XDATA 0xE03C</code>) before the main entry runs.</span></li>
+    <li data-lang="zh"><b>默认低亮度 — 10</b><span>参数表 <code>0x7413</code> 改为 <code>0x0A</code>；启动钩子同时从 <code>0xFFF0</code> 常量读出该值写入亮度变量（<code>XDATA 0xE03C</code>）后再进入主流程。</span></li>
+    <li data-lang="en"><b>Own EDID identity ×3</b><span>All three EDID blocks (<code>0x12B2A / 0x12C2A / 0x12D2A</code>) rewritten: PNP manufacturer <code>CJW</code>, display name <code>CJW-RLCD</code>, serial string <code>CJW-20261231</code>, product code <code>0x1501</code>; base-block and CEA-extension checksums recalculated to 0.</span></li>
+    <li data-lang="zh"><b>独立 EDID 身份 ×3</b><span>三份 EDID 副本（<code>0x12B2A / 0x12C2A / 0x12D2A</code>）全部改写：厂商 PNP ID <code>CJW</code>、显示器名 <code>CJW-RLCD</code>、序列号 <code>CJW-20261231</code>、产品码 <code>0x1501</code>；base 块与 CEA 扩展块校验和重算为 0。</span></li>
+    <li data-lang="en"><b>DDC model tag</b><span>Both DDC capability strings (<code>0x6DB7 / 0x6EBB</code>) changed from <code>model(RTK)</code> to <code>model(CJW)</code>.</span></li>
+    <li data-lang="zh"><b>DDC 型号标识</b><span>两处 DDC 能力字符串（<code>0x6DB7 / 0x6EBB</code>）由 <code>model(RTK)</code> 改为 <code>model(CJW)</code>。</span></li>
+    <li data-lang="en"><b>Extended video timings</b><span>A second CEA Video Data Block appended to all three EDID copies: VIC 31 (1080p50), 19 (720p50), 32 (1080p24), 33 (1080p25), 34 (1080p30), 5 (1080i60). The DTD is relocated behind it and the extension checksum recomputed.</span></li>
+    <li data-lang="zh"><b>扩展视频时序</b><span>三份 EDID 的 CEA 扩展块尾部追加第二组 Video Data Block：VIC 31（1080p50）、19（720p50）、32（1080p24）、33（1080p25）、34（1080p30）、5（1080i60）；DTD 后移并重算扩展块校验和。</span></li>
+    <li data-lang="en"><b>Black-and-white RF boot mark</b><span>Power-on splash replaced by a minimal rounded-square <b>RF</b> mark, stored as a 334-glyph Realtek VLC glyph atlas at <code>0x6340F</code> (30×11 cells of 12×18 px, 1 bpp, re-encoded to 2,266 bytes inside a 5,898-byte slot).</span></li>
+    <li data-lang="zh"><b>黑白 RF 开机标记</b><span>开机画面替换为圆角方块 <b>RF</b> 标记，以 334 个 Realtek VLC 字形图集存放于 <code>0x6340F</code>（30×11 个 12×18 像素 1bpp 单元格，重编码为 2,266 字节，槽位 5,898 字节）。</span></li>
 
-    <li data-lang="en"><b>Reading mode<span class="tag">experimental</span></b><span>Extreme-dim preset: brightness 10, RGB gain 42, contrast 52 — toggled through a custom DDC VCP.</span></li>
-    <li data-lang="zh"><b>阅读模式<span class="tag">实验</span></b><span>极暗预设：亮度 10、RGB 增益 42、对比度 52，通过自定义 DDC VCP 切换。</span></li>
-    <li data-lang="en"><b>Brightness memory<span class="tag">experimental</span></b><span>A slot records the last brightness value so the monitor can restore it at boot.</span></li>
-    <li data-lang="zh"><b>亮度记忆<span class="tag">实验</span></b><span>记录上次亮度值，开机时恢复。</span></li>
-    <li data-lang="en"><b>Timed dimming &amp; sleep countdown<span class="tag">experimental</span></b><span>A 1-second tick slowly lowers brightness and counts down a sleep timer toward low-power mode.</span></li>
-    <li data-lang="zh"><b>定时降亮与睡眠倒计时<span class="tag">实验</span></b><span>1 秒节拍自动缓慢降低亮度，并做睡眠倒计时，到点进入低功耗。</span></li>
-    <li data-lang="en"><b>Flicker-reduced front light<span class="tag">experimental</span></b><span>Raises the PWM frequency used for the front light.</span></li>
-    <li data-lang="zh"><b>无频闪前光<span class="tag">实验</span></b><span>提高前光 PWM 频率，降低频闪感。</span></li>
-    <li data-lang="en"><b>Input lock<span class="tag">experimental</span></b><span>Keeps the selected input instead of switching on cable hot-plug.</span></li>
-    <li data-lang="zh"><b>输入源锁定<span class="tag">实验</span></b><span>锁定当前输入源，不再因插拔线自动切换。</span></li>
-    <li data-lang="en"><b>Custom DDC VCPs<span class="tag">experimental</span></b><span>E4–E8: reading mode on/off, sleep timer, firmware version, input lock.</span></li>
-    <li data-lang="zh"><b>自定义 DDC VCP<span class="tag">实验</span></b><span>E4–E8：阅读模式开/关、睡眠定时、固件版本、输入源锁定。</span></li>
-    <li data-lang="en"><b>No-signal auto sleep<span class="tag">experimental</span></b><span>Counts idle time without a signal and drops into low-power mode.</span></li>
-    <li data-lang="zh"><b>无信号自动息屏<span class="tag">实验</span></b><span>无信号时累计时长并进入低功耗。</span></li>
-    <li data-lang="en"><b>Standby extras<span class="tag">experimental</span></b><span>Reserved entry points for a standby clock, screensaver, multi-frame boot animation and dual-image check.</span></li>
-    <li data-lang="zh"><b>待机扩展<span class="tag">实验</span></b><span>预留待机时钟、屏保、多帧开机动画、双镜像校验入口。</span></li>
+    <li data-lang="en"><b>Reading mode<span class="tag">experimental</span></b><span>Extreme-dim preset implemented at <code>0x2989</code>: brightness 10, RGB gain 42, contrast 52; <code>F_READING_OFF</code> restores 30 / 50 / default.</span></li>
+    <li data-lang="zh"><b>阅读模式<span class="tag">实验</span></b><span>位于 <code>0x2989</code> 的极暗预设：亮度 10、RGB 增益 42、对比度 52；<code>F_READING_OFF</code> 恢复为 30 / 50 默认。</span></li>
+    <li data-lang="en"><b>Brightness memory<span class="tag">experimental</span></b><span><code>F_SAVE_BRI</code> at <code>0x29CC</code> copies the current brightness to a save slot (<code>0xE105</code>) so it can be restored.</span></li>
+    <li data-lang="zh"><b>亮度记忆<span class="tag">实验</span></b><span><code>0x29CC</code> 的 <code>F_SAVE_BRI</code> 将当前亮度写入保存槽（<code>0xE105</code>），供恢复使用。</span></li>
+    <li data-lang="en"><b>Timed dimming &amp; sleep countdown<span class="tag">experimental</span></b><span><code>F_TICK_1S</code> (0x29D5) runs from a Timer0 wrapper: every 0x60 ticks the sleep timer at <code>0xE104</code> decrements and raises a low-power request flag at <code>0xE106</code>.</span></li>
+    <li data-lang="zh"><b>定时降亮与睡眠倒计时<span class="tag">实验</span></b><span><code>F_TICK_1S</code>（0x29D5）挂在 Timer0 包装器上：每 0x60 个节拍递减 <code>0xE104</code> 的睡眠计时并置位低功耗请求标志 <code>0xE106</code>。</span></li>
+    <li data-lang="en"><b>Flicker-reduced front light<span class="tag">experimental</span></b><span><code>F_PWM_FAST</code> at <code>0x29F8</code> raises the front-light PWM frequency setting.</span></li>
+    <li data-lang="zh"><b>无频闪前光<span class="tag">实验</span></b><span><code>0x29F8</code> 的 <code>F_PWM_FAST</code> 提高前光 PWM 频率档位。</span></li>
+    <li data-lang="en"><b>Input lock<span class="tag">experimental</span></b><span><code>F_INPUT_LOCK</code> at <code>0x29F1</code> sets the lock flag (<code>0xE107</code>) so the chosen input sticks.</span></li>
+    <li data-lang="zh"><b>输入源锁定<span class="tag">实验</span></b><span><code>0x29F1</code> 的 <code>F_INPUT_LOCK</code> 置位锁定标志（<code>0xE107</code>），保持当前输入源。</span></li>
+    <li data-lang="en"><b>Custom DDC VCPs E4–E8<span class="tag">experimental</span></b><span><code>F_VCP_EXT</code> at <code>0x29FF</code>: <code>E4</code> reading mode on, <code>E5</code> off, <code>E6</code> save brightness; reserved <code>E7</code> version and <code>E8</code> input lock.</span></li>
+    <li data-lang="zh"><b>自定义 DDC VCP E4–E8<span class="tag">实验</span></b><span><code>0x29FF</code> 的 <code>F_VCP_EXT</code>：<code>E4</code> 开阅读模式、<code>E5</code> 关闭、<code>E6</code> 保存亮度；预留 <code>E7</code> 版本查询、<code>E8</code> 输入源锁定。</span></li>
+    <li data-lang="en"><b>No-signal auto sleep<span class="tag">experimental</span></b><span><code>F_NOSIG_IDLE</code> at <code>0x2A1A</code> — idle-time hook for dropping to low power when no signal is present.</span></li>
+    <li data-lang="zh"><b>无信号自动息屏<span class="tag">实验</span></b><span><code>0x2A1A</code> 的 <code>F_NOSIG_IDLE</code>——无信号时累计空闲并转入低功耗的钩子入口。</span></li>
+    <li data-lang="en"><b>Standby extras<span class="tag">experimental</span></b><span>Reserved entry points at <code>0x2A1B–0x2A1E</code>: standby clock, screensaver, multi-frame boot animation, dual-image check.</span></li>
+    <li data-lang="zh"><b>待机扩展<span class="tag">实验</span></b><span><code>0x2A1B–0x2A1E</code> 预留入口：待机时钟、屏保、多帧开机动画、双镜像校验。</span></li>
   </ul>
 
-  <h2 id="firmware" data-lang="en">Firmware</h2><h2 data-lang="zh">固件文件</h2>
+  <h2 id="inside" data-lang="en">Inside the image</h2><h2 id="inside" data-lang="zh">内部实现</h2>
+  <p data-lang="en">The firmware is a 1 MiB SPI flash image: the 8051 program lives in banks 0–7, the OSD glyph sets and gamma tables sit above <code>0xE0000</code>, and a 384 KB region (<code>0x80000–0xDFFFF</code>) is unused. ReflectaFW leaves the bank layout untouched and makes three kinds of edits: data tables, glyph data, and small machine-code blocks placed in free space inside the directly addressable 64 KB code window.</p>
+  <p data-lang="zh">固件是一份 1 MiB 的 SPI flash 镜像：8051 程序位于 bank 0–7，OSD 字形集与 gamma 表位于 <code>0xE0000</code> 以上，另有 384 KB 未使用区域（<code>0x80000–0xDFFFF</code>）。ReflectaFW 不改变 bank 布局，只做三类修改：数据表、字形数据，以及放在 64 KB 可直接寻址代码窗口内空闲区的少量机器码块。</p>
+
+  <h3 data-lang="en">Boot path &amp; hook</h3><h3 data-lang="zh">启动路径与钩子</h3>
+  <pre>0x0000  LJMP 0x26F2              reset vector
+0x2747  C51 startup              xdata init from table at 0x1FDF
+0x137C  main thunk  ──►  LJMP 0xFE9C   (patched)
+0xFE9C  MOV DPTR,#0xFFF0 ; CLR A ; MOVC A,@A+DPTR
+        MOV DPTR,#0xE03C ; MOVX @DPTR,A   ; brightness = constant (0x0A)
+        MOV DPTR,#0xEEF5 ; LJMP 0x0482    ; original main entry</pre>
+  <p data-lang="en">The hook is 15 bytes of 8051 code written into free space at <code>0xFE9C</code>. It reads the brightness constant stored at <code>0xFFF0</code>, writes it to the XDATA brightness variable and continues into the original entry point unchanged.</p>
+  <p data-lang="zh">钩子为 15 字节 8051 代码，写在空闲区 <code>0xFE9C</code>：从 <code>0xFFF0</code> 读出亮度常量，写入 XDATA 亮度变量，然后原样跳回原程序入口。</p>
+
+  <h3 data-lang="en">Timer0 wrapper</h3><h3 data-lang="zh">Timer0 包装器</h3>
+  <pre>0x000B  LJMP 0x0046  ──►  LJMP 0xFEAC   (patched vector)
+0xFEAC  LCALL 0x0046                     original Timer0 ISR
+        LCALL 0x29D5                     F_TICK_1S
+        RETI</pre>
+
+  <h3 data-lang="en">Function block at 0x2989 (free space)</h3><h3 data-lang="zh">0x2989 功能区（空闲区）</h3>
+  <pre>0x2989 F_READING_ON     0x29AE F_READING_OFF    0x29CC F_SAVE_BRI
+0x29D5 F_TICK_1S        0x29F1 F_INPUT_LOCK     0x29F8 F_PWM_FAST
+0x29FF F_VCP_EXT        0x2A1A F_NOSIG_IDLE     0x2A1B F_SCREENSAVER_TICK
+0x2A1C F_CLOCK_TICK     0x2A1D F_BOOT_ANIM_FRAME 0x2A1E F_DUAL_IMAGE_CHECK</pre>
+  <p data-lang="en">All functions are hand-assembled 8051 machine code (the repository ships the tiny assembler and build scripts alongside the image). Experimental addresses — XDATA variables, PWM register and VCP dispatch — are static estimates and are marked accordingly.</p>
+  <p data-lang="zh">所有函数均为手工汇编的 8051 机器码（仓库同时提供迷你汇编器与构建脚本）。实验项的 XDATA 变量、PWM 寄存器与 VCP 分发地址为静态推断，已在文中标注“实验”。</p>
+
+  <h3 data-lang="en">EDID &amp; DDC</h3><h3 data-lang="zh">EDID 与 DDC</h3>
+  <p data-lang="en">The base block's four 18-byte descriptors carry monitor name and serial string; both are rewritten along with the PNP ID and product code. The CEA-861 extension gets a second Video Data Block: <code>40 06 1F 13 20 21 22 05</code> (tag 2, length 6, VICs 31/19/32/33/34/5). The DTD is moved to the new block end and <code>dtd_offset</code> is updated (31→38 for the two DP blocks, 49→56 for the HDMI block). Both checksum bytes are recomputed so each 128-byte block sums to 0.</p>
+  <p data-lang="zh">base 块内四个 18 字节描述符中的显示器名与序列号字符串连同 PNP ID、产品码一并改写。CEA-861 扩展块追加第二组 Video Data Block：<code>40 06 1F 13 20 21 22 05</code>（tag 2，长度 6，VIC 31/19/32/33/34/5）；DTD 移到新块之后并更新 <code>dtd_offset</code>（两份 DP 块 31→38，HDMI 块 49→56），重算校验字节使每个 128 字节块之和为 0。</p>
+
+  <div class="warn" id="risk">
+    <b data-lang="en">⚠ Risk notice</b><b data-lang="zh">⚠ 风险提示</b>
+    <p data-lang="en">Flashing firmware carries risk: an interrupted write or a wrong image can leave the monitor unable to boot. This is an experimental build. Unless you fully understand and accept the risk, please do not attempt to flash it.</p>
+    <p data-lang="zh">固件刷机有风险：写入中断或刷入错误镜像可能导致显示器无法开机。本固件为实验版本，如非充分理解并愿意承担风险，请尽量勿尝试。</p>
+  </div>
+
+  <h2 id="specs" data-lang="en">Specifications</h2><h2 id="specs" data-lang="zh">规格参数</h2>
+  <table class="spec">
+    <tr><th data-lang="en">Platform</th><th data-lang="zh">平台</th><td>Realtek RTD2556 series scaler · 8051 core</td></tr>
+    <tr><th data-lang="en">Target display</th><th data-lang="zh">目标显示器</th><td>RLCD reflective LCD · 1920×1080</td></tr>
+    <tr><th data-lang="en">Flash</th><th data-lang="zh">存储</th><td>1 MiB SPI NOR · JEDEC 5E 60 14</td></tr>
+    <tr><th data-lang="en">Image size</th><th data-lang="zh">镜像大小</th><td>1,048,576 bytes</td></tr>
+    <tr><th data-lang="en">SHA-256</th><th data-lang="zh">校验和</th><td><code>912bee0f8d3f45e33b22e1a485717321b8b47c4e969f68dfcb989b7509d6d622</code></td></tr>
+    <tr><th data-lang="en">EDID identity</th><th data-lang="zh">EDID 身份</th><td>CJW · CJW-RLCD · CJW-20261231 · 0x1501</td></tr>
+    <tr><th data-lang="en">Timings</th><th data-lang="zh">视频模式</th><td>640×480p60, 720×480p60, 1280×720p50/60, 1920×1080p24/25/30/50/60, 1920×1080i60</td></tr>
+    <tr><th data-lang="en">DDC/CI</th><th data-lang="zh">DDC/CI</th><td>Standard VCPs + custom E4–E8 · MCCS 2.2</td></tr>
+    <tr><th data-lang="en">Build</th><th data-lang="zh">版本</th><td>v5c · experimental · 2026-12-31</td></tr>
+  </table>
+
+  <h2 id="firmware" data-lang="en">Firmware file</h2><h2 id="firmware" data-lang="zh">固件文件</h2>
   <div class="file">
     ReflectaFW_v5c_experimental_1MiB.bin<br>
     1,048,576 bytes · SPI flash image<br>
@@ -124,7 +181,7 @@
   <p data-lang="en"><a href="dist/ReflectaFW_v5c_experimental_1MiB.bin" download>Download the firmware image</a> · <a href="dist/SHA256SUMS.txt">SHA256SUMS.txt</a></p>
   <p data-lang="zh"><a href="dist/ReflectaFW_v5c_experimental_1MiB.bin" download>下载固件镜像</a> · <a href="dist/SHA256SUMS.txt">SHA256SUMS.txt</a></p>
 
-  <h2 id="flashing" data-lang="en">Flashing notes</h2><h2 data-lang="zh">刷写说明</h2>
+  <h2 id="flashing" data-lang="en">Flashing notes</h2><h2 id="flashing" data-lang="zh">刷写说明</h2>
   <p data-lang="en">ReflectaFW is a complete 1 MiB SPI flash image. It is written to the monitor's flash chip either with a hardware programmer or over the monitor's DDC line.</p>
   <p data-lang="zh">ReflectaFW 是完整的 1 MiB SPI flash 镜像，可通过硬件编程器或显示器的 DDC 线写入 flash 芯片。</p>
   <ol class="steps">
@@ -136,15 +193,9 @@
     <li data-lang="zh"><b>DDC 通路：</b>Realtek ISP 挂在 DDC 线（I²C 地址 <code>0x4A</code>），可写入变动的 4 KB 扇区或整片 1 MiB 镜像。</li>
     <li data-lang="en"><b>Verify after writing.</b> Read back the flash and confirm the SHA-256 matches the value above.</li>
     <li data-lang="zh"><b>写后校验。</b>读回 flash，确认 SHA-256 与上方一致。</li>
-    <li data-lang="en"><b>Power cycle.</b> Disconnect power, reconnect, and check the boot mark, display name and default brightness.</li>
-    <li data-lang="zh"><b>重新上电。</b>断电再上电，检查开机画面、显示器名称和默认亮度。</li>
+    <li data-lang="en"><b>Power cycle.</b> Disconnect power, reconnect, and check the boot mark, display name (<code>CJW-RLCD</code>) and default brightness.</li>
+    <li data-lang="zh"><b>重新上电。</b>断电再上电，检查开机画面、显示器名称（<code>CJW-RLCD</code>）和默认亮度。</li>
   </ol>
-
-  <div class="warn" id="risk">
-    <b data-lang="en">⚠ Risk notice</b><b data-lang="zh">⚠ 风险提示</b>
-    <p data-lang="en">Flashing firmware carries risk: an interrupted write or a wrong image can leave the monitor unable to boot. This is an experimental build. Unless you fully understand and accept the risk, please do not attempt to flash it.</p>
-    <p data-lang="zh">固件刷机有风险：写入中断或刷入错误镜像可能导致显示器无法开机。本固件为实验版本，如非充分理解并愿意承担风险，请尽量勿尝试。</p>
-  </div>
 </main>
 
 <footer><div class="wrap">
