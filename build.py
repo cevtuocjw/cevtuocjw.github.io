@@ -189,7 +189,7 @@ def project_page(p: dict, next_p: dict | None) -> str:
     gallery_html = ""
     if len(gallery_items) > 1:
         figs = "".join(
-            f'<figure><img src="/{esc_attr(g)}" alt="{e(p["name"])} 截图 {i+1}" loading="lazy"><figcaption>{e(p["name"])} · {i+1:02d}</figcaption></figure>'
+            f'<figure><img src="/{esc_attr(g)}" alt="{e(p["name"])} {'Screenshot' if en else '截图'} {i+1}" loading="lazy"><figcaption>{e(p["name"])} · {i+1:02d}</figcaption></figure>'
             for i, g in enumerate(gallery_items)
         )
         gallery_html = f"""<section class="gallery">
