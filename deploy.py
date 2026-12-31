@@ -77,6 +77,7 @@ def sync_once(dry: bool) -> bool:
     # p/*.html are generated project pages; include any that differ (e.g. new GitHub link).
     extra = [str(x.relative_to(ROOT)) for x in sorted((ROOT / "reflectafw-site").rglob("*")) if x.is_file()] if (ROOT / "reflectafw-site").exists() else []
     extra += ["assets/logos/reflectafw.png", "assets/shots/reflectafw-cover.png"]
+    extra += [str(x.relative_to(ROOT)) for x in sorted((ROOT / "assets/shots").glob("f4d-phone-*.jpg"))]
     files = list(DEPLOY_FILES) + [str(x.relative_to(ROOT)) for x in sorted((ROOT / "p").glob("*.html"))] + extra
     changed = []
     for rel in files:
