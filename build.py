@@ -93,7 +93,7 @@ def card(p: dict, i: int, small: bool = False) -> str:
     meta = f"{date} · {e(p['platform'])}"
     href = p.get("href") or f"p/{p['slug']}.html"
     return f"""<a class="card reveal" data-status="{p['status']}" href="{esc_attr(href)}" style="animation-delay:{min(i*55, 550)}ms">
-  <div class="card__media">{flag}<img src="/{e(p['logo'])}" alt="{e(p['name'])} {'logo' if en else '标识'}" decoding="async"></div>
+  <div class="card__media">{flag}<img src="/{e(p['logo'])}" alt="{e(p['name'])} logo" decoding="async"></div>
   <div class="card__body">
     <div class="card__name">{e(p['name'])}</div>
     <div class="card__cn">{e(p['cn'])}</div>
@@ -231,7 +231,7 @@ def project_page(p: dict, next_p: dict | None) -> str:
       {thumbs}
     </div>
     <aside class="info">
-      <img class="p-logo" src="/{esc_attr(p['logo'])}" alt="{e(p['name'])} {'logo' if en else '标识'}">
+      <img class="p-logo" src="/{esc_attr(p['logo'])}" alt="{e(p['name'])} logo">
       <p class="p-cat">{e(p['category'])} · {p['date']}</p>
       <h1 class="p-title">{e(p['name'])}</h1>
       <p class="p-cn">{e(p['cn'])}</p>
