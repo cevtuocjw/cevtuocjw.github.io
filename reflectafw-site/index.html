@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ReflectaFW — Firmware for reflective LCD monitors</title>
 <meta name="description" content="ReflectaFW — a standalone firmware build for reflective LCD (RLCD) monitors on the Realtek RTD2556 platform.">
-<link rel="icon" href="assets/favicon.png">
+<link rel="icon" href="assets/favicon.png?v=2">
 <meta property="og:title" content="ReflectaFW">
 <meta property="og:description" content="A standalone firmware build for reflective LCD (RLCD) monitors.">
-<meta property="og:image" content="https://reflectafw.cevtuo.com/assets/cover.png">
+<meta property="og:image" content="https://reflectafw.cevtuo.com/assets/cover.png?v=2">
 <style>
   :root{--ink:#111;--muted:#666;--line:#ddd;--bg:#fff;--soft:#f6f6f4}
   *{box-sizing:border-box}
@@ -55,6 +55,11 @@
   code{font:12.5px ui-monospace,Menlo,monospace;background:var(--soft);padding:1px 5px;border:1px solid var(--line)}
   footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0 40px;color:var(--muted);font-size:13px}
   footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+  .screens{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 8px}
+  .screens figure{margin:0;border:1px solid var(--line);background:var(--soft)}
+  .screens img{display:block;width:100%;height:auto}
+  .screens figcaption{font:11.5px/1.5 ui-monospace,Menlo,monospace;color:var(--muted);padding:6px 8px;border-top:1px solid var(--line)}
+  @media(max-width:640px){.screens{grid-template-columns:1fr}}
   html[data-lang="en"] [data-lang="zh"]{display:none}
   html[data-lang="zh"] [data-lang="en"]{display:none}
 </style>
@@ -64,6 +69,7 @@
   <a class="mark" href="#top" aria-label="ReflectaFW">RF</a>
   <a class="brand" href="#top">ReflectaFW</a>
   <nav aria-label="Main">
+    <a href="#screens" data-lang="en">Screens</a><a href="#screens" data-lang="zh">截图</a>
     <a href="#features" data-lang="en">Features</a><a href="#features" data-lang="zh">功能</a>
     <a href="#inside" data-lang="en">Inside</a><a href="#inside" data-lang="zh">内部实现</a>
     <a href="#specs" data-lang="en">Specs</a><a href="#specs" data-lang="zh">规格</a>
@@ -89,6 +95,14 @@
   <p data-lang="en">Everything in the image is stored in the monitor's single SPI NOR flash. The image is built from the ground up for this board: three EDID copies, the DDC capability string, a parameter table, an OSD glyph atlas and two small code hooks are all patched in place, with checksums recalculated after every table edit.</p>
   <p data-lang="zh">ReflectaFW 是面向 Realtek RTD2556 缩放芯片平台 RLCD 显示器的独立固件镜像，大小 1,048,576 字节。整体为黑白极简风格：克制的 <b>RF</b> 开机标记、低默认亮度、自有显示身份，以及一层用于阅读与功耗控制的小型运行时逻辑。</p>
   <p data-lang="zh">镜像全部内容存放在显示器单颗 SPI NOR flash 中：三份 EDID 副本、DDC 能力字符串、参数默认表、OSD 字形图集与两处代码钩子均在原地址区间内改写，并在每次修改表项后重算校验和。</p>
+
+  <h2 id="screens" data-lang="en">Screens</h2><h2 id="screens" data-lang="zh">页面截图</h2>
+  <div class="screens">
+    <figure><img src="assets/shots/site-en.png?v=2" alt="ReflectaFW site — English home" loading="lazy"><figcaption>site-en · English home (default)</figcaption></figure>
+    <figure><img src="assets/shots/site-zh.png?v=2" alt="ReflectaFW 站点 — 中文首页" loading="lazy"><figcaption>site-zh · 中文首页（切换）</figcaption></figure>
+    <figure><img src="assets/shots/site-inside.png?v=2" alt="Inside the image section" loading="lazy"><figcaption>site-inside · Inside the image</figcaption></figure>
+    <figure><img src="assets/shots/site-mobile.png?v=2" alt="ReflectaFW mobile view" loading="lazy"><figcaption>site-mobile · 390px</figcaption></figure>
+  </div>
 
   <h2 id="features" data-lang="en">Features</h2><h2 id="features" data-lang="zh">功能明细</h2>
   <ul class="feat">
@@ -153,6 +167,14 @@
   <p data-lang="en">The base block's four 18-byte descriptors carry monitor name and serial string; both are rewritten along with the PNP ID and product code. The CEA-861 extension gets a second Video Data Block: <code>40 06 1F 13 20 21 22 05</code> (tag 2, length 6, VICs 31/19/32/33/34/5). The DTD is moved to the new block end and <code>dtd_offset</code> is updated (31→38 for the two DP blocks, 49→56 for the HDMI block). Both checksum bytes are recomputed so each 128-byte block sums to 0.</p>
   <p data-lang="zh">base 块内四个 18 字节描述符中的显示器名与序列号字符串连同 PNP ID、产品码一并改写。CEA-861 扩展块追加第二组 Video Data Block：<code>40 06 1F 13 20 21 22 05</code>（tag 2，长度 6，VIC 31/19/32/33/34/5）；DTD 移到新块之后并更新 <code>dtd_offset</code>（两份 DP 块 31→38，HDMI 块 49→56），重算校验字节使每个 128 字节块之和为 0。</p>
 
+  <h3 data-lang="en">Design notes &amp; analysis</h3><h3 data-lang="zh">设计说明与分析</h3>
+  <p data-lang="en"><b>Why brightness 10.</b> Reflective LCDs are read in ambient light; at a low default the panel stays comfortable for long sessions, and the boot hook makes the value explicit rather than relying on the parameter table alone.</p>
+  <p data-lang="en"><b>Why extra timings.</b> The stock timing list only carried 480p/720p60/1080p60. Adding 720p50 and 1080p24/25/30/50/1080i60 lets common media rates fit without dropping frames; the CEA block was extended in place and the DTD moved, keeping every checksum valid.</p>
+  <p data-lang="en"><b>What is experimental.</b> The runtime layer (reading mode, memory, timed dimming, PWM, input lock, custom VCP) is hand-assembled 8051 code placed in free flash; its XDATA addresses and dispatch points are static estimates and have not been validated on hardware. Treat the base data edits as stable and the runtime layer as a prototype.</p>
+  <p data-lang="zh"><b>为什么默认亮度是 10。</b>反射屏在环境光下阅读，默认低亮度更耐看；启动钩子直接从常量取值，避免只依赖参数表一个字节。</p>
+  <p data-lang="zh"><b>为什么扩展时序。</b>原始模式列表只有 480p / 720p60 / 1080p60。加入 720p50 与 1080p24/25/30/50、1080i60 可覆盖常见片源帧率；CEA 块在原位扩展并后移 DTD，所有校验和保持有效。</p>
+  <p data-lang="zh"><b>哪些是实验性的。</b>运行时层（阅读模式、亮度记忆、定时降亮、PWM、输入锁定、自定义 VCP）是写入空闲 flash 的手工汇编 8051 代码，其 XDATA 地址与分发入口为静态推断，未在硬件上验证。请把基础数据改动视为稳定，把运行时层视为原型。</p>
+
   <div class="warn" id="risk">
     <b data-lang="en">⚠ Risk notice</b><b data-lang="zh">⚠ 风险提示</b>
     <p data-lang="en">Flashing firmware carries risk: an interrupted write or a wrong image can leave the monitor unable to boot. This is an experimental build. Unless you fully understand and accept the risk, please do not attempt to flash it.</p>
@@ -212,7 +234,8 @@
     document.title = lang==='zh' ? 'ReflectaFW — 反射式 LCD 显示器固件' : 'ReflectaFW — Firmware for reflective LCD monitors';
   }
   btn.addEventListener('click',function(){ set(root.getAttribute('data-lang')==='en'?'zh':'en'); });
-  set('en');
+  var q=new URLSearchParams(location.search).get('lang');
+  set(q==='zh'?'zh':'en');
 })();
 </script>
 </body>

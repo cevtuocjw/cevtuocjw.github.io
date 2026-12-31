@@ -17,10 +17,13 @@
    "platform": "RLCD · Realtek RTD2556 · 1 MiB SPI flash",
    "status": "beta",
    "statusLabel": "Experimental",
-   "logo": "assets/logos/reflectafw.png",
-   "cover": "assets/shots/reflectafw-cover.png",
+   "logo": "assets/logos/reflectafw.png?v=3",
+   "cover": "assets/shots/reflectafw-site-en.png",
    "gallery": [
-    "assets/shots/reflectafw-cover.png"
+    "assets/shots/reflectafw-site-en.png",
+    "assets/shots/reflectafw-site-zh.png",
+    "assets/shots/reflectafw-site-inside.png",
+    "assets/shots/reflectafw-site-mobile.png"
    ],
    "tagline": "A standalone firmware image for RLCD monitors on the Realtek RTD2556 platform — low default brightness, its own EDID and DDC identity, extra video timings and a set of experimental control features.",
    "features": [
