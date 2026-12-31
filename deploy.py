@@ -75,7 +75,9 @@ def sync_once(dry: bool) -> bool:
     remote = {x["path"]: x["sha"] for x in tree.get("tree", []) if x.get("type") == "blob"}
 
     # p/*.html are generated project pages; include any that differ (e.g. new GitHub link).
-    files = list(DEPLOY_FILES) + [str(x.relative_to(ROOT)) for x in sorted((ROOT / "p").glob("*.html"))]
+    extra = [str(x.relative_to(ROOT)) for x in sorted((ROOT / "reflectafw-site").rglob("*")) if x.is_file()] if (ROOT / "reflectafw-site").exists() else []
+    extra += ["assets/logos/reflectafw.png", "assets/shots/reflectafw-cover.png"]
+    files = list(DEPLOY_FILES) + [str(x.relative_to(ROOT)) for x in sorted((ROOT / "p").glob("*.html"))] + extra
     changed = []
     for rel in files:
         f = ROOT / rel

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ReflectaFW — CEVTUOGRND APPS</title>
+<meta name="description" content="A standalone firmware image for RLCD monitors on the Realtek RTD2556 platform — low default brightness, its own EDID and DDC identity, extra video timings and a set of experimental control features."/>
+<link rel="icon" href="/assets/favicon.png"/>
+<meta property="og:title" content="ReflectaFW — CEVTUOGRND APPS"/>
+<meta property="og:description" content="A standalone firmware image for RLCD monitors on the Realtek RTD2556 platform — low default brightness, its own EDID and DDC identity, extra video timings and a set of experimental control features."/>
+<meta property="og:image" content="/assets/shots/reflectafw-cover.png"/>
+<link rel="stylesheet" href="/assets/css/site.css"/>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__in">
+    <nav class="topbar__side topbar__side--left" aria-label="Primary">
+      <a href="/index.html">INDEX</a>
+      <a href="/stats.html">STATS</a>
+    </nav>
+    <a class="wordmark" href="/index.html" aria-label="CEVTUOGRND APPS home"><img src="/assets/favicon.png" alt="" aria-hidden="true"><span>CEVTUOGRND APPS</span></a>
+    <nav class="topbar__side topbar__side--right" aria-label="Elsewhere">
+      <a class="mobile-stats" href="/stats.html">STATS</a>
+      <a href="https://github.com/cevtuocjw" target="_blank" rel="noopener">GITHUB ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="detail">
+  <div class="crumbs"><a href="/index.html">INDEX</a><span>/</span><span>reflectafw</span></div>
+  <div class="quicklinks" role="group" aria-label="Links"><a class="primary" href="https://reflectafw.cevtuo.com/" target="_blank" rel="noopener">Open distribution page ↗</a><a class="" href="https://reflectafw.cevtuo.com/dist/ReflectaFW_v5c_experimental_1MiB.bin" target="_blank" rel="noopener">Download firmware (1 MiB) ↓</a><a class="" href="https://github.com/cevtuocjw/ReflectaFW" target="_blank" rel="noopener">GitHub ↗</a></div>
+  <div class="detail__grid">
+    <div class="media">
+      <div class="stage"><img id="stage" src="/assets/shots/reflectafw-cover.png" alt="ReflectaFW screenshot"></div>
+      
+    </div>
+    <aside class="info">
+      <img class="p-logo" src="/assets/logos/reflectafw.png" alt="ReflectaFW 标识">
+      <p class="p-cat">RLCD FIRMWARE · REALTEK RTD2556 · 8051 · 1 MiB SPI FLASH · 2026-12-31</p>
+      <h1 class="p-title">ReflectaFW</h1>
+      <p class="p-cn">Standalone firmware for reflective LCD monitors</p>
+      <p class="p-tagline">A standalone firmware image for RLCD monitors on the Realtek RTD2556 platform — low default brightness, its own EDID and DDC identity, extra video timings and a set of experimental control features.</p>
+      <div class="p-body"><p>ReflectaFW is a self-contained firmware image written for RLCD monitors built on the Realtek RTD2556 platform. It boots with a restrained black-and-white mark, starts at a low default brightness, identifies the display with its own EDID and DDC identity, and exposes extra timing and control features for everyday reading.</p><p>The image is 1,048,576 bytes and is written to the monitor&#x27;s SPI flash. It is an experimental build: review the feature tags and read the flashing notes carefully before writing.</p></div>
+      <ul class="p-features"><li><b>Low default brightness</b><span>Boots at brightness 10 — gentle from the first second.</span></li><li><b>Own EDID identity</b><span>Manufacturer CJW, name CJW-RLCD, serial CJW-20261231, product code 0x1501; all three EDID blocks rebuilt with fresh checksums.</span></li><li><b>DDC model tag</b><span>Monitor model reports as CJW in the DDC capability string.</span></li><li><b>Extended video timings</b><span>Adds 1080p50, 720p50, 1080p24/25/30 and 1080i60 for wider source compatibility.</span></li><li><b>Black-and-white boot mark</b><span>Minimal RF lettering as the power-on splash, stored as a packed glyph atlas.</span></li><li><b>Reading mode (experimental)</b><span>Extreme-dim preset: brightness 10, RGB gain 42, contrast 52; toggled via custom DDC VCP.</span></li><li><b>Brightness memory (experimental)</b><span>Records the last brightness value and restores it at boot.</span></li><li><b>Timed dimming &amp; sleep countdown (experimental)</b><span>A 1-second tick slowly lowers brightness and counts down toward low-power mode.</span></li><li><b>Flicker-reduced front light (experimental)</b><span>Raises the front-light PWM frequency.</span></li><li><b>Input lock (experimental)</b><span>Keeps the selected input instead of switching on hot-plug.</span></li><li><b>Custom DDC VCPs (experimental)</b><span>E4–E8: reading mode on/off, sleep timer, firmware version, input lock.</span></li><li><b>No-signal auto sleep (experimental)</b><span>Counts idle time without a signal and drops into low power.</span></li><li><b>Standby extras (experimental)</b><span>Reserved entry points for standby clock, screensaver, multi-frame boot animation and dual-image check.</span></li></ul>
+      <table class="p-meta">
+        <tr><th>Platform</th><td>RLCD · Realtek RTD2556 · 1 MiB SPI flash</td></tr>
+        <tr><th>Version</th><td>v5c · experimental</td></tr>
+        <tr><th>Updated</th><td>2026-12-31</td></tr>
+        <tr><th>Status</th><td>Experimental</td></tr>
+      </table>
+      <div class="p-actions">
+      <a class="btn" href="https://reflectafw.cevtuo.com/dist/ReflectaFW_v5c_experimental_1MiB.bin" target="_blank" rel="noopener">Download firmware (1 MiB) ↓</a>
+      <a class="ghost" href="https://github.com/cevtuocjw/ReflectaFW" target="_blank" rel="noopener">GITHUB 源码 ↗</a>
+      <a class="ghost" href="https://reflectafw.cevtuo.com/" target="_blank" rel="noopener">Open distribution page ↗</a>
+      </div>
+      <p class="note">1,048,576 bytes · SHA-256 912bee0f8d3f45e33b22e1a485717321b8b47c4e969f68dfcb989b7509d6d622 · Experimental build. Flashing firmware carries risk — please do not attempt unless you accept the risk.</p>
+    </aside>
+  </div>
+  
+  <section class="next">
+  <a href="/p/f4d.html">
+    <span>NEXT PROJECT</span>
+    <b>CEVTUO F4D</b>
+    <i>A quiet macOS companion utility →</i>
+  </a>
+</section>
+</main>
+<footer class="footer">
+  <div>© 2026 CEVTUOGRND APPS</div>
+  <div class="fine">apps.cevtuogrnd.com · 所有软件由 CEVTUO 独立构建</div>
+  <div><a href="/index.html">APPS</a> &nbsp;·&nbsp; <a href="/stats.html">STATS</a> &nbsp;·&nbsp; <a href="/privacy.html">PRIVACY</a></div>
+</footer>
+<script src="/assets/js/project.js" defer></script>
+</body>
+</html>

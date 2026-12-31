@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReflectaFW — Firmware for reflective LCD monitors</title>
+<meta name="description" content="ReflectaFW — a standalone firmware build for reflective LCD (RLCD) monitors on the Realtek RTD2556 platform.">
+<link rel="icon" href="assets/favicon.png">
+<meta property="og:title" content="ReflectaFW">
+<meta property="og:description" content="A standalone firmware build for reflective LCD (RLCD) monitors.">
+<meta property="og:image" content="https://reflectafw.cevtuo.com/assets/cover.png">
+<style>
+  :root{--ink:#111;--muted:#666;--line:#ddd;--bg:#fff;--soft:#f6f6f4}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB",sans-serif}
+  a{color:var(--ink);text-underline-offset:3px}
+  .wrap{max-width:780px;margin:0 auto;padding:0 22px}
+  header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5}
+  .top .wrap{display:flex;align-items:center;gap:14px;height:58px}
+  .mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;background:#000;color:#fff;
+    font-weight:700;font-size:15px;letter-spacing:.04em;text-decoration:none}
+  .brand{font-weight:700;letter-spacing:.02em;text-decoration:none;font-size:17px}
+  nav{margin-left:auto;display:flex;gap:16px;align-items:center;font-size:13.5px}
+  nav a{text-decoration:none;color:var(--muted)}
+  nav a:hover{color:var(--ink)}
+  .lang{border:1px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-size:12.5px;padding:3px 9px;cursor:pointer}
+  .lang:hover{background:#000;color:#fff}
+  main{padding:52px 0 30px}
+  h1{font-size:44px;line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 22px;max-width:62ch}
+  .meta{font:12.5px/1.5 ui-monospace,Menlo,monospace;color:var(--muted);margin:0 0 26px;letter-spacing:.02em}
+  .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+  .btn,button.btn{display:inline-block;border:1px solid #000;background:#000;color:#fff;padding:10px 16px;text-decoration:none;
+    font-size:14px;line-height:1.3;cursor:pointer}
+  .btn.ghost{background:#fff;color:#000}
+  .btn:hover{opacity:.88}
+  h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:46px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  p{margin:0 0 14px}
+  ul.feat{list-style:none;padding:0;margin:0}
+  ul.feat li{border-bottom:1px solid var(--line);padding:11px 0}
+  ul.feat li b{display:block;font-weight:600;font-size:15px}
+  ul.feat li span{color:var(--muted);font-size:14px}
+  .tag{display:inline-block;font:11.5px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);color:var(--muted);padding:1px 6px;margin-left:8px;vertical-align:2px}
+  .file{border:1px solid var(--line);padding:14px 16px;background:var(--soft);font:12.5px/1.7 ui-monospace,Menlo,monospace;word-break:break-all;margin:0 0 12px}
+  .warn{border:1px solid #000;padding:16px 18px;margin:26px 0 0;background:#fff}
+  .warn b{display:block;margin-bottom:4px;letter-spacing:.04em}
+  ol.steps{padding-left:22px;margin:0}
+  ol.steps li{margin-bottom:9px;padding-left:4px}
+  code{font:12.5px ui-monospace,Menlo,monospace;background:var(--soft);padding:1px 5px;border:1px solid var(--line)}
+  footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0 40px;color:var(--muted);font-size:13px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+  html[data-lang="en"] [data-lang="zh"]{display:none}
+  html[data-lang="zh"] [data-lang="en"]{display:none}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="#top" aria-label="ReflectaFW">RF</a>
+  <a class="brand" href="#top">ReflectaFW</a>
+  <nav aria-label="Main">
+    <a href="#features" data-lang="en">Features</a><a href="#features" data-lang="zh">功能</a>
+    <a href="#firmware" data-lang="en">Firmware</a><a href="#firmware" data-lang="zh">固件</a>
+    <a href="#flashing" data-lang="en">Flashing</a><a href="#flashing" data-lang="zh">刷写</a>
+    <a href="https://github.com/cevtuocjw/ReflectaFW" target="_blank" rel="noopener">GitHub ↗</a>
+    <button class="lang" id="langBtn" type="button" aria-label="Switch language">中文</button>
+  </nav>
+</div></header>
+
+<main class="wrap" id="top">
+  <h1>ReflectaFW</h1>
+  <p class="lead" data-lang="en">A standalone firmware build for reflective LCD (RLCD) monitors — quiet, bright-agnostic and made for long reading sessions.</p>
+  <p class="lead" data-lang="zh">为反射式液晶（RLCD）显示器独立制作的固件——安静、低亮度友好，适合长时间阅读。</p>
+  <p class="meta">Realtek RTD2556 · 8051 · 1 MiB SPI flash · v5c experimental · 2026-12-31</p>
+  <div class="btnrow">
+    <a class="btn" href="dist/ReflectaFW_v5c_experimental_1MiB.bin" download data-lang="en">Download firmware (1 MiB) ↓</a>
+    <a class="btn" href="dist/ReflectaFW_v5c_experimental_1MiB.bin" download data-lang="zh">下载固件（1 MiB）↓</a>
+    <a class="btn ghost" href="https://github.com/cevtuocjw/ReflectaFW" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+
+  <h2 data-lang="en">Overview</h2><h2 data-lang="zh">概述</h2>
+  <p data-lang="en">ReflectaFW is a self-contained firmware image written for RLCD monitors built on the Realtek RTD2556 platform. It boots with a restrained black-and-white mark, starts at a low default brightness, identifies the display with its own EDID and DDC identity, and exposes extra timing and control features for everyday reading.</p>
+  <p data-lang="en">The image is 1,048,576 bytes and is written to the monitor's SPI flash. It is an experimental build: review the feature tags below and read the flashing notes carefully before writing.</p>
+  <p data-lang="zh">ReflectaFW 是面向 Realtek RTD2556 平台反射式液晶（RLCD）显示器编写的独立固件镜像。开机显示克制的黑白标记，默认以低亮度点亮，使用自己的 EDID 与 DDC 标识，并提供额外的显示时序与控制功能，适合日常阅读。</p>
+  <p data-lang="zh">镜像大小 1,048,576 字节，写入显示器的 SPI flash。当前为实验版本：请先查看下方功能标记并仔细阅读刷写说明。</p>
+
+  <h2 id="features" data-lang="en">Features</h2><h2 data-lang="zh">功能</h2>
+  <ul class="feat">
+    <li data-lang="en"><b>Low default brightness</b><span>Boots at brightness 10 instead of a harsh default — gentle on the eyes from the first second.</span></li>
+    <li data-lang="zh"><b>默认低亮度</b><span>开机默认亮度 10，而不是刺眼的默认值，第一秒起就柔和护眼。</span></li>
+    <li data-lang="en"><b>Own EDID identity</b><span>Manufacturer CJW, display name CJW-RLCD, serial CJW-20261231, product code 0x1501 — all three EDID blocks rebuilt with fresh checksums.</span></li>
+    <li data-lang="zh"><b>独立 EDID 标识</b><span>厂商 CJW、显示器名 CJW-RLCD、序列号 CJW-20261231、产品码 0x1501，三份 EDID 副本全部重算校验和。</span></li>
+    <li data-lang="en"><b>DDC model tag</b><span>Monitor model reports as CJW in the DDC capability string.</span></li>
+    <li data-lang="zh"><b>DDC 型号标识</b><span>DDC 能力字符串中的型号标识为 CJW。</span></li>
+    <li data-lang="en"><b>Extended video timings</b><span>Adds 1080p50, 720p50, 1080p24/25/30 and 1080i60 to the supported timing list for wider source compatibility.</span></li>
+    <li data-lang="zh"><b>扩展视频时序</b><span>在原有模式基础上增加 1080p50、720p50、1080p24/25/30、1080i60，兼容更多信号源。</span></li>
+    <li data-lang="en"><b>Black-and-white boot mark</b><span>A minimal “RF” mark replaces the factory splash, stored as a packed glyph atlas.</span></li>
+    <li data-lang="zh"><b>黑白开机标记</b><span>以极简的 “RF” 字母标记作为开机画面，使用压缩字形图集存储。</span></li>
+
+    <li data-lang="en"><b>Reading mode<span class="tag">experimental</span></b><span>Extreme-dim preset: brightness 10, RGB gain 42, contrast 52 — toggled through a custom DDC VCP.</span></li>
+    <li data-lang="zh"><b>阅读模式<span class="tag">实验</span></b><span>极暗预设：亮度 10、RGB 增益 42、对比度 52，通过自定义 DDC VCP 切换。</span></li>
+    <li data-lang="en"><b>Brightness memory<span class="tag">experimental</span></b><span>A slot records the last brightness value so the monitor can restore it at boot.</span></li>
+    <li data-lang="zh"><b>亮度记忆<span class="tag">实验</span></b><span>记录上次亮度值，开机时恢复。</span></li>
+    <li data-lang="en"><b>Timed dimming &amp; sleep countdown<span class="tag">experimental</span></b><span>A 1-second tick slowly lowers brightness and counts down a sleep timer toward low-power mode.</span></li>
+    <li data-lang="zh"><b>定时降亮与睡眠倒计时<span class="tag">实验</span></b><span>1 秒节拍自动缓慢降低亮度，并做睡眠倒计时，到点进入低功耗。</span></li>
+    <li data-lang="en"><b>Flicker-reduced front light<span class="tag">experimental</span></b><span>Raises the PWM frequency used for the front light.</span></li>
+    <li data-lang="zh"><b>无频闪前光<span class="tag">实验</span></b><span>提高前光 PWM 频率，降低频闪感。</span></li>
+    <li data-lang="en"><b>Input lock<span class="tag">experimental</span></b><span>Keeps the selected input instead of switching on cable hot-plug.</span></li>
+    <li data-lang="zh"><b>输入源锁定<span class="tag">实验</span></b><span>锁定当前输入源，不再因插拔线自动切换。</span></li>
+    <li data-lang="en"><b>Custom DDC VCPs<span class="tag">experimental</span></b><span>E4–E8: reading mode on/off, sleep timer, firmware version, input lock.</span></li>
+    <li data-lang="zh"><b>自定义 DDC VCP<span class="tag">实验</span></b><span>E4–E8：阅读模式开/关、睡眠定时、固件版本、输入源锁定。</span></li>
+    <li data-lang="en"><b>No-signal auto sleep<span class="tag">experimental</span></b><span>Counts idle time without a signal and drops into low-power mode.</span></li>
+    <li data-lang="zh"><b>无信号自动息屏<span class="tag">实验</span></b><span>无信号时累计时长并进入低功耗。</span></li>
+    <li data-lang="en"><b>Standby extras<span class="tag">experimental</span></b><span>Reserved entry points for a standby clock, screensaver, multi-frame boot animation and dual-image check.</span></li>
+    <li data-lang="zh"><b>待机扩展<span class="tag">实验</span></b><span>预留待机时钟、屏保、多帧开机动画、双镜像校验入口。</span></li>
+  </ul>
+
+  <h2 id="firmware" data-lang="en">Firmware</h2><h2 data-lang="zh">固件文件</h2>
+  <div class="file">
+    ReflectaFW_v5c_experimental_1MiB.bin<br>
+    1,048,576 bytes · SPI flash image<br>
+    SHA-256 912bee0f8d3f45e33b22e1a485717321b8b47c4e969f68dfcb989b7509d6d622
+  </div>
+  <p data-lang="en"><a href="dist/ReflectaFW_v5c_experimental_1MiB.bin" download>Download the firmware image</a> · <a href="dist/SHA256SUMS.txt">SHA256SUMS.txt</a></p>
+  <p data-lang="zh"><a href="dist/ReflectaFW_v5c_experimental_1MiB.bin" download>下载固件镜像</a> · <a href="dist/SHA256SUMS.txt">SHA256SUMS.txt</a></p>
+
+  <h2 id="flashing" data-lang="en">Flashing notes</h2><h2 data-lang="zh">刷写说明</h2>
+  <p data-lang="en">ReflectaFW is a complete 1 MiB SPI flash image. It is written to the monitor's flash chip either with a hardware programmer or over the monitor's DDC line.</p>
+  <p data-lang="zh">ReflectaFW 是完整的 1 MiB SPI flash 镜像，可通过硬件编程器或显示器的 DDC 线写入 flash 芯片。</p>
+  <ol class="steps">
+    <li data-lang="en"><b>Back up first.</b> Read and save the flash contents before writing anything.</li>
+    <li data-lang="zh"><b>先备份。</b>写入前先完整读出并保存原始 flash 内容。</li>
+    <li data-lang="en"><b>Hardware programmer:</b> CH341A (3.3 V) or any SPI programmer with a SOP-8 clip on the 8-pin SPI flash (1 MiB, JEDEC <code>5E 60 14</code>).</li>
+    <li data-lang="zh"><b>硬件编程器：</b>CH341A（3.3V 档）或任意 SPI 编程器，用 SOP-8 夹子夹住 8 脚 SPI flash（1 MiB，JEDEC <code>5E 60 14</code>）。</li>
+    <li data-lang="en"><b>DDC route:</b> Realtek ISP over the DDC lines (I²C address <code>0x4A</code>) — write the 4 KB sectors that changed, or the whole 1 MiB image.</li>
+    <li data-lang="zh"><b>DDC 通路：</b>Realtek ISP 挂在 DDC 线（I²C 地址 <code>0x4A</code>），可写入变动的 4 KB 扇区或整片 1 MiB 镜像。</li>
+    <li data-lang="en"><b>Verify after writing.</b> Read back the flash and confirm the SHA-256 matches the value above.</li>
+    <li data-lang="zh"><b>写后校验。</b>读回 flash，确认 SHA-256 与上方一致。</li>
+    <li data-lang="en"><b>Power cycle.</b> Disconnect power, reconnect, and check the boot mark, display name and default brightness.</li>
+    <li data-lang="zh"><b>重新上电。</b>断电再上电，检查开机画面、显示器名称和默认亮度。</li>
+  </ol>
+
+  <div class="warn" id="risk">
+    <b data-lang="en">⚠ Risk notice</b><b data-lang="zh">⚠ 风险提示</b>
+    <p data-lang="en">Flashing firmware carries risk: an interrupted write or a wrong image can leave the monitor unable to boot. This is an experimental build. Unless you fully understand and accept the risk, please do not attempt to flash it.</p>
+    <p data-lang="zh">固件刷机有风险：写入中断或刷入错误镜像可能导致显示器无法开机。本固件为实验版本，如非充分理解并愿意承担风险，请尽量勿尝试。</p>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <span>ReflectaFW · 2026</span>
+  <span><a href="https://github.com/cevtuocjw/ReflectaFW" target="_blank" rel="noopener">github.com/cevtuocjw/ReflectaFW ↗</a></span>
+</div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('langBtn');
+  function set(lang){
+    root.setAttribute('data-lang',lang); root.setAttribute('lang',lang==='zh'?'zh-CN':'en');
+    btn.textContent = lang==='en' ? '中文' : 'EN';
+    document.title = lang==='zh' ? 'ReflectaFW — 反射式 LCD 显示器固件' : 'ReflectaFW — Firmware for reflective LCD monitors';
+  }
+  btn.addEventListener('click',function(){ set(root.getAttribute('data-lang')==='en'?'zh':'en'); });
+  set('en');
+})();
+</script>
+</body>
+</html>

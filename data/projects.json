@@ -1,1453 +1,1549 @@
 {
-  "site": {
-    "wordmark": "CEVTUOGRND",
-    "tagline": "APPS & TOOLS",
-    "intro": "c_jw*",
-    "year": "2026",
-    "description": "CEVTUOGRND APPS — 软件、工具与实验。"
-  },
-  "projects": [
+ "site": {
+  "wordmark": "CEVTUOGRND",
+  "tagline": "APPS & TOOLS",
+  "intro": "c_jw*",
+  "year": "2026",
+  "description": "CEVTUOGRND APPS — 软件、工具与实验。"
+ },
+ "projects": [
+  {
+   "slug": "reflectafw",
+   "name": "ReflectaFW",
+   "cn": "Standalone firmware for reflective LCD monitors",
+   "category": "RLCD FIRMWARE · REALTEK RTD2556 · 8051 · 1 MiB SPI FLASH",
+   "date": "2026-12-31",
+   "version": "v5c · experimental",
+   "platform": "RLCD · Realtek RTD2556 · 1 MiB SPI flash",
+   "status": "beta",
+   "statusLabel": "Experimental",
+   "logo": "assets/logos/reflectafw.png",
+   "cover": "assets/shots/reflectafw-cover.png",
+   "gallery": [
+    "assets/shots/reflectafw-cover.png"
+   ],
+   "tagline": "A standalone firmware image for RLCD monitors on the Realtek RTD2556 platform — low default brightness, its own EDID and DDC identity, extra video timings and a set of experimental control features.",
+   "features": [
+    [
+     "Low default brightness",
+     "Boots at brightness 10 — gentle from the first second."
+    ],
+    [
+     "Own EDID identity",
+     "Manufacturer CJW, name CJW-RLCD, serial CJW-20261231, product code 0x1501; all three EDID blocks rebuilt with fresh checksums."
+    ],
+    [
+     "DDC model tag",
+     "Monitor model reports as CJW in the DDC capability string."
+    ],
+    [
+     "Extended video timings",
+     "Adds 1080p50, 720p50, 1080p24/25/30 and 1080i60 for wider source compatibility."
+    ],
+    [
+     "Black-and-white boot mark",
+     "Minimal RF lettering as the power-on splash, stored as a packed glyph atlas."
+    ],
+    [
+     "Reading mode (experimental)",
+     "Extreme-dim preset: brightness 10, RGB gain 42, contrast 52; toggled via custom DDC VCP."
+    ],
+    [
+     "Brightness memory (experimental)",
+     "Records the last brightness value and restores it at boot."
+    ],
+    [
+     "Timed dimming & sleep countdown (experimental)",
+     "A 1-second tick slowly lowers brightness and counts down toward low-power mode."
+    ],
+    [
+     "Flicker-reduced front light (experimental)",
+     "Raises the front-light PWM frequency."
+    ],
+    [
+     "Input lock (experimental)",
+     "Keeps the selected input instead of switching on hot-plug."
+    ],
+    [
+     "Custom DDC VCPs (experimental)",
+     "E4–E8: reading mode on/off, sleep timer, firmware version, input lock."
+    ],
+    [
+     "No-signal auto sleep (experimental)",
+     "Counts idle time without a signal and drops into low power."
+    ],
+    [
+     "Standby extras (experimental)",
+     "Reserved entry points for standby clock, screensaver, multi-frame boot animation and dual-image check."
+    ]
+   ],
+   "links": {
+    "download": "https://reflectafw.cevtuo.com/dist/ReflectaFW_v5c_experimental_1MiB.bin",
+    "downloadLabel": "Download firmware (1 MiB) ↓",
+    "page": "https://reflectafw.cevtuo.com/",
+    "pageLabel": "Open distribution page ↗",
+    "pageNewTab": true,
+    "github": "https://github.com/cevtuocjw/ReflectaFW"
+   },
+   "href": "/p/reflectafw.html",
+   "topLinks": [
     {
-      "slug": "f4d",
-      "name": "CEVTUO F4D",
-      "cn": "下载影视 · 片名或链接 → 在线片源 → Downie 4 整季下载",
-      "category": "MOVIE DOWNLOADER · MACOS APP + TUNA SCRIPT · PYTHON 3.9 + DOWNIE 4",
-      "date": "2026-12-30",
-      "version": "1.0.1",
-      "platform": "macOS 12+ · Downie 4 4.13+",
-      "status": "released",
-      "statusLabel": "已发布",
-      "logo": "assets/logos/f4d.png",
-      "cover": "assets/shots/f4d-cover.jpg",
-      "gallery": [
-        "assets/shots/f4d-cover.jpg",
-        "assets/shots/f4d-builder.jpg",
-        "assets/shots/f4d-cases.jpg",
-        "assets/shots/f4d-demo.jpg"
-      ],
-      "tagline": "Cevtuo F4D 是一个 macOS 图形程序（附 Tuna 脚本）：输入片名年份、条目链接、播放页链接或 m3u8 地址，自动找在线片源、真校验能播，再交给 Downie 4 下载；电视剧整季一次下完。",
-      "features": [
-        [
-          "六种输入都认",
-          "条目链接 / id: / 播放页链接 / IMDb / TMDB / 片名+年份 / 剪贴板；歧义片名只列候选不下载、不弹窗。"
-        ],
-        [
-          "国外引擎 + 站点直搜",
-          "先直搜目标站点，再按 google → brave → duckduckgo → bing 顺序找候选（不用百度）；被拦引擎自动冷却跳下一个，DuckDuckGo 稳定可用。"
-        ],
-        [
-          "真校验三道关",
-          "GET Range 拉主清单 → 取最高 BANDWIDTH 变体 → 子清单必须有 #EXTINF → 首片 ts 200/206 且非空；通过的按分辨率排序，首个主源、其余备源。"
-        ],
-        [
-          "失败自动换源",
-          "Downie 并发 3；空槽位 + 45 秒宽限仍无 .downiepart / 完成记录 → 判源失败换下一个备源重提交；Downie 被杀 25 秒内自动拉起续上。"
-        ],
-        [
-          "整季一次下完",
-          "≥2 个带集号才算剧集；季号取「第二季 / Season N」；建子目录「剧名 (年份)/」，文件「剧名 S02E01.mp4」。"
-        ],
-        [
-          "图形界面（全英文黑白）",
-          "任务列表里每条线路都是按钮，一键切源重提交；暂停 / 停止 / 重试；进度与 Downie 对齐（含写入量与速度）；已结束任务默认折叠；可改保存位置；删除单条或清空记录；退出 App 不留后台进程。"
-        ],
-        [
-          "实测",
-          "米诺陶 (2026) 1080p 完成落盘 1,372,020,893 字节（3 条 1080p 线路校验通过，约 23 分钟）；甜豌豆 第二季 dry-run 6/6 集校验可播；黑客帝国 (1999) 720p。"
-        ]
-      ],
-      "links": {
-        "download": "https://f4d.cevtuo.com/dist/CEVTUO-F4D-1.0.app.zip",
-        "downloadLabel": "下载 macOS App (.zip) ↓",
-        "page": "https://f4d.cevtuo.com/",
-        "pageLabel": "打开分发页 ↗",
-        "pageNewTab": true,
-        "extra": [
-          {
-            "href": "https://f4d.cevtuo.com/#demo",
-            "label": "看演示视频 (18 s) ↗"
-          },
-          {
-            "href": "https://f4d.cevtuo.com/dist/cevtuo-f4d-1.0.zip",
-            "label": "下载 Tuna 脚本 (.zip) ↓"
-          },
-          {
-            "href": "https://f4d.cevtuo.com/#cli",
-            "label": "命令行速查 ↗"
-          }
-        ],
-        "github": "https://github.com/cevtuocjw/CEVTUO-F4D"
-      },
-      "href": "/p/f4d.html",
-      "topLinks": [
-        {
-          "href": "https://f4d.cevtuo.com/",
-          "label": "打开分发页 ↗",
-          "primary": true
-        },
-        {
-          "href": "https://f4d.cevtuo.com/dist/CEVTUO-F4D-1.0.app.zip",
-          "label": "下载 macOS App (.zip) ↓"
-        },
-        {
-          "href": "https://f4d.cevtuo.com/dist/cevtuo-f4d-1.0.zip",
-          "label": "下载 Tuna 脚本 (.zip) ↓"
-        }
-      ],
-      "note": "macOS 12+（Apple Silicon / Intel）· Downie 4（实测 4.13.9）· 图形程序约 175 KB · Tuna 动作名「下载影视」· 本页截图为实机画面。",
-      "body": [
-        "CEVTUO F4D（「下载影视」）提供 macOS 图形程序与 Tuna 脚本两种用法：输入条目链接、播放页链接、IMDb / TMDB 链接、m3u8 地址、片名+年份，或直接读剪贴板，先确定片名、年份、是否剧集和集数，再搜在线片源。",
-        "找源先直搜目标站点，再用国外搜索引擎按 google → brave → duckduckgo → bing 找候选，按站点、标题、年份和「在线观看」字样打分，噪声域名剔除。解析侧真解 m3u8：站点接口、苹果 CMS player_aaaa、var now、iframe 与页面字面量地址都认。",
-        "校验不是看链接是否存在：GET Range 拉主清单，取最高 BANDWIDTH 变体，子清单必须有 #EXTINF，再拉第一个 ts 必须 200/206 且非空。通过校验的按分辨率排序，首个做主源，其余做备源；提交给 Downie 4 的是 downie://XUOpenURL 的 m3u8 直链（HLSDirectDownloader）。",
-        "图形程序由本地后端跟踪 Downie 的 .downiepart 与成片文件：进度百分比、已写大小、速度与 Downie 对齐；每条线路都是按钮，点一下就切源重提交；支持暂停、停止、重试、已结束折叠、删除单条或清空记录、修改保存位置；遇到人机校验页面可一键交给 Downie 4 直接嗅探；退出 App 后端随之退出，不留后台进程。",
-        "实测（2026-12-30）：《米诺陶》(2026) 1080p 完整下载落盘 1,372,020,893 字节，job 状态全部完成（1/1）；《甜豌豆》第二季 dry-run 6/6 集校验可播；IMDb tt0133093 → 黑客帝国 (1999) 720p。分发页 https://f4d.cevtuo.com/（纯黑白，含 18 秒演示视频与命令行速查）。"
-      ]
+     "href": "https://reflectafw.cevtuo.com/",
+     "label": "Open distribution page ↗",
+     "primary": true
     },
     {
-      "slug": "capperr",
-      "name": "CEVTUO CAPPERR",
-      "cn": "Kindle KOReader 阅读统计插件 · 只读 SQLite → HTTPS → 多设备合并",
-      "category": "READING TELEMETRY · KOREADER PLUGIN · LUAJIT / LUA",
-      "date": "2026-12-28",
-      "version": "1.3.0",
-      "platform": "Kindle 5.x / KOReader v2026.07.1",
-      "status": "released",
-      "statusLabel": "已发布",
-      "logo": "assets/logos/capperr-v2.png",
-      "cover": "assets/shots/capperr-cover-v3.jpg",
-      "gallery": [
-        "assets/shots/capperr-cover-v3.jpg",
-        "assets/shots/capperr-triggers-v3.jpg",
-        "assets/shots/capperr-notes-v3.jpg",
-        "assets/shots/capperr-install-v3.jpg"
-      ],
-      "tagline": "Kindle KOReader 阅读统计与笔记插件：只读 statistics.sqlite3，六种触发时机（连 WiFi 后 / 关 WiFi 前 / 启动 / 关书 / 休眠 / 手动）自动 HTTPS POST 到 z.cevtuo.com/api/paperr；每天首次同步附带 KOReader 笔记写入 Notion Learn 当天折叠块；partial-MD5 文件夹分类 + deviceId 多设备合并。",
-      "body": [
-        "CEVTUO CAPPERR 是运行在 KOReader 进程内的 Lua 插件（/mnt/us/koreader/plugins/cevtuo-capperr.koplugin/），只依赖 KOReader 自带的 ljsqlite3、LuaSec 与 ltn12。读取路径：ljsqlite3 prepare()/step() 遍历 statistics.sqlite3 的 book 与 page_stat_data，PRAGMA table_info 探测列名兼容旧 schema；进度取自 page > 0 且 MAX(start_time) 的最新一行 ÷ pages；daily/hourly/monthly 在 SQL 内聚合（localtime）；cdata<int64_t> 经 tonumber() 转换。输出 schemaVersion 1 JSON：books[]（含 folder）、daily[]、hourly[]、monthly[]、totals{}、pluginVersion、deviceId、exportedAt。",
-        "自动同步触发时机（v1.3.0 共六种）：① NetworkConnected +3s（WiFi 连上后）；② NetworkDisconnecting 0s（WiFi 关闭前，8s 超时趁 socket 未断推一次）；③ KOReader 启动 +12s（补漏：启动时已在线）；④ 文档关闭 +1s；⑤ Suspend 同步（休眠前，8s 超时）；⑥ 工具菜单「导出阅读统计（CEVTUO）」手动立即推送，不受去抖限制。自动触发共享 15 分钟（minIntervalMinutes）去抖闸门；仅 HTTP 2xx 写入 lastPushAt，失败不推进时间、下次重试；仅在 NetworkMgr:isConnected() 为真时执行、绝不拉起 WiFi；http.TIMEOUT 20s（断网前/休眠 8s）。",
-        "v1.3.0 新增笔记 → Notion：在 KOReader 选中文字 → 添加笔记（或仅划线）即可，无需额外操作。每天第一次成功同步时，插件扫描 /mnt/us/news1、magzine1、oribooks1 中每本书的 sidecar（<书名>.sdr/metadata.<ext>.lua 的 annotations），取 datetime 晚于上次笔记同步时间的批注，随统计一起 POST（notes[] + notesSince + notesUntil + notesBatch）；当天后续推送不再带笔记（lastNotesPushDate 节流），次日首次同步再把区间补齐。服务端写入 Notion Learn 页面：按日期语义识别当天顶层日期 toggle（Notion date mention，如 `@December 29, 2026`，兼容纯文本 `YYYY-MM-DD`），已有当天 toggle 就直接写入其中，没有则按同样 date mention 格式新建（不会再产生 2026-12-29 纯文本重复项）；在其内新增嵌套 toggle，标题为「YYYY-MM-DD HH:mm 到 YYYY-MM-DD HH:mm KOReader 笔记」，内容为每条批注：加粗划线原文、笔记：…（若有）、灰色斜体《书名》 · 章节 · 第 N 页 · 时间；服务端按 notesBatch 去重，失败不影响统计入库。",
-        "文件夹路由与多设备合并：每次导出扫描 news1 / magzine1 / oribooks1 顶层的 epub/pdf/mobi/azw3/txt/cbz/cbr/fb2，util.partialMD5(file) 匹配 book.md5 写入 folder。服务端按 deviceId（kpw12 / scribe3）保存原始快照 data/paperr/devices/<id>.json，再按 md5（缺省 title+authors）合并：时长/页数/划线/笔记求和，progressPct 与 pages 取 lastOpen 较新设备，daily/hourly/monthly 累加。幂等判重忽略 exportedAt 的内容哈希：200 unchanged 不写盘不发布；202 committed 保存原始字节并重建 index.json。测试：main 51 / legacy 21 / nopagestat 19 / notime 4 / auto 46 = 112 条断言。",
-        "配套 cevlocalsend 接收端（CEVTUO 定制版 v1.4.9，基于 kaikozlov/localsend.koplugin v1.4.8，armv7）：点 Start server 先弹出 `cevlocalsend — Receive into folder` 三选一（news1 / magzine1 / oribooks1），选定后接收进程以 -d 写入该目录；菜单 Receive folder 可预改默认（默认 news1），插件初始化自动创建三个文件夹。v1.4.9 修复点击 Start server 无反应、勾选不了运行状态的作用域 bug。下载按钮见上方操作区。"
-      ],
-      "features": [
-        [
-          "读取路径（只读）",
-          "ljsqlite3 prepare/step 遍历；PRAGMA 探测旧 schema；WAL 模式下进程内读取；仅 SELECT/PRAGMA，零写库；SQL 内聚合 daily/hourly/monthly。"
-        ],
-        [
-          "六种自动同步触发时机",
-          "NetworkConnected +3s · NetworkDisconnecting 0s（关 WiFi 前，8s 超时）· 启动 +12s · 关书 +1s · Suspend 0s（8s 超时）· 手动菜单立即（不受 15 分钟去抖限制）。"
-        ],
-        [
-          "去抖与重试",
-          "自动触发共享 15 分钟（minIntervalMinutes）窗口；仅 2xx 更新 lastPushAt；失败不推进时间；未联网不发请求、不主动拉起 WiFi。"
-        ],
-        [
-          "笔记 → Notion（每天一次）",
-          "选中文字 → 添加笔记即可。每天首次成功同步扫描三书库 sidecar annotations（> 上次同步时间），POST notes[]；写 Notion Learn 页面当天日期 mention toggle（@December 29, 2026 样式，按日期语义匹配/新建）内的嵌套 toggle「from 到 to KOReader 笔记」；内容含加粗原文 / 笔记：… / 灰色斜体出处。"
-        ],
-        [
-          "partial-MD5 文件夹路由",
-          "每次导出扫描 news1 / magzine1 / oribooks1 顶层文件，util.partialMD5 ↔ book.md5 → folder；仪表盘「杂志」按 magzine1 归类。"
-        ],
-        [
-          "deviceId 多设备合并",
-          "服务端按设备保存 data/paperr/devices/<id>.json 快照，再按 md5（缺省 title+authors）合并：时长/页数求和、进度取较新 lastOpen、daily/hourly/monthly 累加。"
-        ],
-        [
-          "幂等与响应语义",
-          "忽略 exportedAt 的内容哈希判重：200 unchanged / 202 committed / 400 rejected / 401 token 不符 / 413 超限；202 message 附带 Notion 写入结果。"
-        ],
-        [
-          "配套 cevlocalsend v1.4.9-cevtuo",
-          "v1.4.9 修复点击 Start server 无反应（作用域 bug）；点 Start server 弹窗选 news1 / magzine1 / oribooks1 三文件夹，选定后 -d 写入；Receive folder 菜单可改默认；下载按钮见操作区。"
-        ],
-        [
-          "离线验证",
-          "112 条断言：main 51 / legacy 21 / nopagestat 19 / notime 4 / auto 46；LuaJIT + 真实 sqlite3 fixture + cdata<int64_t> 保真 shim。"
-        ]
-      ],
-      "links": {
-        "download": "https://capperr.cevtuo.com/dist/cevtuo-capperr.koplugin.zip",
-        "downloadLabel": "下载插件 (.zip) ↓",
-        "github": "https://github.com/cevtuocjw/CEVTUO-CAPPERR",
-        "page": "https://capperr.cevtuo.com/",
-        "pageLabel": "查看技术说明 ↗",
-        "pageNewTab": true,
-        "extra": [
-          {
-            "href": "https://capperr.cevtuo.com/dist/cevlocalsend-koplugin-v1.4.9-cevtuo.zip",
-            "label": "下载 cevlocalsend（三文件夹版）.zip ↓"
-          },
-          {
-            "href": "https://z.cevtuo.com/paperr",
-            "label": "打开阅读仪表盘 ↗"
-          },
-          {
-            "href": "https://github.com/cevtuocjw/CEVTUO-CAPPERR/releases/latest",
-            "label": "GitHub Releases ↗"
-          }
-        ]
-      },
-      "topLinks": [
-        {
-          "href": "https://capperr.cevtuo.com/",
-          "label": "查看技术说明 ↗",
-          "primary": true
-        },
-        {
-          "href": "https://capperr.cevtuo.com/dist/cevlocalsend-koplugin-v1.4.9-cevtuo.zip",
-          "label": "下载 cevlocalsend（三文件夹版）↓"
-        },
-        {
-          "href": "https://capperr.cevtuo.com/dist/cevtuo-capperr.koplugin.zip",
-          "label": "下载插件 (.zip) ↓"
-        },
-        {
-          "href": "https://github.com/cevtuocjw/CEVTUO-CAPPERR",
-          "label": "GitHub 源码 ↗"
-        }
-      ],
-      "note": "v1.3.0 · KOReader v2026.07.1 验证 · 112 条离线断言 · 插件 /mnt/us/koreader/plugins/cevtuo-capperr.koplugin/ · 配置 /mnt/us/koreader/settings/cevtuo-capperr.conf.json · 文件在 /mnt/us 根目录 news1 / magzine1 / oribooks1 · 笔记同步写入 Notion Learn 页面（每天首次同步最多一次）· 配套 cevlocalsend 下载按钮见上方。"
+     "href": "https://reflectafw.cevtuo.com/dist/ReflectaFW_v5c_experimental_1MiB.bin",
+     "label": "Download firmware (1 MiB) ↓"
     },
     {
-      "slug": "trace",
-      "name": "CEVTUO TRACE",
-      "cn": "单件工艺护照 · 一物一账 · 一码三面",
-      "category": "DIGITAL PRODUCT PASSPORT · LOCAL-FIRST · MACOS / WEB / PWA",
-      "date": "2026-12-23",
-      "version": "1.6.0",
-      "platform": "macOS / Web / PWA",
-      "status": "released",
-      "statusLabel": "已发布",
-      "logo": "assets/logos/trace.png",
-      "cover": "assets/shots/trace-cover.jpg",
-      "gallery": [
-        "assets/shots/trace-cover.jpg",
-        "assets/shots/trace-anatomy.jpg",
-        "assets/shots/trace-standoil.jpg",
-        "assets/shots/trace-trust.jpg",
-        "assets/shots/trace-evidence.jpg",
-        "assets/shots/trace-assistant.jpg",
-        "assets/shots/trace-verify.jpg",
-        "assets/shots/trace-audit.jpg"
-      ],
-      "tagline": "Craft leaves a trace. 让每一件奢侈品，带着证据通关：真实分件 3D 解剖、8 工序哈希链 + Ed25519 签名、离线证据与证据助手、离线验证器、macOS 原生应用与 Web PWA。无币、无 NFT、无钱包。",
-      "body": [
-        "CEVTUO TRACE 是给奢侈品与跨境供应链用的单件工艺护照（Digital Product Passport）：一物一账、一码三面、口岸原生。每件商品从原料、工坊、质检、出口报关、保税仓、清关、门店到维修与转售共 11 站连续记录；同一枚码，消费者看到工艺故事，海关与审计看到证据链，股东看到可对账的 KPI。每条声明可验证，每个缺口自动标红；无币、无 NFT、无钱包——链只做公证员，不做柜台。",
-        "3D 产品解剖是 TRACE 最直观的一面：Dior 白色链带包、StandOil 极简肩包、Weekender 旅行包三个独立包案例，各自 GLB、各自 6 部件 / 8 工序 / 28 份证据。Dior 的皮革、金属 CD 扣链、链条皮垫、车缝明线，StandOil 的包身、皮质提手肩带、金属拉链扣环都按原模型真实网格分件，不重画、不把皮质提手画成金属；内里、补强与护照吊牌按外框尺寸程序化补建并在材质卡标明「原版分件 / 程序化补建」。",
-        "可信底座完全离线可验：8 道工序作为事件逐条 SHA-256 哈希链得到根哈希与单件指纹，Ed25519 签名覆盖格式 / 案件 / 根哈希 / 指纹 / 事件数；4 主体演示密钥环、JWK 公钥导出、外部公钥注册与吊销、简化 VC、签名交接；证据文件在浏览器内计算 SHA-256 并串成证据清单链哈希；审计日志逐条 prev/hash；公共锚定为白名单适配层，只提交 32 字节指纹，回执可离线复算（local-mock，production:false）。离线验证器支持护照 / 已签名护照 / VC / 账本 / 清单 / 审计日志 / 时间戳回执 / 签名交接 / 公钥密钥环 8 类文件，篡改即拒绝并指出第几条事件。",
-        "证据助手坚持「有边界、可引用、可回退」：离线规则检索（非生成式模型）按 9 类意图回答缺口 / 材质 / 工时 / 证据 / 指纹 / 工序 / 已上传文件等问题，每条答案带置信度与可跳转引用；本地无重合就明确说不会猜测。证书字段规则抽取带原文位置与置信度，必须人工勾选确认；BYOK 外部模型适配位强制引用校验，无引用或异常自动回退离线规则并记录原因；OCR 为可选适配位，默认不内置模型。",
-        "交付形态：Web PWA（离线外壳、manifest / Service Worker / 图标）、macOS 原生应用（AppKit + WKWebView，自定义 trace:// 协议随包离线加载，原生菜单 / 文件面板 / 文件关联 / ⌘O，ad-hoc 签名未公证）、可选零依赖多租户 Node 后端、方法学 v1.0 与确定性权重标定工具。全套 608 条自动断言：core 97 + deep 70 + trust 155 + server 38 + calibrate 18 + web（Playwright）215 + macOS 15；分发页含 9 段功能影片、9 段真机 GIF 图鉴、产品逻辑 / 内核 / 架构 / 矩阵 / 数字字典 / 技术边界。"
-      ],
-      "features": [
-        [
-          "数字护照 · 一码三面",
-          "单件 11 站记录、Sole 90 与 Dior 3D 两种护照壳、DPP 五字段映射、六指数与 84.8 基准完整性。"
-        ],
-        [
-          "真实分件 3D 解剖",
-          "Dior / StandOil / Weekender 三案例各 6 部件 · 8 工序 · 28 证据；分层 / 合体 / 全拆解、拖拽旋转、点部件定位工序、原版 / 程序化徽章。"
-        ],
-        [
-          "哈希链工序账本",
-          "8 道工序事件逐条 SHA-256 哈希链 → rootHash → fingerprint；事件字段与工序源数据不一致即失败。"
-        ],
-        [
-          "Ed25519 签名与凭证",
-          "护照 / 账本 / 交接 / 简化 VC 签名验签；4 主体密钥环、JWK 导出、外部公钥注册、吊销；负向自检篡改即拒绝。"
-        ],
-        [
-          "证据文件与清单",
-          "本地上传 SHA-256、按工序与哈希排序成链、manifestHash 可离线校验；文件不上传服务器。"
-        ],
-        [
-          "字段抽取与人工确认",
-          "证书 / 单据规则抽取 5 类字段，带原文 span 与置信度；未命中不猜测；勾选确认后写入证据包与审计日志。"
-        ],
-        [
-          "离线证据助手",
-          "离线规则检索、引用跳转、置信度、整改草稿；不签发已验证 / 已锚定；BYOK 适配位严格校验引用并自动回退；OCR 适配位。"
-        ],
-        [
-          "离线验证器",
-          "#/verify 支持 8 类文件；拖入或 macOS 中双击 .trace / .json 自动验证；篡改逐条拒绝并指出位置。"
-        ],
-        [
-          "macOS 原生应用",
-          "AppKit + WKWebView、trace:// 离线协议、原生菜单 / 打开与保存面板 / 文件关联 / 窗口记忆；ZIP / DMG / SHA256SUMS；ad-hoc 签名。"
-        ],
-        [
-          "Web PWA 与本地后端",
-          "manifest / Service Worker / 192·512·1024 图标；零依赖 Node 后端多租户令牌隔离、服务端签名与本地示意锚定；方法学 v1.0 与标定 CLI。"
-        ],
-        [
-          "分发枢纽与验证",
-          "9 段 1280×720 功能影片 + 9 段真机 GIF 图鉴 + 产品逻辑 / 内核 / 三层架构 / 20 行功能矩阵 / 数字字典 / 技术边界；608 条自动断言。"
-        ],
-        [
-          "公共锚定适配层",
-          "请求白名单字段、只提交 32 字节指纹、回执离线复算；OpenTimestamps / 可信时间戳 provider 适配位，不发币、不卖 NFT。"
-        ]
-      ],
-      "links": {
-        "download": "https://trace.cevtuo.com/dist/downloads/TRACE-macOS-v1.6.dmg",
-        "downloadLabel": "下载 macOS 版 (.dmg) ↓",
-        "github": "https://github.com/cevtuocjw/CEVTUO-TRACE",
-        "page": "https://trace.cevtuo.com/dist/",
-        "pageLabel": "打开分发页 ↗",
-        "pageNewTab": true,
-        "extra": [
-          {
-            "href": "https://trace.cevtuo.com/",
-            "label": "打开 Web 应用 ↗"
-          },
-          {
-            "href": "https://trace.cevtuo.com/web/#/verify",
-            "label": "打开离线验证器 ↗"
-          }
-        ]
-      },
-      "href": "/p/trace.html",
-      "note": "macOS 12+（Apple Silicon，v1.6.0，ad-hoc 签名需右键打开）· Web PWA 离线可用 · 本页截图为实机画面 · 商品与数据为合成演示 · 演示密钥与本地示意锚定非生产托管。",
-      "topLinks": [
-        {
-          "href": "https://trace.cevtuo.com/",
-          "label": "打开 Web 应用 ↗"
-        },
-        {
-          "href": "https://trace.cevtuo.com/dist/",
-          "label": "打开分发页 ↗"
-        },
-        {
-          "href": "https://trace.cevtuo.com/web/#/verify",
-          "label": "离线验证器 ↗"
-        },
-        {
-          "href": "https://trace.cevtuo.com/dist/downloads/TRACE-macOS-v1.6.dmg",
-          "label": "下载 macOS 版 (.dmg) ↓",
-          "primary": true
-        }
-      ]
-    },
-    {
-      "slug": "shift",
-      "name": "CEVTUO SHIFT",
-      "cn": "工业 AI 持证上岗 · 三岗班组台",
-      "category": "AI LICENSING · LOCAL-FIRST · MACOS / WEB / MCP",
-      "date": "2026-12-23",
-      "version": "1.2.0",
-      "platform": "macOS / Web / MCP",
-      "status": "released",
-      "statusLabel": "已发布",
-      "logo": "assets/logos/shift.png",
-      "cover": "assets/shots/shift-cover.jpg",
-      "gallery": [
-        "assets/shots/shift-cover.jpg",
-        "assets/shots/shift-certify.jpg",
-        "assets/shots/shift-shift.jpg",
-        "assets/shots/shift-audit.jpg",
-        "assets/shots/shift-roster.jpg",
-        "assets/shots/shift-download.jpg"
-      ],
-      "tagline": "不是更聪明的模型，是更负责的放行制度：先考标样集拿上岗证，才允许自动放行；护栏击穿自动停权；全程哈希链账本。",
-      "body": [
-        "CEVTUO SHIFT 是本地优先的工业 AI 持证上岗与审计台：一个班次、三个岗位（SIGHT 视觉质检员 / PULSE 设备值守员 / GUARD 安全合规员），一套「标样集 → 统计考试发证 → 值班 → 人机双签复核与盲审 → 自动停权 → 交接班三签」的确定性制度。上岗证只认 Wilson 95% 下界、ECE、分片召回、复核产能与期望代价；无证、停权、变更阈值一律转人工；GUARD 高风险硬规则零自动通过。",
-        "内置制造夜班基准案例（T3 产线外观质检、3 台关键设备、作业许可与合规），并保留第二份落地案例：场站 / 特殊监管区 AI 审核上岗（闸口箱况与铅封、岸桥与冷箱机组值守、危化品限制空间 / 动火 / 高压与外包资质硬拦截）。不换内核只换标样集：三套场站标样集各 300 条可直接下载导入，任何岗位导入错岗 CSV 自动识别换到对应岗位；另有 PULSE 10 列 300 窗口时序 CSV 模板，pred / slice 由 score、资产与温度纯函数推导。",
-        "确定性内核为纯 ES 模块事件溯源：SHA-256 哈希链、规范化 JSON、固定种子 PRNG，同一事件序列同一 stateHash；.shift 归档支持 HMAC-SHA256 签名与验签（缺密钥 / 密钥不符 / 被改动均拒绝），支持离线回放与篡改拒绝；可选只读 AI 副驾（OpenAI 兼容端点，预置 DeepSeek）提供测试连接、问本班 / 口径（可调用只读工具查标样集统计与发证判据）、交接班 AI 读本班与 Badcase 归因——只传入账事实 JSON，永不改判定 / 阈值 / 证书 / 账本。本地 5 种操作身份与 13 项写权限门控；严格 CSP（无内联脚本）；Web 端 AI Key 默认仅会话存储，macOS 走 Keychain。",
-        "交付形态：Web PWA（离线可用、14 段功能 GIF / 视频、两份案例、可一键离线缓存 59 个媒体文件）、macOS 原生壳（WKWebView + 自定义 scheme、菜单栏值班灯、本地通知、Keychain、拖放 .shift、.app 与 .dmg，ad-hoc 签名）、stdio MCP 只读服务（7 个工具 + 4 个资源）。全套断言：内核 279 + 签名 24 + 时序 34 + MCP 53 + Web 157 + 性能基准 18 + macOS 壳自测 8，bash scripts/ci.sh 一键全跑。"
-      ],
-      "features": [
-        [
-          "标样集与统计发证",
-          "三岗内置标样集各 300 条（SIGHT 180/40/40/40 · PULSE 200/60/40 · GUARD 180/60/60）；Wilson 95% 下界、ECE ≤ 0.08、阈值代价与产能投影；缺口清单给出可执行补样建议。"
-        ],
-        [
-          "三岗值班闭环",
-          "SIGHT 2,000 件 / PULSE 480 窗口 / GUARD 240 事件；复核双签、盲审校准、护栏分片召回 / 滚动漏检流出 / 高风险零自动通过，击穿自动停权并记入事故账本。"
-        ],
-        [
-          "确定性账本与归档",
-          "事件溯源 + SHA-256 哈希链 + 规范化 JSON；回放不改状态；.shift 导出 / 导入校验 schema、断链、伪造整链、状态哈希；HMAC-SHA256 签名与验签。"
-        ],
-        [
-          "操作身份与权限",
-          "本地 5 种身份（演示管理员 / 值班长 / 质量负责人 / 风控 EHS / 审计只读），13 项写操作门控：开班、复核、盲审、签发、漂移 / SOP、交接班三签、导入、清空、AI 配置、签名密钥。"
-        ],
-        [
-          "只读 AI 副驾（可选）",
-          "DeepSeek 预设 / 任意 OpenAI 兼容端点：测试连接、问本班 / 口径（function calling 调用只读工具）、AI 读本班、Badcase 归因；只传事实 JSON、强制只读声明、失败降级本地摘要。"
-        ],
-        [
-          "两份落地案例",
-          "案例 01 制造夜班三岗（基准保留）；案例 02 场站 / 特殊监管区 AI 审核上岗，三套场站标样集（各 300 条，默认阈值可签发）与 PULSE 时序 CSV 模板。"
-        ],
-        [
-          "CSV 换角色模板",
-          "三岗模板 = 内置标样集完整 CSV（含 GUARD 硬规则列 H1–H5 / M1–M5 / L1–L5）；错岗导入自动换角色；行号级报错；PULSE 10 列时序 CSV 导入。"
-        ],
-        [
-          "macOS 原生壳",
-          "WKWebView + cevtuo-shift:// 自定义 scheme、离线内置资源、菜单栏值班灯、本地通知、Keychain、拖放 / Finder 打开 .shift、UTI 与菜单快捷键；macOS 13+ Apple Silicon。"
-        ],
-        [
-          "MCP 只读服务与 CI",
-          "零依赖 stdio MCP（list_roles / golden_summary / evaluate_license / recommend_threshold / guard_rules / verify_archive / replay_kpis）；内核 279 + 签名 24 + 时序 34 + MCP 53 + Web 157 + 性能 18 + 壳自测 8 条断言。"
-        ]
-      ],
-      "links": {
-        "download": "https://shift.cevtuo.com/dist/CEVTUO-SHIFT.dmg",
-        "downloadLabel": "下载 macOS 版 (.dmg) ↓",
-        "github": "https://github.com/cevtuocjw/CEVTUO-SHIFT",
-        "page": "https://shift.cevtuo.com/#/download",
-        "pageLabel": "打开分发页 ↗",
-        "pageNewTab": true,
-        "extra": [
-          {
-            "href": "https://shift.cevtuo.com/",
-            "label": "打开 Web 应用 ↗"
-          }
-        ]
-      },
-      "href": "/p/shift.html",
-      "note": "macOS 13+（Apple Silicon，ad-hoc 签名需右键打开）· Web PWA 离线可用 · 本页截图为实机画面 · 内置制造夜班与场站 / 特殊监管区两份案例。",
-      "topLinks": [
-        {
-          "href": "https://shift.cevtuo.com/",
-          "label": "打开 Web 应用 ↗"
-        },
-        {
-          "href": "https://shift.cevtuo.com/#/download",
-          "label": "打开分发页 ↗"
-        },
-        {
-          "href": "https://shift.cevtuo.com/dist/CEVTUO-SHIFT.dmg",
-          "label": "下载 macOS 版 (.dmg) ↓",
-          "primary": true
-        }
-      ]
-    },
-    {
-      "slug": "manifest",
-      "name": "CEVTUO MANIFEST",
-      "cn": "具身出海工作台 · 读标 / 推演 / 通关",
-      "category": "EXPORT WORKBENCH · LOCAL-FIRST · MACOS / WEB / MCP",
-      "date": "2026-12-22",
-      "version": "1.0",
-      "platform": "macOS / Web / MCP",
-      "status": "released",
-      "statusLabel": "已发布",
-      "logo": "assets/logos/manifest.png",
-      "cover": "assets/shots/manifest-cover.jpg",
-      "gallery": [
-        "assets/shots/manifest-cover.jpg",
-        "assets/shots/manifest-bid.jpg",
-        "assets/shots/manifest-prove.jpg",
-        "assets/shots/manifest-clear.jpg",
-        "assets/shots/manifest-redteam.jpg",
-        "assets/shots/manifest-twins.jpg",
-        "assets/shots/manifest-dossier.jpg",
-        "assets/shots/manifest-sheet.jpg"
-      ],
-      "tagline": "把一份海外 RFP 到海外客户现场的全过程装进同一份活舱单：读标 · 推演 · 通关 · 案卷压印，每个数字都挂着出处。",
-      "body": [
-        "CEVTUO MANIFEST 是本地优先的具身出海工作台（Embodied Export Workbench）：一个出海案 = 产品 × 市场 × 现场 × 标书；三关 BID 读标 → PROVE 推演 → CLEAR 通关共享同一份事件溯源状态。改一个参数，三关一起重算，每个数字都挂着出处，每次改动都可倒带、可复算、可导出。",
-        "BID 读标：RFP 条款解析与指标抽取、SL-01~SL-08 需求体检、条款级合规矩阵、澄清问题单与 BID / NO-BID 记分卡，AI 建议只做待人工确认的预填。PROVE 推演：确定性离散事件回放、Acceptance Forge（正态 + Wilson 样本量与 4×5 抽检矩阵）、经济账本 / 假设账本 / 龙卷风图、Backsolve 反推与 X-Ray 耦合图。CLEAR 通关：17 条六域义务规则、依赖 DAG 与关键路径、What-if 条件开关、风险库、来源校验与过期预警、自定义规则导入。",
-        "红队风暴 6 张卡只在副本重跑（崩坏顺序 PROVE → BID → CLEAR、最脆弱一环、杀手问题一键进澄清）；对案台支持双卷逐项 diff、因果红线、从任意历史派生与外部 .manifest 对比；案卷压印以 21/21 数值出处覆盖、隐私扫描与过期检查作为导出闸门，支持 .manifest / Markdown / CSV / HTML / 打印 PDF，状态哈希为 SHA-256 并可选 HMAC 签名。",
-        "应用默认带脱敏参考案展示，也可一键拆卸为空卷宗架；支持新建案卷、证据附件 SHA-256、本机工作区自动保存最近 8 份、可选 OpenAI-compatible AI 建议、离线 PWA、macOS 原生壳（App Sandbox / hardened runtime / Keychain / 拖放 .manifest）与 stdio MCP 11 个只读工具。主站 manifest.cevtuo.com，分发页含 8 段功能影片、10 段真机动效与连线 GIF 图鉴、产品思路 / 系统内核 / 架构说明与完整 24 模块功能矩阵；M0–M7 共 541 条自动断言全过。"
-      ],
-      "features": [
-        [
-          "BID 读标",
-          "15 条款锚点 + 指标抽取、SL-01~08 体检、合规矩阵、澄清问题单、记分卡联动；缺证据只能待定或偏离。"
-        ],
-        [
-          "PROVE 推演",
-          "DES 回放（0.5×–16×、阻塞暂停、A/B 叠影）、Acceptance Forge、经济账本 / 假设账本 / 龙卷风图、Backsolve、X-Ray。"
-        ],
-        [
-          "CLEAR 通关",
-          "17 条六域规则 + 来源三字段校验、依赖 DAG 关键路径、5 个 What-if 开关、8 条风险库、费用区间、自定义规则。"
-        ],
-        [
-          "红队与对案台",
-          "6 张风暴卡、崩坏顺序与最脆弱一环、杀手问题进澄清、风险纪要；双卷 diff、因果芯片、派生分支、压入案卷附录。"
-        ],
-        [
-          "案卷与出处",
-          "21/21 数值出处闸门、Evidence Meter 账本、证据链降级实验、证据附件 SHA-256、SHA-256 状态哈希与 HMAC 签名。"
-        ],
-        [
-          "本地优先与扩展",
-          "本机工作区自动保存、新建案卷、先例库管理、可选 AI 建议、离线 PWA、macOS 原生壳与 11 工具 MCP。"
-        ],
-        [
-          "8 段功能影片",
-          "总览 / BID / PROVE / CLEAR / 红队 / 对案台 / 案卷 / 本地工作区，1280×720 H.264。"
-        ],
-        [
-          "动效与连线图鉴",
-          "10 段真机 GIF：X-Ray 丝线 / CLEAR 线路图 / DES 回放 / 三关联动 / 红队风暴 / 对案台红线 / 案卷压印 / Backsolve / Acceptance Forge / BID 读标，附逐项图例与产品思路 / 内核 / 架构说明。"
-        ],
-        [
-          "验证与基准",
-          "M0–M7 共 541 条断言；回放 60fps / p95 16.7ms；200 条款 300 事件压力基准通过。"
-        ]
-      ],
-      "links": {
-        "download": "https://manifest.cevtuo.com/distribution/downloads/CEVTUOManifest.dmg",
-        "downloadLabel": "下载 macOS 版 (.dmg) ↓",
-        "github": "https://github.com/cevtuocjw/CEVTUO-MANIFEST",
-        "page": "https://manifest.cevtuo.com/distribution/",
-        "pageLabel": "打开分发页 ↗",
-        "pageNewTab": true,
-        "extra": [
-          {
-            "href": "https://manifest.cevtuo.com/",
-            "label": "打开 Web 应用 ↗"
-          },
-          {
-            "href": "https://apps.cevtuogrnd.com/manifest-site/distribution/",
-            "label": "镜像分发页 ↗"
-          },
-          {
-            "href": "https://apps.cevtuogrnd.com/manifest-site/web/",
-            "label": "镜像 Web 应用 ↗"
-          }
-        ]
-      },
-      "href": "/p/manifest.html",
-      "note": "macOS 14+（Apple Silicon，ad-hoc 签名需右键打开）· Web PWA 离线可用 · 本页截图为实机画面；参考案脱敏。",
-      "topLinks": [
-        {
-          "href": "https://manifest.cevtuo.com/",
-          "label": "打开 Web 应用 ↗"
-        },
-        {
-          "href": "https://manifest.cevtuo.com/distribution/",
-          "label": "打开分发页 ↗"
-        },
-        {
-          "href": "https://manifest.cevtuo.com/distribution/downloads/CEVTUOManifest.dmg",
-          "label": "下载 macOS 版 (.dmg) ↓",
-          "primary": true
-        },
-        {
-          "href": "https://apps.cevtuogrnd.com/manifest-site/web/",
-          "label": "镜像 Web 应用"
-        }
-      ]
-    },
-    {
-      "slug": "voiceguard",
-      "name": "VOICEGUARD",
-      "cn": "语感守卫 · 本地写作声纹校读",
-      "category": "WRITING · LOCAL-FIRST · MACOS / WEB",
-      "date": "2026-12-21",
-      "version": "0.3.0",
-      "platform": "macOS / Web",
-      "status": "released",
-      "statusLabel": "已发布",
-      "logo": "assets/logos/voiceguard.png",
-      "cover": "assets/shots/voiceguard-app-margin.jpg",
-      "gallery": [
-        "assets/shots/voiceguard-app-margin.jpg",
-        "assets/shots/voiceguard-app-studio.jpg",
-        "assets/shots/voiceguard-app-voiceprint.jpg",
-        "assets/shots/voiceguard-app-divergence.jpg",
-        "assets/shots/voiceguard-app-lexicon.jpg",
-        "assets/shots/voiceguard-app-archive.jpg",
-        "assets/shots/voiceguard-site.jpg",
-        "assets/shots/voiceguard-margin.jpg",
-        "assets/shots/voiceguard-echo.jpg",
-        "assets/shots/voiceguard-demo.jpg"
-      ],
-      "tagline": "只标不改的反 AI 腔写作校读：以你自己的旧句为标尺，附工作台、扩散引擎与可选模型 API。",
-      "body": [
-        "VOICEGUARD（语感守卫）是本地优先的写作声纹工具：从你自己写过的文字学习 31 项文风度量的分布，逐句标出哪一句不像你，只给 ≤10 字的短语小笺，不代写。名字里的 voice 指“作者的声音 / 文风”，不处理语音。",
-        "它包含八个 App 分区：The Margin 校读台、The Flattening Mirror 抹平镜、The Studio 草稿工作台与修订、The Voiceprint 声纹仪表盘、The Grammar 文法星盘、The Lexicon 词库与收集、The Echo 旧句检索与扩散、The Archive 与隐私金库。",
-        "引擎 v0.3.0 带来本地/模型工作台变换、词/句/观点/联想四类扩散（Leap 跳跃度、Shuffle、Swap）、混合检索 BM25 + trigram、可拆卸的 personal 功能包让普通用户在标准模式下只用自己的 My Library 文本学声纹；DeepSeek / OpenAI 兼容 / Anthropic 模型 API 与每日 token 预算均为可选。",
-        "分发页位于 voiceguard.cevtuo.com，按 martinfoucaut.com 的索引网格语法做成 13 章完整说明并附 5 段功能演示视频；首屏提供公开 standard-mode macOS 版下载（.dmg / .zip，Apple Silicon，ad-hoc 签名需右键打开，不含个人语法或语料）。本页上方 6 张截图全部为 macOS 原生软件实机画面。"
-      ],
-      "features": [
-        [
-          "macOS 原生 App",
-          "上图为真实 macOS App：8 个分区、⌘K 搜索、Services 收文、菜栏栏剪贴板；公开版可下载（.dmg / .zip）。"
-        ],
-        [
-          "只标不改",
-          "8 类中文语调标签 + 8 个英文规则族；先例豁免、≤10 字小笺、Voice fit 0–100。"
-        ],
-        [
-          "工作台与修订",
-          "整理 / Unflatten / 收紧 / 分段 / 标点 + 5 种模型变换；每稿 40 版历史与两稿 A→B 对比。"
-        ],
-        [
-          "主动扩散",
-          "换词、换设想、换观点、换联想四类候选；Leap 0–1、整批 Shuffle 与逐条 Swap。"
-        ],
-        [
-          "声纹与语法",
-          "31 项度量 / 7 组权重 / 7 维雷达 / 个人 5 套声纹；标准模式只保留你的 mix。"
-        ],
-        [
-          "可选模型层",
-          "OpenAI 兼容与 Anthropic，Judge ✦ / Model ✦ / LLM 扩散，Key 加密、每日 80k token 预算。"
-        ],
-        [
-          "本地优先",
-          "SQLite + Fernet 加密金库、127.0.0.1 REST、12 个 MCP 工具、CLI 与一键归档导出。"
-        ],
-        [
-          "功能演示视频",
-          "分发页含 5 段 1440×810 H.264 录屏（总约 6 MB），覆盖 Margin / Mirror / Workbench / Divergence / Voiceprint & Model。"
-        ]
-      ],
-      "links": {
-        "download": "https://voiceguard.cevtuo.com/downloads/VOICEGUARD-0.3.0-macOS-arm64.dmg",
-        "downloadLabel": "下载 macOS 版 (.dmg) ↓",
-        "github": "https://github.com/cevtuocjw/CEVTUO-VOICEGUARD",
-        "page": "https://voiceguard.cevtuo.com/",
-        "pageLabel": "打开分发页 ↗",
-        "pageNewTab": true,
-        "extra": [
-          {
-            "href": "https://voiceguard.cevtuo.com/demo/",
-            "label": "Web 原型演示 /demo/ ↗"
-          }
-        ]
-      },
-      "href": "/p/voiceguard.html",
-      "note": "macOS 14+（Apple Silicon，公开 standard-mode 构建，ad-hoc 签名需右键打开）· Web 原型预览 · 本页截图来自 macOS 实机与分发页，不含私人语料或密钥。",
-      "topLinks": [
-        {
-          "href": "https://voiceguard.cevtuo.com/demo/",
-          "label": "Web 原型演示 /demo/ ↗"
-        },
-        {
-          "href": "https://voiceguard.cevtuo.com/",
-          "label": "打开分发页 ↗"
-        },
-        {
-          "href": "https://voiceguard.cevtuo.com/downloads/VOICEGUARD-0.3.0-macOS-arm64.dmg",
-          "label": "下载 macOS 版 (.dmg) ↓",
-          "primary": true
-        }
-      ]
-    },
-    {
-      "slug": "armg",
-      "name": "CEVTUO ARMG",
-      "cn": "轨道吊远程自动化系统",
-      "category": "REMOTE AUTOMATION · WEBGL 3D",
-      "date": "2026-12-18",
-      "version": "1.0",
-      "platform": "Web",
-      "status": "released",
-      "statusLabel": "已发布",
-      "logo": "assets/logos/armg.png",
-      "cover": "assets/shots/armg-hero.jpg",
-      "gallery": [
-        "assets/shots/armg-hero.jpg",
-        "assets/shots/armg-explorer.jpg",
-        "assets/shots/armg-yard.jpg",
-        "assets/shots/armg-truck.jpg",
-        "assets/shots/armg-train.jpg",
-        "assets/shots/armg-safety.jpg",
-        "assets/shots/armg-ocr.jpg",
-        "assets/shots/armg-network.jpg",
-        "assets/shots/armg-gtps.jpg",
-        "assets/shots/armg-architecture.jpg"
-      ],
-      "tagline": "轨道吊（TRMG / ARMG）远程自动化系统 3D 交互演示。",
-      "body": [
-        "CEVTUO ARMG 用实时 WebGL 展示轨道吊远程自动化系统：TOS 作业指令经 ECS / ACCS 分解为大车、小车、起升与吊具动作，由三机构定位、自动抓放、八道安全防线与装卸智能识别协同完成。",
-        "页面包含 3D 交互演示、四种作业模式、5 大系统群 18 个标准模块与交付指标；选中模块后进入聚焦模式，对应部件高亮，其余结构半透明淡出，悬停效果体可查看说明与关键指标。"
-      ],
-      "features": [
-        [
-          "12 个观察点",
-          "模块列表与 3D 部件联动高亮。"
-        ],
-        [
-          "四种作业模式",
-          "堆场全自动、集卡半自动、列车半自动、安全链。"
-        ],
-        [
-          "聚焦 / 实景 / 白模 / 透视",
-          "多种显示模式切换与自动导览。"
-        ],
-        [
-          "3D 演示视频",
-          "堆场、集卡、列车与安全链场景动画。"
-        ]
-      ],
-      "links": {
-        "download": "/cevtuo-armg/",
-        "downloadLabel": "打开 3D 演示 ↗",
-        "github": "https://github.com/cevtuocjw/CEVTUO-ARMG",
-        "page": "/cevtuo-armg/",
-        "pageLabel": "站内入口 ↗",
-        "pageNewTab": true
-      },
-      "href": "p/armg.html",
-      "note": "WebGL · 建议桌面或较新的手机浏览器。"
-    },
-    {
-      "slug": "kage",
-      "name": "KAGE FIELD",
-      "cn": "本地优先影像工作台",
-      "category": "PHOTO · ANDROID · MACOS",
-      "date": "2026-12-17",
-      "version": "0.3.6",
-      "platform": "Android · macOS",
-      "status": "released",
-      "statusLabel": "已发布",
-      "logo": "assets/logos/kage.png",
-      "cover": "assets/shots/kage-mac-style.jpg",
-      "gallery": [
-        "assets/shots/kage-mac-style.jpg",
-        "assets/shots/kage-mac-look.jpg",
-        "assets/shots/kage-mac-recipe.jpg",
-        "assets/shots/kage-mac-signature.jpg",
-        "assets/shots/kage-ui.jpg",
-        "assets/shots/kage-look.jpg",
-        "assets/shots/kage-frame.jpg"
-      ],
-      "tagline": "拍下，显影，成画。本地优先的影调、分层与创作手法影像系统。",
-      "body": [
-        "KAGE 是一套本地优先的影像工作台：先抠出主体并决定底色与描边，再用 39 支内置 LUT 与 LUT 实验室给色彩定调，随后让 42 套分层手法、22 种结构性创作手法与素材库叠成分层，最后用画框、签名与 8/16-bit PNG 落版。",
-        "它不是一个单层滤镜：22 种创作手法（油画 Kuwahara、旋涡油画、彩绘玻璃 Voronoi、半调版画、热成像、故障扫描、万花筒等）直接改写像素结构并保留 alpha；每一层都有独立混合模式、调色、染色、羽化、阴影与 FX；蒙版笔触、分层、裁切、LOOK 与画框共同进入一条全局 Undo 时间线。 macOS 桌面版 KAGE DESK 为原生 SwiftUI 应用，截图见下方 SCREENS 与分发页 07 MAC 章节。",
-        "Android FIELD 与 macOS KAGE DESK 共享同一颗 Rust 内核 kage-core（文档、渲染、LUT、DNA 匹配、Ed25519 护照、PNG 8/16-bit 导出）与同一份签名/素材/配方清单；手机端用 JNI + ML Kit，桌面端用 C ABI + SwiftUI。照片、工程与导出全部留在本机，无账号、无上传。"
-      ],
-      "features": [
-        [
-          "39 LUT + LUT LAB",
-          "内置色带直选、任意 .cube 导入、DNA 最近匹配、41×41 探针拟合与 24 色卡 ΔE2000 报告。"
-        ],
-        [
-          "智能抠图与交互裁切",
-          "ML Kit 主体/人像分割、容差 Cut、ADD/ERASE 画笔、48dp 光标偏移、交互式 Crop 与 5 步撤销裁切。"
-        ],
-        [
-          "42 套手法与素材库",
-          "grade → LUT → overlays → 元素层 → grain/vignette；7 纹理、10 光效、14 去底素材与我的素材管理。"
-        ],
-        [
-          "22 种创作手法",
-          "油画 / 旋涡 / 彩绘玻璃 / 半调版画 / 热成像 / 故障扫描 / 浮雕 / 万花筒 / 波纹等结构引擎，两端一致。"
-        ],
-        [
-          "分层与签名系统",
-          "8 种混合、染色、羽化、阴影、FX；17 个内置 Logo，新标 CEVTUO FLOWER HEAD FRAME，6 落位 / 3 尺寸 / 4 墨色 / 描边。"
-        ],
-        [
-          "工程与导出",
-          "单文件 .kagefield.json 工程，兼容 .kage.json；PNG 8-bit / 16-bit；Rust 核心 kage-core 跨 Android/macOS。"
-        ]
-      ],
-      "links": {
-        "download": "https://kage.cevtuo.com/downloads/kage-field-android.apk",
-        "downloadLabel": "下载 Android APK",
-        "page": "https://kage.cevtuo.com/",
-        "pageLabel": "分发页 kage.cevtuo.com →"
-      },
-      "note": "Android APK 与 macOS 版（Cevtuo KAGE，安装到应用程序后可在 Spotlight / Tuna 搜索 Cevtuo KAGE）均在分发页下载；本地优先，无账号、无订阅。"
-    },
-    {
-      "slug": "cwc",
-      "name": "Cevtuo-CWC",
-      "cn": "微信公众号文章链接",
-      "category": "READING · MACOS",
-      "date": "2026-11-30",
-      "version": "0.1.0",
-      "platform": "macOS",
-      "status": "released",
-      "statusLabel": "已发布",
-      "logo": "assets/logos/cwc.png",
-      "cover": "assets/shots/cwc-list.jpg",
-      "gallery": [
-        "assets/shots/cwc-list.jpg",
-        "assets/shots/cwc-dark.jpg"
-      ],
-      "tagline": "把微信里打开过的公众号文章，变成一份可批量复制的链接清单。",
-      "body": [
-        "微信 Mac 的「使用系统默认浏览器打开第三方网页」不覆盖公众号文章——它被当成微信自家内容，永远在内置 WebView 里开。CWC 不跟这个开关较劲：它直接读微信 Chromium 内核留下的明文记录，把打开过的文章还原成链接。",
-        "历史来自 Favicons 的 icon_mapping（微信渲染过的页面，按写入顺序），当前页来自 Sessions/Tabs。History 库是 SQLCipher 加密的，不用它。链接只保留 __biz / mid / idx / sn / chksm，key、pass_ticket、exportkey 全部剥掉。",
-        "打开文章后，10 秒轮询 + WatchPaths 会在几秒内把新链接写进清单；Sessions 在打开时就更新，所以不是「关闭才触发」。页面每 100 条一页，点一行再 Command 点另一行可整段选中，复制出来只有链接、一行一个。"
-      ],
-      "features": [
-        [
-          "范围选择",
-          "点第一行，Command 点后面的行，中间全部选中。"
-        ],
-        [
-          "近期复制",
-          "只取上次复制之后的新文章；浏览器与 Tuna 共用一个游标。"
-        ],
-        [
-          "每页 100 条",
-          "跨页保留选择；全选本页或全选筛选结果。"
-        ],
-        [
-          "Tuna 集成",
-          "Cmd+K 输入 Cevtuo-CWC；近期复制直接进剪贴板。"
-        ],
-        [
-          "只读、脱敏",
-          "不写微信数据库；URL 去掉会话凭证。"
-        ],
-        [
-          "10 秒触发",
-          "WatchPaths + Sessions，打开文章后几秒内出现。"
-        ]
-      ],
-      "links": {
-        "download": "https://github.com/cevtuocjw/CEVTUO-CWC/archive/refs/tags/v0.1.0.zip",
-        "downloadLabel": "下载源码 ZIP",
-        "github": "https://github.com/cevtuocjw/CEVTUO-CWC",
-        "page": "/cwc/",
-        "pageLabel": "使用说明 →"
-      },
-      "note": "仅 macOS；需要微信 4.x（Chromium 内核）。首次后台采集需给 Python 完全磁盘访问。",
-      "href": "/cwc/"
-    },
-    {
-      "slug": "alterego",
-      "name": "师度 ALTEREGO",
-      "cn": "师度",
-      "category": "EDUCATION · AI 雅思口语 · WEB / 微信小程序",
-      "date": "2026-12-18",
-      "version": "1.0.8",
-      "platform": "Web · 微信小程序",
-      "status": "released",
-      "statusLabel": "已上线 · 开放体验",
-      "logo": "assets/logos/alterego.png",
-      "cover": "assets/shots/alterego-welcome.jpg",
-      "gallery": [
-        "assets/shots/alterego-welcome.jpg",
-        "assets/shots/alterego-course.jpg",
-        "assets/shots/alterego-questions.jpg",
-        "assets/shots/alterego-login.jpg"
-      ],
-      "tagline": "先懂你，再开口。一位有方法的 AI 雅思口语老师。",
-      "body": [
-        "师度 Alterego 是一位 AI 雅思口语老师：先用两分钟了解你的考试情况，再用一次 13–16 分钟的全真模考看清你现在的位置，给出一份引用你自己原话的考官四项报告。之后按报告最弱项选老师，每天 20 分钟只练一道题。",
-        "它和普通 AI 不同：每位数字老师只信一套方法（1+1、五拍故事、语块流、考官视角……）；每次批改、每道错题、每个语块都会回到你的档案里，用得越多越熟悉你。后台还有真老师复核批改与题库上下架。",
-        "一套 Taro 代码同时跑网页与微信小程序：388 道带日期的 2026 考生回忆题、按 Part/话题/时间取题、错题本、单词搭配本、复习卡片、8 课循环与强化训练包。"
-      ],
-      "features": [
-        [
-          "全真模考",
-          "Part 1/2/3 完整流程，Part 2 准备 60 秒、作答 120 秒；24 小时断点续考，也支持只测单个 Part。"
-        ],
-        [
-          "四项报告",
-          "流利与连贯、词汇、语法、发音；每条判断引用你的原话，样本不足就写样本不足，没有音频不评发音。"
-        ],
-        [
-          "有方法的数字老师",
-          "林老师 1+1、周老师五拍故事、陈老师 4-1-20、何老师考官视角、苏老师语块流、艾老师重音节奏……每人一套方法。"
-        ],
-        [
-          "按范围取题",
-          "不逐题翻题库：选 Part、话题和时间，系统给一道；2026 Q3/Q4 考生回忆题按季度标注。"
-        ],
-        [
-          "错题·单词·卡片",
-          "批改错误进错题本，生词和搭配进单词本，每天带走一张卡片；掌握度 = 已消错误点 ÷ 总错误点。"
-        ],
-        [
-          "真老师把关",
-          "后台真老师复核 AI 批改、审题库上下架、做方法一致性审计；年龄门槛与数据隐私保护。"
-        ]
-      ],
-      "links": {
-        "download": "https://alterego.cevtuo.com/get/",
-        "downloadLabel": "打开分发页 →",
-        "github": "",
-        "page": "https://alterego.cevtuo.com/",
-        "pageLabel": "直接打开网页版 →",
-        "pageNewTab": true
-      },
-      "note": "运营主体：瓦房店市明汐创意服装设计行 · 小程序备案号：辽ICP备2026029009号-2X"
-    },
-    {
-      "slug": "causa",
-      "name": "CEVTUO CAUSA",
-      "cn": "因果簿",
-      "category": "CAUSAL LEDGER · MACOS",
-      "date": "2026-11-19",
-      "version": "0.5.1",
-      "platform": "macOS · Universal",
-      "status": "released",
-      "statusLabel": "已发布",
-      "logo": "assets/logos/causa.png",
-      "cover": "assets/shots/causa-ledger.jpg",
-      "gallery": [
-        "assets/shots/causa-ledger.jpg",
-        "assets/shots/causa-settle.jpg",
-        "assets/shots/causa-projection.jpg"
-      ],
-      "tagline": "记录判断，到期结算，再按结果校准。",
-      "body": [
-        "本地优先的因果账本：记录一条经济推断，写下什么时候能知道对错、错了算多少，到期结算，再按结果校准信心。",
-        "0.5 版把口径对齐与政策扩散做成了两个研究视图：同一个数字在中 / 美 / 欧到底统计什么，一项政策下一步会经过哪些阶段。数据库文件加密，密钥在 Keychain，判定退出重开后仍然保留。"
-      ],
-      "features": [
-        [
-          "记录与结算",
-          "每条判断都有到期日与结算条件，不靠事后记忆。"
-        ],
-        [
-          "口径对齐",
-          "同一个指标在不同统计体系里到底算的是什么。"
-        ],
-        [
-          "政策扩散",
-          "一项政策从提出到落地可能经过的阶段。"
-        ],
-        [
-          "本地加密",
-          "SQLCipher + Keychain；数据不出本机。"
-        ]
-      ],
-      "links": {
-        "download": "https://github.com/cevtuocjw/cevtuo-causa/releases/tag/v0.5.1",
-        "downloadLabel": "下载 macOS 版",
-        "github": "https://github.com/cevtuocjw/cevtuo-causa",
-        "page": "https://apps.cevtuogrnd.com/causa/"
-      },
-      "note": "未签名、未公证：首次打开需在「系统设置 → 隐私与安全性」里放行。"
-    },
-    {
-      "slug": "intel",
-      "name": "OVERSEAS INTEL",
-      "cn": "海外项目情报平台",
-      "category": "INTELLIGENCE · MACOS",
-      "date": "2026-11-12",
-      "version": "0.43",
-      "platform": "macOS · Electron",
-      "status": "internal",
-      "statusLabel": "内部 · 未分发",
-      "logo": "assets/logos/intel.svg",
-      "cover": "assets/shots/intel-projects.jpg",
-      "gallery": [
-        "assets/shots/intel-projects.jpg",
-        "assets/shots/intel-gate.jpg"
-      ],
-      "tagline": "港口、铁路、海关项目的情报聚合与推荐。",
-      "body": [
-        "把海外与国内的港口、铁路、海关口岸项目汇到一处：多来源抓取、关键词订阅、LLM 归并与分析，最后落成可导出的项目清单与报告。",
-        "每一条线索都保留来源与抓取时间；可以在项目、情报、报告三个视图之间切换，也可以按场景、区域、时间窗筛选。"
-      ],
-      "features": [
-        [
-          "多来源聚合",
-          "新闻、招标、政府发布统一进入同一条管线。"
-        ],
-        [
-          "LLM 分析",
-          "摘要、相关性判断、可切入角度。"
-        ],
-        [
-          "项目清单",
-          "按场景 / 区域 / 时间窗筛选并导出。"
-        ]
-      ],
-      "links": {
-        "download": "",
-        "downloadLabel": "内部工具 · 未分发",
-        "github": "",
-        "page": ""
-      },
-      "note": "内部工作流工具，不对外发行。"
-    },
-    {
-      "slug": "pgn",
-      "name": "CEVTUO-PGN",
-      "cn": "新闻链接抓取器",
-      "category": "BROWSER EXTENSION · CHROME",
-      "date": "2026-11-03",
-      "version": "2.0.1",
-      "platform": "Chrome 扩展",
-      "status": "released",
-      "statusLabel": "已发布",
-      "logo": "assets/logos/pgn-icon.png",
-      "cover": "assets/shots/pgn-2.jpg",
-      "gallery": [
-        "assets/shots/pgn-2.jpg"
-      ],
-      "tagline": "一键抓取任意新闻页面上的文章链接。",
-      "body": [
-        "Google News、nytimes.com、ft.com、bbc.com、CNN、Guardian、Al Jazeera、SCMP、TechCrunch 都可以用同一个按钮。复制结果每行只有一个链接，不带标题、来源、时间。",
-        "可以下拉选够 20 / 30 / 50 / 100 条，也可以拉到底并全选。Google News 的 Home、For you、Following 各自分册，每个新闻站点也各自一册，互不覆盖。"
-      ],
-      "features": [
-        [
-          "任意新闻站",
-          "不再只认 Google News。"
-        ],
-        [
-          "原文解析",
-          "尽量把 news.google.com/read/… 还原成原始链接。"
-        ],
-        [
-          "按站点分册",
-          "不同站点、不同频道的清单互不覆盖。"
-        ],
-        [
-          "拉到底并全选",
-          "自动滚动整页，合并每一屏。"
-        ]
-      ],
-      "links": {
-        "download": "https://apps.cevtuogrnd.com/pgn/cevtuo-pgn.zip",
-        "downloadLabel": "下载扩展",
-        "github": "https://github.com/cevtuocjw/CEVTUO-PGN",
-        "page": "https://apps.cevtuogrnd.com/pgn/"
-      },
-      "note": "Chrome 开发者模式加载解压后的文件夹。"
-    },
-    {
-      "slug": "msync",
-      "name": "CEVTUO-MSYNC",
-      "cn": "音乐同步",
-      "category": "MUSIC · WEB / PWA",
-      "date": "2026-11-09",
-      "version": "1.0",
-      "platform": "Web · PWA",
-      "status": "released",
-      "statusLabel": "已发布",
-      "logo": "assets/logos/msync-mark.svg",
-      "cover": "assets/shots/msync-player-free.jpg",
-      "gallery": [
-        "assets/shots/msync-player-free.jpg",
-        "assets/shots/msync-launcher.jpg",
-        "assets/shots/msync-chooser.jpg",
-        "assets/shots/msync-member.jpg"
-      ],
-      "tagline": "Spotify 收藏镜像到网易云，正在听的歌几十秒内出现在朋友的歌单里。",
-      "body": [
-        "两个功能：Spotify「喜欢的歌曲」增量镜像到网易云的一个歌单；你正在 Spotify 播放的歌，几十秒内出现在网易云的另一个歌单，朋友收藏那个歌单就能一直跟着听。",
-        "全部在本机跑。Cookie 和 token 只存在本地 state.db，没有中间服务器。"
-      ],
-      "features": [
-        [
-          "增量同步",
-          "只写新增的歌，不重建整个歌单。"
-        ],
-        [
-          "实时同听",
-          "正在播放的歌进入公共歌单。"
-        ],
-        [
-          "本机存储",
-          "没有中间服务器，凭据不出本机。"
-        ],
-        [
-          "房间",
-          "创建或加入一个 listening room。"
-        ]
-      ],
-      "links": {
-        "download": "https://apps.cevtuogrnd.com/music-sync/",
-        "downloadLabel": "打开安装页",
-        "github": "https://github.com/cevtuocjw/syncmusic",
-        "page": "https://apps.cevtuogrnd.com/music-sync/"
-      },
-      "note": "需要本机运行同步服务；Spotify 与网易云账号各一。"
-    },
-    {
-      "slug": "blendergate",
-      "name": "CEVTUO-BLENDERGATE",
-      "cn": "Blender 作业闸门",
-      "category": "INFRASTRUCTURE · CLI",
-      "date": "2026-11-02",
-      "version": "1.1.0",
-      "platform": "macOS · Linux",
-      "status": "released",
-      "statusLabel": "已发布",
-      "logo": "assets/logos/blendergate-icon.png",
-      "cover": "assets/shots/blendergate.jpg",
-      "gallery": [
-        "assets/shots/blendergate.jpg"
-      ],
-      "tagline": "一台机器上所有 headless Blender 作业的串行闸门。",
-      "body": [
-        "多个窗口、多个 agent、多个脚本同时 blender -b 的时候，同时跑几件、谁先跑全凭运气。blq 把并发放进一个可控范围：按整机 CPU 压力动态决定放行几件，机器有余量就多跑，余量不够就排队。",
-        "状态全局共享在 ~/.cache/blender-queue，跨仓库、跨窗口排同一队。同一个脚本已在跑或已在排队会直接跳过。绕过闸门的 headless Blender 会被点名，一条命令停掉。"
-      ],
-      "features": [
-        [
-          "动态并发",
-          "按实时 CPU 在 1 到上限之间放行。"
-        ],
-        [
-          "共享队列",
-          "跨仓库、跨窗口排同一队。"
-        ],
-        [
-          "重复跳过",
-          "同一个脚本不跑第二遍。"
-        ],
-        [
-          "按需状态页",
-          "没人看就自动休眠，不常驻。"
-        ]
-      ],
-      "links": {
-        "download": "https://github.com/cevtuocjw/blendergate/releases/tag/v1.1.0",
-        "downloadLabel": "下载 blq",
-        "github": "https://github.com/cevtuocjw/blendergate",
-        "page": "https://apps.cevtuogrnd.com/blendergate/"
-      },
-      "note": "单文件、零第三方依赖，Python 3.9+。Windows 暂不支持。"
-    },
-    {
-      "slug": "rwp",
-      "name": "CEVTUO-RWP",
-      "cn": "网页转 EPUB",
-      "category": "READING · MACOS / WINDOWS",
-      "date": "2026-10-26",
-      "version": "1.8",
-      "platform": "macOS · Windows",
-      "status": "released",
-      "statusLabel": "已发布",
-      "logo": "assets/logos/rwp.png",
-      "cover": "assets/shots/rwp-library.jpg",
-      "gallery": [
-        "assets/shots/rwp-library.jpg",
-        "assets/shots/rwp-chapters.jpg",
-        "assets/shots/rwp-import.jpg",
-        "assets/shots/rwp-settings.jpg"
-      ],
-      "tagline": "把网页、站内链接、RSS、Markdown 做成 EPUB。",
-      "body": [
-        "原生桌面应用，自带运行时，下载即用。输入一个网页或一组链接，抓正文、生成目录、做封面，输出一本能在任何阅读器里打开的 EPUB。",
-        "支持网站内链接批量展开、RSS 订阅、Markdown 导入；章节可以在导出前逐条检查与删改。"
-      ],
-      "features": [
-        [
-          "网页与 RSS",
-          "单个页面、整站链接、订阅源都能进。"
-        ],
-        [
-          "章节可编辑",
-          "导出前逐条检查、删改、排序。"
-        ],
-        [
-          "封面与目录",
-          "自动生成封面和可点击目录。"
-        ],
-        [
-          "双平台",
-          "macOS 与 Windows 原生包。"
-        ]
-      ],
-      "links": {
-        "download": "https://github.com/cevtuocjw/CEVTUO-RWP/releases/tag/v1.8",
-        "downloadLabel": "下载 RWP",
-        "github": "https://github.com/cevtuocjw/CEVTUO-RWP",
-        "page": "https://apps.cevtuogrnd.com/CEVTUO-RWP/"
-      },
-      "note": "macOS 为 ad-hoc 签名，首次打开需右键 → 打开。"
-    },
-    {
-      "slug": "xd",
-      "name": "CEVTUO XD",
-      "cn": "可穿戴音乐系统",
-      "category": "WEARABLE · ANDROID / WATCH",
-      "date": "2026-10-20",
-      "version": "1.0",
-      "platform": "Android · 手表 · 手机 · Mac",
-      "status": "released",
-      "statusLabel": "已发布",
-      "logo": "assets/logos/xd-icon.png",
-      "cover": "assets/shots/xd-cospon.jpg",
-      "gallery": [
-        "assets/shots/xd-cospon.jpg",
-        "assets/shots/xd-mac.jpg",
-        "assets/shots/xd-groove.jpg"
-      ],
-      "tagline": "手表、手机、Mac 之间的实时音乐与 agent 控制台。",
-      "body": [
-        "Stem D / Groove D / Cospon D / Muse D 四件套：手表负责当下，手机负责连接，Mac 负责生成与编排。",
-        "CONSPON-D 把 agent 的 STEPS、TOTAL / TURN、CONTINUE / HANDOFF 放到手表上；按一下就能把当前会话交接给桌面端继续。"
-      ],
-      "features": [
-        [
-          "四端",
-          "Stem D / Groove D / Cospon D / Muse D。"
-        ],
-        [
-          "实时",
-          "手表与桌面之间同步播放与状态。"
-        ],
-        [
-          "CONTINUE / HANDOFF",
-          "在手表上继续或交接当前 agent 会话。"
-        ],
-        [
-          "Phone → Mac → Watch",
-          "全链路打通。"
-        ]
-      ],
-      "links": {
-        "download": "https://apps.cevtuogrnd.com/xd/",
-        "downloadLabel": "打开 XD 页面",
-        "github": "",
-        "page": "https://apps.cevtuogrnd.com/xd/"
-      },
-      "note": "Android APK 与手表固件说明在 XD 页面。"
-    },
-    {
-      "slug": "c4emem",
-      "name": "CEVTUO C4EMEM",
-      "cn": "本地知识库助手",
-      "category": "KNOWLEDGE · MACOS",
-      "date": "2026-10-16",
-      "version": "0.2.4",
-      "platform": "macOS",
-      "status": "released",
-      "statusLabel": "已发布",
-      "logo": "assets/logos/c4emem-app.png",
-      "cover": "assets/shots/c4emem.jpg",
-      "gallery": [
-        "assets/shots/c4emem.jpg"
-      ],
-      "tagline": "本地优先的知识库 AI 助手。",
-      "body": [
-        "检索、卡片、货架放在同一个桌面应用里：把文件、图片、网页片段收进来，提问时先在本地找，再决定要不要调用模型。",
-        "和桌面宠物共用一套素材与 3D 管线；数据留在本机，不经过中间服务器。"
-      ],
-      "features": [
-        [
-          "本地检索",
-          "先在本机索引里找，再交给模型。"
-        ],
-        [
-          "卡片与货架",
-          "把找到的东西固定成可复用的卡片。"
-        ],
-        [
-          "宠物联动",
-          "与 CEVTUO Pet 共用素材与 3D 管线。"
-        ],
-        [
-          "本机优先",
-          "数据不出本机。"
-        ]
-      ],
-      "links": {
-        "download": "https://github.com/cevtuocjw/CEVTUO-C4EMEM/releases/latest",
-        "downloadLabel": "下载 C4emem",
-        "github": "https://github.com/cevtuocjw/CEVTUO-C4EMEM",
-        "page": "https://apps.cevtuogrnd.com/c4emem/"
-      },
-      "note": "发行包在 GitHub Releases；介绍页为 /c4emem/。"
-    },
-    {
-      "slug": "pet",
-      "name": "CEVTUO PET",
-      "cn": "桌面宠物",
-      "category": "DESKTOP · MACOS",
-      "date": "2026-10-16",
-      "version": "0.1.9",
-      "platform": "macOS",
-      "status": "released",
-      "statusLabel": "已发布",
-      "logo": "assets/logos/pet-icon.png",
-      "cover": "assets/shots/pet-settings.jpg",
-      "gallery": [
-        "assets/shots/pet-settings.jpg",
-        "assets/shots/pet-rose.gif"
-      ],
-      "tagline": "随便一张图、一个模型，都能变成能转的真 3D 桌面宠物。",
-      "body": [
-        "支持图片、.obj、压缩包。自动抠底、补面、生成可旋转的 3D 模型，放到桌面上常驻。",
-        "和 C4emem 共用一条素材与 3D 管线；宠物的形态可以随时换。"
-      ],
-      "features": [
-        [
-          "图片转 3D",
-          "一张图就能生成可旋转的模型。"
-        ],
-        [
-          "自动抠底",
-          "铬面、玻璃、渐变底也能处理。"
-        ],
-        [
-          "桌面常驻",
-          "窗口置顶、可拖动、可缩放。"
-        ],
-        [
-          "形态可换",
-          "随时换一只。"
-        ]
-      ],
-      "links": {
-        "download": "https://github.com/cevtuocjw/CEVTUO-C4EMEM/releases/latest",
-        "downloadLabel": "下载 Pet",
-        "github": "https://github.com/cevtuocjw/CEVTUO-C4EMEM",
-        "page": "https://apps.cevtuogrnd.com/cevtuopet/"
-      },
-      "note": "与 C4emem 同一个 Releases 仓库。"
-    },
-    {
-      "slug": "cevtuo-z",
-      "name": "CEVTUO-Z",
-      "cn": "个人数据仪表盘",
-      "category": "DASHBOARD · MACOS / WEB",
-      "date": "2026-10-08",
-      "version": "2026.10.08",
-      "platform": "macOS · Web",
-      "status": "released",
-      "statusLabel": "已发布",
-      "logo": "assets/logos/cevtuo-z-icon.png",
-      "cover": "assets/shots/z-home.jpg",
-      "gallery": [
-        "assets/shots/z-home.jpg",
-        "assets/shots/z-coof.jpg"
-      ],
-      "tagline": "把四条数据线汇到一块屏。",
-      "body": [
-        "COOF、CNSR、CE-PaperR、Chealth 汇到一处：今天读什么、听什么、身体怎么样。",
-        "桌面端与网页端共享同一套数据契约；每条数据都能追到来源。"
-      ],
-      "features": [
-        [
-          "四个数据源",
-          "COOF / CNSR / CE-PaperR / Chealth。"
-        ],
-        [
-          "每日摘要",
-          "一屏看完今天的数据。"
-        ],
-        [
-          "来源可追",
-          "每个数字都能点回原始记录。"
-        ],
-        [
-          "双端",
-          "macOS 与 Web。"
-        ]
-      ],
-      "links": {
-        "download": "https://github.com/cevtuocjw/CEVTUO-Z/releases/tag/v2026.10.08",
-        "downloadLabel": "下载 CEVTUO-Z",
-        "github": "https://github.com/cevtuocjw/CEVTUO-Z",
-        "page": "https://apps.cevtuogrnd.com/cevtuoz-intro/"
-      },
-      "note": "介绍页 /cevtuoz-intro/ 有完整技术链路与截图。"
-    },
-    {
-      "slug": "coof",
-      "name": "CEVNOAUATOMO",
-      "cn": "观影记录",
-      "category": "TOOL · TUNA / CLI",
-      "date": "2026-10-02",
-      "version": "1.0",
-      "platform": "Tuna · CLI",
-      "status": "released",
-      "statusLabel": "已发布",
-      "logo": "assets/logos/coof-dark.png",
-      "cover": "assets/shots/coof-notion.jpg",
-      "gallery": [
-        "assets/shots/coof-notion.jpg",
-        "assets/shots/coof-term.jpg"
-      ],
-      "tagline": "输入模糊片名，自动查豆瓣、下载海报、写进 Notion。",
-      "body": [
-        "片名中英文、带不带年份都行；分数接近时列出候选，补个年份再跑一次即可，不会随便挑一个。",
-        "海报下载后上传（豆瓣图床有防盗链），片名做成指向豆瓣的超链接，字段跟着你的 Notion 数据库走。"
-      ],
-      "features": [
-        [
-          "模糊片名",
-          "按年份消歧，认英文原名。"
-        ],
-        [
-          "自动消歧",
-          "拿不准时列候选，不硬猜。"
-        ],
-        [
-          "海报是真图",
-          "下载后上传，外链不裂图。"
-        ],
-        [
-          "片名带链接",
-          "点片名直接跳豆瓣。"
-        ]
-      ],
-      "links": {
-        "download": "https://apps.cevtuogrnd.com/cevnoauatomo/",
-        "downloadLabel": "打开使用页",
-        "github": "https://github.com/cevtuocjw/cevnoauatomo",
-        "page": "https://apps.cevtuogrnd.com/cevnoauatomo/"
-      },
-      "note": "需要 Tuna，或直接跑命令行脚本。"
-    },
-    {
-      "slug": "canto",
-      "name": "CANTO",
-      "cn": "一句话首饰配置器",
-      "category": "JEWELRY · WEB",
-      "date": "2026-12-02",
-      "version": "0.2.0",
-      "platform": "Web",
-      "status": "beta",
-      "statusLabel": "内测",
-      "logo": "assets/logos/canto.png",
-      "cover": "canto/assets/pendant.jpg",
-      "gallery": [
-        "canto/assets/site-ring.jpg",
-        "canto/assets/site-pendant.jpg",
-        "canto/assets/ring-k3.jpg",
-        "canto/assets/necklace-k1.jpg"
-      ],
-      "tagline": "说一句你的梦，做一件只属于你的首饰。",
-      "body": [
-        "不用先选款。写下你记得的那一点：海的颜色、一首歌的强弱、夜里醒来的次数。系统在已有的款式语汇里选出品类、金属、石头与表面，做出一件。",
-        "它不是“模板 + 变量”，而是一条确定性的语法流水线：种子 → 蓝图 → 解剖 → 装配 → 材质 → 舞台。骨架守住五条不变量，皮肤由输入数据选择；同一句话永远得到同一件。",
-        "之后可以在作品页拖滑杆，也可以继续用一句话改金属、主石与表面。作品带着种子与参数走：链接可分享，刷新可恢复。"
-      ],
-      "features": [
-        [
-          "一句话成件",
-          "描述只作种子；同句同件，可重放。"
-        ],
-        [
-          "确定性内核",
-          "五条骨架不变量 + 十二个结构装置；装置由读数选。"
-        ],
-        [
-          "有限语汇",
-          "1,299 件目录形、733 个部件变体，全部可制造、可追溯。"
-        ],
-        [
-          "滑杆 + 对话",
-          "拖得住，也说得动；骨架会否决戴不上的调整。"
-        ],
-        [
-          "真实材质",
-          "金属、宝石、接触阴影实时渲染；IOR 与色散来自测量。"
-        ],
-        [
-          "两种标记",
-          "读者的两个标记只做立体化，不改形状。"
-        ]
-      ],
-      "links": {
-        "download": "https://canto.cevtuo.com/",
-        "downloadLabel": "打开系统 ↗",
-        "page": "/canto/",
-        "pageLabel": "分发介绍页 ↗",
-        "github": "https://github.com/cevtuocjw/CEVTUO-CANTO",
-        "pageNewTab": true
-      },
-      "href": "/p/canto.html",
-      "note": "WebGL · 建议桌面或较新的手机浏览器。"
+     "href": "https://github.com/cevtuocjw/ReflectaFW",
+     "label": "GitHub ↗"
     }
-  ]
+   ],
+   "note": "1,048,576 bytes · SHA-256 912bee0f8d3f45e33b22e1a485717321b8b47c4e969f68dfcb989b7509d6d622 · Experimental build. Flashing firmware carries risk — please do not attempt unless you accept the risk.",
+   "body": [
+    "ReflectaFW is a self-contained firmware image written for RLCD monitors built on the Realtek RTD2556 platform. It boots with a restrained black-and-white mark, starts at a low default brightness, identifies the display with its own EDID and DDC identity, and exposes extra timing and control features for everyday reading.",
+    "The image is 1,048,576 bytes and is written to the monitor's SPI flash. It is an experimental build: review the feature tags and read the flashing notes carefully before writing."
+   ],
+   "lang": "en"
+  },
+  {
+   "slug": "f4d",
+   "name": "CEVTUO F4D",
+   "cn": "A quiet macOS companion utility",
+   "category": "MACOS UTILITY · DESKTOP COMPANION · 2026-12-30",
+   "date": "2026-12-30",
+   "version": "1.0.1",
+   "platform": "macOS 12+ · Downie 4 4.13+",
+   "status": "released",
+   "statusLabel": "已发布",
+   "logo": "assets/logos/f4d.png",
+   "cover": "assets/shots/f4d-cover.jpg",
+   "gallery": [
+    "assets/shots/f4d-cover.jpg",
+    "assets/shots/f4d-builder.jpg",
+    "assets/shots/f4d-cases.jpg",
+    "assets/shots/f4d-demo.jpg"
+   ],
+   "tagline": "CEVTUO F4D is a small, self-contained macOS utility — a quiet desktop companion built to keep everyday tasks close at hand.",
+   "features": [
+    [
+     "Small and focused",
+     "One window, a few clear controls, and nothing else competing for attention."
+    ],
+    [
+     "Runs locally",
+     "A lightweight local service powers the interface; closing the app leaves nothing behind."
+    ],
+    [
+     "Simple list view",
+     "Every task is a single row in a clean black-and-white interface."
+    ],
+    [
+     "Batch handling",
+     "Queue a handful of items and let the utility work through them one by one."
+    ],
+    [
+     "Clipboard friendly",
+     "Paste something in and it is ready to go."
+    ],
+    [
+     "Clean finish",
+     "Finished items fold away by default; remove a single row or clear the list."
+    ]
+   ],
+   "links": {
+    "download": "https://f4d.cevtuo.com/dist/CEVTUO-F4D-1.0.app.zip",
+    "downloadLabel": "Download macOS app (.zip) ↓",
+    "page": "https://f4d.cevtuo.com/",
+    "pageLabel": "Open distribution page ↗",
+    "pageNewTab": true,
+    "extra": [
+     {
+      "href": "https://f4d.cevtuo.com/#demo",
+      "label": "Watch demo (18 s) ↗"
+     },
+     {
+      "href": "https://f4d.cevtuo.com/dist/cevtuo-f4d-1.0.zip",
+      "label": "Download companion script (.zip) ↓"
+     },
+     {
+      "href": "https://f4d.cevtuo.com/#cli",
+      "label": "CLI reference ↗"
+     }
+    ],
+    "github": "https://github.com/cevtuocjw/CEVTUO-F4D"
+   },
+   "href": "/p/f4d.html",
+   "topLinks": [
+    {
+     "href": "https://f4d.cevtuo.com/",
+     "label": "Open distribution page ↗",
+     "primary": true
+    },
+    {
+     "href": "https://f4d.cevtuo.com/dist/CEVTUO-F4D-1.0.app.zip",
+     "label": "Download macOS app (.zip) ↓"
+    },
+    {
+     "href": "https://f4d.cevtuo.com/dist/cevtuo-f4d-1.0.zip",
+     "label": "Download companion script (.zip) ↓"
+    }
+   ],
+   "note": "macOS 12+ · Apple Silicon / Intel · Small footprint · Experimental utility.",
+   "body": [
+    "CEVTUO F4D is a small macOS utility built around one idea: keep everyday desktop chores out of the way. It opens, does its work quietly, and closes cleanly.",
+    "The interface is deliberately plain — black and white, one list, clear controls. A lightweight local service handles the background work and exits together with the app.",
+    "It is made for people who prefer a compact tool over another busy window: a few inputs, a short list, and nothing left running afterwards."
+   ],
+   "lang": "en"
+  },
+  {
+   "slug": "capperr",
+   "name": "CEVTUO CAPPERR",
+   "cn": "Kindle KOReader 阅读统计插件 · 只读 SQLite → HTTPS → 多设备合并",
+   "category": "READING TELEMETRY · KOREADER PLUGIN · LUAJIT / LUA",
+   "date": "2026-12-28",
+   "version": "1.3.0",
+   "platform": "Kindle 5.x / KOReader v2026.07.1",
+   "status": "released",
+   "statusLabel": "已发布",
+   "logo": "assets/logos/capperr-v2.png",
+   "cover": "assets/shots/capperr-cover-v3.jpg",
+   "gallery": [
+    "assets/shots/capperr-cover-v3.jpg",
+    "assets/shots/capperr-triggers-v3.jpg",
+    "assets/shots/capperr-notes-v3.jpg",
+    "assets/shots/capperr-install-v3.jpg"
+   ],
+   "tagline": "Kindle KOReader 阅读统计与笔记插件：只读 statistics.sqlite3，六种触发时机（连 WiFi 后 / 关 WiFi 前 / 启动 / 关书 / 休眠 / 手动）自动 HTTPS POST 到 z.cevtuo.com/api/paperr；每天首次同步附带 KOReader 笔记写入 Notion Learn 当天折叠块；partial-MD5 文件夹分类 + deviceId 多设备合并。",
+   "body": [
+    "CEVTUO CAPPERR 是运行在 KOReader 进程内的 Lua 插件（/mnt/us/koreader/plugins/cevtuo-capperr.koplugin/），只依赖 KOReader 自带的 ljsqlite3、LuaSec 与 ltn12。读取路径：ljsqlite3 prepare()/step() 遍历 statistics.sqlite3 的 book 与 page_stat_data，PRAGMA table_info 探测列名兼容旧 schema；进度取自 page > 0 且 MAX(start_time) 的最新一行 ÷ pages；daily/hourly/monthly 在 SQL 内聚合（localtime）；cdata<int64_t> 经 tonumber() 转换。输出 schemaVersion 1 JSON：books[]（含 folder）、daily[]、hourly[]、monthly[]、totals{}、pluginVersion、deviceId、exportedAt。",
+    "自动同步触发时机（v1.3.0 共六种）：① NetworkConnected +3s（WiFi 连上后）；② NetworkDisconnecting 0s（WiFi 关闭前，8s 超时趁 socket 未断推一次）；③ KOReader 启动 +12s（补漏：启动时已在线）；④ 文档关闭 +1s；⑤ Suspend 同步（休眠前，8s 超时）；⑥ 工具菜单「导出阅读统计（CEVTUO）」手动立即推送，不受去抖限制。自动触发共享 15 分钟（minIntervalMinutes）去抖闸门；仅 HTTP 2xx 写入 lastPushAt，失败不推进时间、下次重试；仅在 NetworkMgr:isConnected() 为真时执行、绝不拉起 WiFi；http.TIMEOUT 20s（断网前/休眠 8s）。",
+    "v1.3.0 新增笔记 → Notion：在 KOReader 选中文字 → 添加笔记（或仅划线）即可，无需额外操作。每天第一次成功同步时，插件扫描 /mnt/us/news1、magzine1、oribooks1 中每本书的 sidecar（<书名>.sdr/metadata.<ext>.lua 的 annotations），取 datetime 晚于上次笔记同步时间的批注，随统计一起 POST（notes[] + notesSince + notesUntil + notesBatch）；当天后续推送不再带笔记（lastNotesPushDate 节流），次日首次同步再把区间补齐。服务端写入 Notion Learn 页面：按日期语义识别当天顶层日期 toggle（Notion date mention，如 `@December 29, 2026`，兼容纯文本 `YYYY-MM-DD`），已有当天 toggle 就直接写入其中，没有则按同样 date mention 格式新建（不会再产生 2026-12-29 纯文本重复项）；在其内新增嵌套 toggle，标题为「YYYY-MM-DD HH:mm 到 YYYY-MM-DD HH:mm KOReader 笔记」，内容为每条批注：加粗划线原文、笔记：…（若有）、灰色斜体《书名》 · 章节 · 第 N 页 · 时间；服务端按 notesBatch 去重，失败不影响统计入库。",
+    "文件夹路由与多设备合并：每次导出扫描 news1 / magzine1 / oribooks1 顶层的 epub/pdf/mobi/azw3/txt/cbz/cbr/fb2，util.partialMD5(file) 匹配 book.md5 写入 folder。服务端按 deviceId（kpw12 / scribe3）保存原始快照 data/paperr/devices/<id>.json，再按 md5（缺省 title+authors）合并：时长/页数/划线/笔记求和，progressPct 与 pages 取 lastOpen 较新设备，daily/hourly/monthly 累加。幂等判重忽略 exportedAt 的内容哈希：200 unchanged 不写盘不发布；202 committed 保存原始字节并重建 index.json。测试：main 51 / legacy 21 / nopagestat 19 / notime 4 / auto 46 = 112 条断言。",
+    "配套 cevlocalsend 接收端（CEVTUO 定制版 v1.4.9，基于 kaikozlov/localsend.koplugin v1.4.8，armv7）：点 Start server 先弹出 `cevlocalsend — Receive into folder` 三选一（news1 / magzine1 / oribooks1），选定后接收进程以 -d 写入该目录；菜单 Receive folder 可预改默认（默认 news1），插件初始化自动创建三个文件夹。v1.4.9 修复点击 Start server 无反应、勾选不了运行状态的作用域 bug。下载按钮见上方操作区。"
+   ],
+   "features": [
+    [
+     "读取路径（只读）",
+     "ljsqlite3 prepare/step 遍历；PRAGMA 探测旧 schema；WAL 模式下进程内读取；仅 SELECT/PRAGMA，零写库；SQL 内聚合 daily/hourly/monthly。"
+    ],
+    [
+     "六种自动同步触发时机",
+     "NetworkConnected +3s · NetworkDisconnecting 0s（关 WiFi 前，8s 超时）· 启动 +12s · 关书 +1s · Suspend 0s（8s 超时）· 手动菜单立即（不受 15 分钟去抖限制）。"
+    ],
+    [
+     "去抖与重试",
+     "自动触发共享 15 分钟（minIntervalMinutes）窗口；仅 2xx 更新 lastPushAt；失败不推进时间；未联网不发请求、不主动拉起 WiFi。"
+    ],
+    [
+     "笔记 → Notion（每天一次）",
+     "选中文字 → 添加笔记即可。每天首次成功同步扫描三书库 sidecar annotations（> 上次同步时间），POST notes[]；写 Notion Learn 页面当天日期 mention toggle（@December 29, 2026 样式，按日期语义匹配/新建）内的嵌套 toggle「from 到 to KOReader 笔记」；内容含加粗原文 / 笔记：… / 灰色斜体出处。"
+    ],
+    [
+     "partial-MD5 文件夹路由",
+     "每次导出扫描 news1 / magzine1 / oribooks1 顶层文件，util.partialMD5 ↔ book.md5 → folder；仪表盘「杂志」按 magzine1 归类。"
+    ],
+    [
+     "deviceId 多设备合并",
+     "服务端按设备保存 data/paperr/devices/<id>.json 快照，再按 md5（缺省 title+authors）合并：时长/页数求和、进度取较新 lastOpen、daily/hourly/monthly 累加。"
+    ],
+    [
+     "幂等与响应语义",
+     "忽略 exportedAt 的内容哈希判重：200 unchanged / 202 committed / 400 rejected / 401 token 不符 / 413 超限；202 message 附带 Notion 写入结果。"
+    ],
+    [
+     "配套 cevlocalsend v1.4.9-cevtuo",
+     "v1.4.9 修复点击 Start server 无反应（作用域 bug）；点 Start server 弹窗选 news1 / magzine1 / oribooks1 三文件夹，选定后 -d 写入；Receive folder 菜单可改默认；下载按钮见操作区。"
+    ],
+    [
+     "离线验证",
+     "112 条断言：main 51 / legacy 21 / nopagestat 19 / notime 4 / auto 46；LuaJIT + 真实 sqlite3 fixture + cdata<int64_t> 保真 shim。"
+    ]
+   ],
+   "links": {
+    "download": "https://capperr.cevtuo.com/dist/cevtuo-capperr.koplugin.zip",
+    "downloadLabel": "下载插件 (.zip) ↓",
+    "github": "https://github.com/cevtuocjw/CEVTUO-CAPPERR",
+    "page": "https://capperr.cevtuo.com/",
+    "pageLabel": "查看技术说明 ↗",
+    "pageNewTab": true,
+    "extra": [
+     {
+      "href": "https://capperr.cevtuo.com/dist/cevlocalsend-koplugin-v1.4.9-cevtuo.zip",
+      "label": "下载 cevlocalsend（三文件夹版）.zip ↓"
+     },
+     {
+      "href": "https://z.cevtuo.com/paperr",
+      "label": "打开阅读仪表盘 ↗"
+     },
+     {
+      "href": "https://github.com/cevtuocjw/CEVTUO-CAPPERR/releases/latest",
+      "label": "GitHub Releases ↗"
+     }
+    ]
+   },
+   "topLinks": [
+    {
+     "href": "https://capperr.cevtuo.com/",
+     "label": "查看技术说明 ↗",
+     "primary": true
+    },
+    {
+     "href": "https://capperr.cevtuo.com/dist/cevlocalsend-koplugin-v1.4.9-cevtuo.zip",
+     "label": "下载 cevlocalsend（三文件夹版）↓"
+    },
+    {
+     "href": "https://capperr.cevtuo.com/dist/cevtuo-capperr.koplugin.zip",
+     "label": "下载插件 (.zip) ↓"
+    },
+    {
+     "href": "https://github.com/cevtuocjw/CEVTUO-CAPPERR",
+     "label": "GitHub 源码 ↗"
+    }
+   ],
+   "note": "v1.3.0 · KOReader v2026.07.1 验证 · 112 条离线断言 · 插件 /mnt/us/koreader/plugins/cevtuo-capperr.koplugin/ · 配置 /mnt/us/koreader/settings/cevtuo-capperr.conf.json · 文件在 /mnt/us 根目录 news1 / magzine1 / oribooks1 · 笔记同步写入 Notion Learn 页面（每天首次同步最多一次）· 配套 cevlocalsend 下载按钮见上方。"
+  },
+  {
+   "slug": "trace",
+   "name": "CEVTUO TRACE",
+   "cn": "单件工艺护照 · 一物一账 · 一码三面",
+   "category": "DIGITAL PRODUCT PASSPORT · LOCAL-FIRST · MACOS / WEB / PWA",
+   "date": "2026-12-23",
+   "version": "1.6.0",
+   "platform": "macOS / Web / PWA",
+   "status": "released",
+   "statusLabel": "已发布",
+   "logo": "assets/logos/trace.png",
+   "cover": "assets/shots/trace-cover.jpg",
+   "gallery": [
+    "assets/shots/trace-cover.jpg",
+    "assets/shots/trace-anatomy.jpg",
+    "assets/shots/trace-standoil.jpg",
+    "assets/shots/trace-trust.jpg",
+    "assets/shots/trace-evidence.jpg",
+    "assets/shots/trace-assistant.jpg",
+    "assets/shots/trace-verify.jpg",
+    "assets/shots/trace-audit.jpg"
+   ],
+   "tagline": "Craft leaves a trace. 让每一件奢侈品，带着证据通关：真实分件 3D 解剖、8 工序哈希链 + Ed25519 签名、离线证据与证据助手、离线验证器、macOS 原生应用与 Web PWA。无币、无 NFT、无钱包。",
+   "body": [
+    "CEVTUO TRACE 是给奢侈品与跨境供应链用的单件工艺护照（Digital Product Passport）：一物一账、一码三面、口岸原生。每件商品从原料、工坊、质检、出口报关、保税仓、清关、门店到维修与转售共 11 站连续记录；同一枚码，消费者看到工艺故事，海关与审计看到证据链，股东看到可对账的 KPI。每条声明可验证，每个缺口自动标红；无币、无 NFT、无钱包——链只做公证员，不做柜台。",
+    "3D 产品解剖是 TRACE 最直观的一面：Dior 白色链带包、StandOil 极简肩包、Weekender 旅行包三个独立包案例，各自 GLB、各自 6 部件 / 8 工序 / 28 份证据。Dior 的皮革、金属 CD 扣链、链条皮垫、车缝明线，StandOil 的包身、皮质提手肩带、金属拉链扣环都按原模型真实网格分件，不重画、不把皮质提手画成金属；内里、补强与护照吊牌按外框尺寸程序化补建并在材质卡标明「原版分件 / 程序化补建」。",
+    "可信底座完全离线可验：8 道工序作为事件逐条 SHA-256 哈希链得到根哈希与单件指纹，Ed25519 签名覆盖格式 / 案件 / 根哈希 / 指纹 / 事件数；4 主体演示密钥环、JWK 公钥导出、外部公钥注册与吊销、简化 VC、签名交接；证据文件在浏览器内计算 SHA-256 并串成证据清单链哈希；审计日志逐条 prev/hash；公共锚定为白名单适配层，只提交 32 字节指纹，回执可离线复算（local-mock，production:false）。离线验证器支持护照 / 已签名护照 / VC / 账本 / 清单 / 审计日志 / 时间戳回执 / 签名交接 / 公钥密钥环 8 类文件，篡改即拒绝并指出第几条事件。",
+    "证据助手坚持「有边界、可引用、可回退」：离线规则检索（非生成式模型）按 9 类意图回答缺口 / 材质 / 工时 / 证据 / 指纹 / 工序 / 已上传文件等问题，每条答案带置信度与可跳转引用；本地无重合就明确说不会猜测。证书字段规则抽取带原文位置与置信度，必须人工勾选确认；BYOK 外部模型适配位强制引用校验，无引用或异常自动回退离线规则并记录原因；OCR 为可选适配位，默认不内置模型。",
+    "交付形态：Web PWA（离线外壳、manifest / Service Worker / 图标）、macOS 原生应用（AppKit + WKWebView，自定义 trace:// 协议随包离线加载，原生菜单 / 文件面板 / 文件关联 / ⌘O，ad-hoc 签名未公证）、可选零依赖多租户 Node 后端、方法学 v1.0 与确定性权重标定工具。全套 608 条自动断言：core 97 + deep 70 + trust 155 + server 38 + calibrate 18 + web（Playwright）215 + macOS 15；分发页含 9 段功能影片、9 段真机 GIF 图鉴、产品逻辑 / 内核 / 架构 / 矩阵 / 数字字典 / 技术边界。"
+   ],
+   "features": [
+    [
+     "数字护照 · 一码三面",
+     "单件 11 站记录、Sole 90 与 Dior 3D 两种护照壳、DPP 五字段映射、六指数与 84.8 基准完整性。"
+    ],
+    [
+     "真实分件 3D 解剖",
+     "Dior / StandOil / Weekender 三案例各 6 部件 · 8 工序 · 28 证据；分层 / 合体 / 全拆解、拖拽旋转、点部件定位工序、原版 / 程序化徽章。"
+    ],
+    [
+     "哈希链工序账本",
+     "8 道工序事件逐条 SHA-256 哈希链 → rootHash → fingerprint；事件字段与工序源数据不一致即失败。"
+    ],
+    [
+     "Ed25519 签名与凭证",
+     "护照 / 账本 / 交接 / 简化 VC 签名验签；4 主体密钥环、JWK 导出、外部公钥注册、吊销；负向自检篡改即拒绝。"
+    ],
+    [
+     "证据文件与清单",
+     "本地上传 SHA-256、按工序与哈希排序成链、manifestHash 可离线校验；文件不上传服务器。"
+    ],
+    [
+     "字段抽取与人工确认",
+     "证书 / 单据规则抽取 5 类字段，带原文 span 与置信度；未命中不猜测；勾选确认后写入证据包与审计日志。"
+    ],
+    [
+     "离线证据助手",
+     "离线规则检索、引用跳转、置信度、整改草稿；不签发已验证 / 已锚定；BYOK 适配位严格校验引用并自动回退；OCR 适配位。"
+    ],
+    [
+     "离线验证器",
+     "#/verify 支持 8 类文件；拖入或 macOS 中双击 .trace / .json 自动验证；篡改逐条拒绝并指出位置。"
+    ],
+    [
+     "macOS 原生应用",
+     "AppKit + WKWebView、trace:// 离线协议、原生菜单 / 打开与保存面板 / 文件关联 / 窗口记忆；ZIP / DMG / SHA256SUMS；ad-hoc 签名。"
+    ],
+    [
+     "Web PWA 与本地后端",
+     "manifest / Service Worker / 192·512·1024 图标；零依赖 Node 后端多租户令牌隔离、服务端签名与本地示意锚定；方法学 v1.0 与标定 CLI。"
+    ],
+    [
+     "分发枢纽与验证",
+     "9 段 1280×720 功能影片 + 9 段真机 GIF 图鉴 + 产品逻辑 / 内核 / 三层架构 / 20 行功能矩阵 / 数字字典 / 技术边界；608 条自动断言。"
+    ],
+    [
+     "公共锚定适配层",
+     "请求白名单字段、只提交 32 字节指纹、回执离线复算；OpenTimestamps / 可信时间戳 provider 适配位，不发币、不卖 NFT。"
+    ]
+   ],
+   "links": {
+    "download": "https://trace.cevtuo.com/dist/downloads/TRACE-macOS-v1.6.dmg",
+    "downloadLabel": "下载 macOS 版 (.dmg) ↓",
+    "github": "https://github.com/cevtuocjw/CEVTUO-TRACE",
+    "page": "https://trace.cevtuo.com/dist/",
+    "pageLabel": "打开分发页 ↗",
+    "pageNewTab": true,
+    "extra": [
+     {
+      "href": "https://trace.cevtuo.com/",
+      "label": "打开 Web 应用 ↗"
+     },
+     {
+      "href": "https://trace.cevtuo.com/web/#/verify",
+      "label": "打开离线验证器 ↗"
+     }
+    ]
+   },
+   "href": "/p/trace.html",
+   "note": "macOS 12+（Apple Silicon，v1.6.0，ad-hoc 签名需右键打开）· Web PWA 离线可用 · 本页截图为实机画面 · 商品与数据为合成演示 · 演示密钥与本地示意锚定非生产托管。",
+   "topLinks": [
+    {
+     "href": "https://trace.cevtuo.com/",
+     "label": "打开 Web 应用 ↗"
+    },
+    {
+     "href": "https://trace.cevtuo.com/dist/",
+     "label": "打开分发页 ↗"
+    },
+    {
+     "href": "https://trace.cevtuo.com/web/#/verify",
+     "label": "离线验证器 ↗"
+    },
+    {
+     "href": "https://trace.cevtuo.com/dist/downloads/TRACE-macOS-v1.6.dmg",
+     "label": "下载 macOS 版 (.dmg) ↓",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "slug": "shift",
+   "name": "CEVTUO SHIFT",
+   "cn": "工业 AI 持证上岗 · 三岗班组台",
+   "category": "AI LICENSING · LOCAL-FIRST · MACOS / WEB / MCP",
+   "date": "2026-12-23",
+   "version": "1.2.0",
+   "platform": "macOS / Web / MCP",
+   "status": "released",
+   "statusLabel": "已发布",
+   "logo": "assets/logos/shift.png",
+   "cover": "assets/shots/shift-cover.jpg",
+   "gallery": [
+    "assets/shots/shift-cover.jpg",
+    "assets/shots/shift-certify.jpg",
+    "assets/shots/shift-shift.jpg",
+    "assets/shots/shift-audit.jpg",
+    "assets/shots/shift-roster.jpg",
+    "assets/shots/shift-download.jpg"
+   ],
+   "tagline": "不是更聪明的模型，是更负责的放行制度：先考标样集拿上岗证，才允许自动放行；护栏击穿自动停权；全程哈希链账本。",
+   "body": [
+    "CEVTUO SHIFT 是本地优先的工业 AI 持证上岗与审计台：一个班次、三个岗位（SIGHT 视觉质检员 / PULSE 设备值守员 / GUARD 安全合规员），一套「标样集 → 统计考试发证 → 值班 → 人机双签复核与盲审 → 自动停权 → 交接班三签」的确定性制度。上岗证只认 Wilson 95% 下界、ECE、分片召回、复核产能与期望代价；无证、停权、变更阈值一律转人工；GUARD 高风险硬规则零自动通过。",
+    "内置制造夜班基准案例（T3 产线外观质检、3 台关键设备、作业许可与合规），并保留第二份落地案例：场站 / 特殊监管区 AI 审核上岗（闸口箱况与铅封、岸桥与冷箱机组值守、危化品限制空间 / 动火 / 高压与外包资质硬拦截）。不换内核只换标样集：三套场站标样集各 300 条可直接下载导入，任何岗位导入错岗 CSV 自动识别换到对应岗位；另有 PULSE 10 列 300 窗口时序 CSV 模板，pred / slice 由 score、资产与温度纯函数推导。",
+    "确定性内核为纯 ES 模块事件溯源：SHA-256 哈希链、规范化 JSON、固定种子 PRNG，同一事件序列同一 stateHash；.shift 归档支持 HMAC-SHA256 签名与验签（缺密钥 / 密钥不符 / 被改动均拒绝），支持离线回放与篡改拒绝；可选只读 AI 副驾（OpenAI 兼容端点，预置 DeepSeek）提供测试连接、问本班 / 口径（可调用只读工具查标样集统计与发证判据）、交接班 AI 读本班与 Badcase 归因——只传入账事实 JSON，永不改判定 / 阈值 / 证书 / 账本。本地 5 种操作身份与 13 项写权限门控；严格 CSP（无内联脚本）；Web 端 AI Key 默认仅会话存储，macOS 走 Keychain。",
+    "交付形态：Web PWA（离线可用、14 段功能 GIF / 视频、两份案例、可一键离线缓存 59 个媒体文件）、macOS 原生壳（WKWebView + 自定义 scheme、菜单栏值班灯、本地通知、Keychain、拖放 .shift、.app 与 .dmg，ad-hoc 签名）、stdio MCP 只读服务（7 个工具 + 4 个资源）。全套断言：内核 279 + 签名 24 + 时序 34 + MCP 53 + Web 157 + 性能基准 18 + macOS 壳自测 8，bash scripts/ci.sh 一键全跑。"
+   ],
+   "features": [
+    [
+     "标样集与统计发证",
+     "三岗内置标样集各 300 条（SIGHT 180/40/40/40 · PULSE 200/60/40 · GUARD 180/60/60）；Wilson 95% 下界、ECE ≤ 0.08、阈值代价与产能投影；缺口清单给出可执行补样建议。"
+    ],
+    [
+     "三岗值班闭环",
+     "SIGHT 2,000 件 / PULSE 480 窗口 / GUARD 240 事件；复核双签、盲审校准、护栏分片召回 / 滚动漏检流出 / 高风险零自动通过，击穿自动停权并记入事故账本。"
+    ],
+    [
+     "确定性账本与归档",
+     "事件溯源 + SHA-256 哈希链 + 规范化 JSON；回放不改状态；.shift 导出 / 导入校验 schema、断链、伪造整链、状态哈希；HMAC-SHA256 签名与验签。"
+    ],
+    [
+     "操作身份与权限",
+     "本地 5 种身份（演示管理员 / 值班长 / 质量负责人 / 风控 EHS / 审计只读），13 项写操作门控：开班、复核、盲审、签发、漂移 / SOP、交接班三签、导入、清空、AI 配置、签名密钥。"
+    ],
+    [
+     "只读 AI 副驾（可选）",
+     "DeepSeek 预设 / 任意 OpenAI 兼容端点：测试连接、问本班 / 口径（function calling 调用只读工具）、AI 读本班、Badcase 归因；只传事实 JSON、强制只读声明、失败降级本地摘要。"
+    ],
+    [
+     "两份落地案例",
+     "案例 01 制造夜班三岗（基准保留）；案例 02 场站 / 特殊监管区 AI 审核上岗，三套场站标样集（各 300 条，默认阈值可签发）与 PULSE 时序 CSV 模板。"
+    ],
+    [
+     "CSV 换角色模板",
+     "三岗模板 = 内置标样集完整 CSV（含 GUARD 硬规则列 H1–H5 / M1–M5 / L1–L5）；错岗导入自动换角色；行号级报错；PULSE 10 列时序 CSV 导入。"
+    ],
+    [
+     "macOS 原生壳",
+     "WKWebView + cevtuo-shift:// 自定义 scheme、离线内置资源、菜单栏值班灯、本地通知、Keychain、拖放 / Finder 打开 .shift、UTI 与菜单快捷键；macOS 13+ Apple Silicon。"
+    ],
+    [
+     "MCP 只读服务与 CI",
+     "零依赖 stdio MCP（list_roles / golden_summary / evaluate_license / recommend_threshold / guard_rules / verify_archive / replay_kpis）；内核 279 + 签名 24 + 时序 34 + MCP 53 + Web 157 + 性能 18 + 壳自测 8 条断言。"
+    ]
+   ],
+   "links": {
+    "download": "https://shift.cevtuo.com/dist/CEVTUO-SHIFT.dmg",
+    "downloadLabel": "下载 macOS 版 (.dmg) ↓",
+    "github": "https://github.com/cevtuocjw/CEVTUO-SHIFT",
+    "page": "https://shift.cevtuo.com/#/download",
+    "pageLabel": "打开分发页 ↗",
+    "pageNewTab": true,
+    "extra": [
+     {
+      "href": "https://shift.cevtuo.com/",
+      "label": "打开 Web 应用 ↗"
+     }
+    ]
+   },
+   "href": "/p/shift.html",
+   "note": "macOS 13+（Apple Silicon，ad-hoc 签名需右键打开）· Web PWA 离线可用 · 本页截图为实机画面 · 内置制造夜班与场站 / 特殊监管区两份案例。",
+   "topLinks": [
+    {
+     "href": "https://shift.cevtuo.com/",
+     "label": "打开 Web 应用 ↗"
+    },
+    {
+     "href": "https://shift.cevtuo.com/#/download",
+     "label": "打开分发页 ↗"
+    },
+    {
+     "href": "https://shift.cevtuo.com/dist/CEVTUO-SHIFT.dmg",
+     "label": "下载 macOS 版 (.dmg) ↓",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "slug": "manifest",
+   "name": "CEVTUO MANIFEST",
+   "cn": "具身出海工作台 · 读标 / 推演 / 通关",
+   "category": "EXPORT WORKBENCH · LOCAL-FIRST · MACOS / WEB / MCP",
+   "date": "2026-12-22",
+   "version": "1.0",
+   "platform": "macOS / Web / MCP",
+   "status": "released",
+   "statusLabel": "已发布",
+   "logo": "assets/logos/manifest.png",
+   "cover": "assets/shots/manifest-cover.jpg",
+   "gallery": [
+    "assets/shots/manifest-cover.jpg",
+    "assets/shots/manifest-bid.jpg",
+    "assets/shots/manifest-prove.jpg",
+    "assets/shots/manifest-clear.jpg",
+    "assets/shots/manifest-redteam.jpg",
+    "assets/shots/manifest-twins.jpg",
+    "assets/shots/manifest-dossier.jpg",
+    "assets/shots/manifest-sheet.jpg"
+   ],
+   "tagline": "把一份海外 RFP 到海外客户现场的全过程装进同一份活舱单：读标 · 推演 · 通关 · 案卷压印，每个数字都挂着出处。",
+   "body": [
+    "CEVTUO MANIFEST 是本地优先的具身出海工作台（Embodied Export Workbench）：一个出海案 = 产品 × 市场 × 现场 × 标书；三关 BID 读标 → PROVE 推演 → CLEAR 通关共享同一份事件溯源状态。改一个参数，三关一起重算，每个数字都挂着出处，每次改动都可倒带、可复算、可导出。",
+    "BID 读标：RFP 条款解析与指标抽取、SL-01~SL-08 需求体检、条款级合规矩阵、澄清问题单与 BID / NO-BID 记分卡，AI 建议只做待人工确认的预填。PROVE 推演：确定性离散事件回放、Acceptance Forge（正态 + Wilson 样本量与 4×5 抽检矩阵）、经济账本 / 假设账本 / 龙卷风图、Backsolve 反推与 X-Ray 耦合图。CLEAR 通关：17 条六域义务规则、依赖 DAG 与关键路径、What-if 条件开关、风险库、来源校验与过期预警、自定义规则导入。",
+    "红队风暴 6 张卡只在副本重跑（崩坏顺序 PROVE → BID → CLEAR、最脆弱一环、杀手问题一键进澄清）；对案台支持双卷逐项 diff、因果红线、从任意历史派生与外部 .manifest 对比；案卷压印以 21/21 数值出处覆盖、隐私扫描与过期检查作为导出闸门，支持 .manifest / Markdown / CSV / HTML / 打印 PDF，状态哈希为 SHA-256 并可选 HMAC 签名。",
+    "应用默认带脱敏参考案展示，也可一键拆卸为空卷宗架；支持新建案卷、证据附件 SHA-256、本机工作区自动保存最近 8 份、可选 OpenAI-compatible AI 建议、离线 PWA、macOS 原生壳（App Sandbox / hardened runtime / Keychain / 拖放 .manifest）与 stdio MCP 11 个只读工具。主站 manifest.cevtuo.com，分发页含 8 段功能影片、10 段真机动效与连线 GIF 图鉴、产品思路 / 系统内核 / 架构说明与完整 24 模块功能矩阵；M0–M7 共 541 条自动断言全过。"
+   ],
+   "features": [
+    [
+     "BID 读标",
+     "15 条款锚点 + 指标抽取、SL-01~08 体检、合规矩阵、澄清问题单、记分卡联动；缺证据只能待定或偏离。"
+    ],
+    [
+     "PROVE 推演",
+     "DES 回放（0.5×–16×、阻塞暂停、A/B 叠影）、Acceptance Forge、经济账本 / 假设账本 / 龙卷风图、Backsolve、X-Ray。"
+    ],
+    [
+     "CLEAR 通关",
+     "17 条六域规则 + 来源三字段校验、依赖 DAG 关键路径、5 个 What-if 开关、8 条风险库、费用区间、自定义规则。"
+    ],
+    [
+     "红队与对案台",
+     "6 张风暴卡、崩坏顺序与最脆弱一环、杀手问题进澄清、风险纪要；双卷 diff、因果芯片、派生分支、压入案卷附录。"
+    ],
+    [
+     "案卷与出处",
+     "21/21 数值出处闸门、Evidence Meter 账本、证据链降级实验、证据附件 SHA-256、SHA-256 状态哈希与 HMAC 签名。"
+    ],
+    [
+     "本地优先与扩展",
+     "本机工作区自动保存、新建案卷、先例库管理、可选 AI 建议、离线 PWA、macOS 原生壳与 11 工具 MCP。"
+    ],
+    [
+     "8 段功能影片",
+     "总览 / BID / PROVE / CLEAR / 红队 / 对案台 / 案卷 / 本地工作区，1280×720 H.264。"
+    ],
+    [
+     "动效与连线图鉴",
+     "10 段真机 GIF：X-Ray 丝线 / CLEAR 线路图 / DES 回放 / 三关联动 / 红队风暴 / 对案台红线 / 案卷压印 / Backsolve / Acceptance Forge / BID 读标，附逐项图例与产品思路 / 内核 / 架构说明。"
+    ],
+    [
+     "验证与基准",
+     "M0–M7 共 541 条断言；回放 60fps / p95 16.7ms；200 条款 300 事件压力基准通过。"
+    ]
+   ],
+   "links": {
+    "download": "https://manifest.cevtuo.com/distribution/downloads/CEVTUOManifest.dmg",
+    "downloadLabel": "下载 macOS 版 (.dmg) ↓",
+    "github": "https://github.com/cevtuocjw/CEVTUO-MANIFEST",
+    "page": "https://manifest.cevtuo.com/distribution/",
+    "pageLabel": "打开分发页 ↗",
+    "pageNewTab": true,
+    "extra": [
+     {
+      "href": "https://manifest.cevtuo.com/",
+      "label": "打开 Web 应用 ↗"
+     },
+     {
+      "href": "https://apps.cevtuogrnd.com/manifest-site/distribution/",
+      "label": "镜像分发页 ↗"
+     },
+     {
+      "href": "https://apps.cevtuogrnd.com/manifest-site/web/",
+      "label": "镜像 Web 应用 ↗"
+     }
+    ]
+   },
+   "href": "/p/manifest.html",
+   "note": "macOS 14+（Apple Silicon，ad-hoc 签名需右键打开）· Web PWA 离线可用 · 本页截图为实机画面；参考案脱敏。",
+   "topLinks": [
+    {
+     "href": "https://manifest.cevtuo.com/",
+     "label": "打开 Web 应用 ↗"
+    },
+    {
+     "href": "https://manifest.cevtuo.com/distribution/",
+     "label": "打开分发页 ↗"
+    },
+    {
+     "href": "https://manifest.cevtuo.com/distribution/downloads/CEVTUOManifest.dmg",
+     "label": "下载 macOS 版 (.dmg) ↓",
+     "primary": true
+    },
+    {
+     "href": "https://apps.cevtuogrnd.com/manifest-site/web/",
+     "label": "镜像 Web 应用"
+    }
+   ]
+  },
+  {
+   "slug": "voiceguard",
+   "name": "VOICEGUARD",
+   "cn": "语感守卫 · 本地写作声纹校读",
+   "category": "WRITING · LOCAL-FIRST · MACOS / WEB",
+   "date": "2026-12-21",
+   "version": "0.3.0",
+   "platform": "macOS / Web",
+   "status": "released",
+   "statusLabel": "已发布",
+   "logo": "assets/logos/voiceguard.png",
+   "cover": "assets/shots/voiceguard-app-margin.jpg",
+   "gallery": [
+    "assets/shots/voiceguard-app-margin.jpg",
+    "assets/shots/voiceguard-app-studio.jpg",
+    "assets/shots/voiceguard-app-voiceprint.jpg",
+    "assets/shots/voiceguard-app-divergence.jpg",
+    "assets/shots/voiceguard-app-lexicon.jpg",
+    "assets/shots/voiceguard-app-archive.jpg",
+    "assets/shots/voiceguard-site.jpg",
+    "assets/shots/voiceguard-margin.jpg",
+    "assets/shots/voiceguard-echo.jpg",
+    "assets/shots/voiceguard-demo.jpg"
+   ],
+   "tagline": "只标不改的反 AI 腔写作校读：以你自己的旧句为标尺，附工作台、扩散引擎与可选模型 API。",
+   "body": [
+    "VOICEGUARD（语感守卫）是本地优先的写作声纹工具：从你自己写过的文字学习 31 项文风度量的分布，逐句标出哪一句不像你，只给 ≤10 字的短语小笺，不代写。名字里的 voice 指“作者的声音 / 文风”，不处理语音。",
+    "它包含八个 App 分区：The Margin 校读台、The Flattening Mirror 抹平镜、The Studio 草稿工作台与修订、The Voiceprint 声纹仪表盘、The Grammar 文法星盘、The Lexicon 词库与收集、The Echo 旧句检索与扩散、The Archive 与隐私金库。",
+    "引擎 v0.3.0 带来本地/模型工作台变换、词/句/观点/联想四类扩散（Leap 跳跃度、Shuffle、Swap）、混合检索 BM25 + trigram、可拆卸的 personal 功能包让普通用户在标准模式下只用自己的 My Library 文本学声纹；DeepSeek / OpenAI 兼容 / Anthropic 模型 API 与每日 token 预算均为可选。",
+    "分发页位于 voiceguard.cevtuo.com，按 martinfoucaut.com 的索引网格语法做成 13 章完整说明并附 5 段功能演示视频；首屏提供公开 standard-mode macOS 版下载（.dmg / .zip，Apple Silicon，ad-hoc 签名需右键打开，不含个人语法或语料）。本页上方 6 张截图全部为 macOS 原生软件实机画面。"
+   ],
+   "features": [
+    [
+     "macOS 原生 App",
+     "上图为真实 macOS App：8 个分区、⌘K 搜索、Services 收文、菜栏栏剪贴板；公开版可下载（.dmg / .zip）。"
+    ],
+    [
+     "只标不改",
+     "8 类中文语调标签 + 8 个英文规则族；先例豁免、≤10 字小笺、Voice fit 0–100。"
+    ],
+    [
+     "工作台与修订",
+     "整理 / Unflatten / 收紧 / 分段 / 标点 + 5 种模型变换；每稿 40 版历史与两稿 A→B 对比。"
+    ],
+    [
+     "主动扩散",
+     "换词、换设想、换观点、换联想四类候选；Leap 0–1、整批 Shuffle 与逐条 Swap。"
+    ],
+    [
+     "声纹与语法",
+     "31 项度量 / 7 组权重 / 7 维雷达 / 个人 5 套声纹；标准模式只保留你的 mix。"
+    ],
+    [
+     "可选模型层",
+     "OpenAI 兼容与 Anthropic，Judge ✦ / Model ✦ / LLM 扩散，Key 加密、每日 80k token 预算。"
+    ],
+    [
+     "本地优先",
+     "SQLite + Fernet 加密金库、127.0.0.1 REST、12 个 MCP 工具、CLI 与一键归档导出。"
+    ],
+    [
+     "功能演示视频",
+     "分发页含 5 段 1440×810 H.264 录屏（总约 6 MB），覆盖 Margin / Mirror / Workbench / Divergence / Voiceprint & Model。"
+    ]
+   ],
+   "links": {
+    "download": "https://voiceguard.cevtuo.com/downloads/VOICEGUARD-0.3.0-macOS-arm64.dmg",
+    "downloadLabel": "下载 macOS 版 (.dmg) ↓",
+    "github": "https://github.com/cevtuocjw/CEVTUO-VOICEGUARD",
+    "page": "https://voiceguard.cevtuo.com/",
+    "pageLabel": "打开分发页 ↗",
+    "pageNewTab": true,
+    "extra": [
+     {
+      "href": "https://voiceguard.cevtuo.com/demo/",
+      "label": "Web 原型演示 /demo/ ↗"
+     }
+    ]
+   },
+   "href": "/p/voiceguard.html",
+   "note": "macOS 14+（Apple Silicon，公开 standard-mode 构建，ad-hoc 签名需右键打开）· Web 原型预览 · 本页截图来自 macOS 实机与分发页，不含私人语料或密钥。",
+   "topLinks": [
+    {
+     "href": "https://voiceguard.cevtuo.com/demo/",
+     "label": "Web 原型演示 /demo/ ↗"
+    },
+    {
+     "href": "https://voiceguard.cevtuo.com/",
+     "label": "打开分发页 ↗"
+    },
+    {
+     "href": "https://voiceguard.cevtuo.com/downloads/VOICEGUARD-0.3.0-macOS-arm64.dmg",
+     "label": "下载 macOS 版 (.dmg) ↓",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "slug": "armg",
+   "name": "CEVTUO ARMG",
+   "cn": "轨道吊远程自动化系统",
+   "category": "REMOTE AUTOMATION · WEBGL 3D",
+   "date": "2026-12-18",
+   "version": "1.0",
+   "platform": "Web",
+   "status": "released",
+   "statusLabel": "已发布",
+   "logo": "assets/logos/armg.png",
+   "cover": "assets/shots/armg-hero.jpg",
+   "gallery": [
+    "assets/shots/armg-hero.jpg",
+    "assets/shots/armg-explorer.jpg",
+    "assets/shots/armg-yard.jpg",
+    "assets/shots/armg-truck.jpg",
+    "assets/shots/armg-train.jpg",
+    "assets/shots/armg-safety.jpg",
+    "assets/shots/armg-ocr.jpg",
+    "assets/shots/armg-network.jpg",
+    "assets/shots/armg-gtps.jpg",
+    "assets/shots/armg-architecture.jpg"
+   ],
+   "tagline": "轨道吊（TRMG / ARMG）远程自动化系统 3D 交互演示。",
+   "body": [
+    "CEVTUO ARMG 用实时 WebGL 展示轨道吊远程自动化系统：TOS 作业指令经 ECS / ACCS 分解为大车、小车、起升与吊具动作，由三机构定位、自动抓放、八道安全防线与装卸智能识别协同完成。",
+    "页面包含 3D 交互演示、四种作业模式、5 大系统群 18 个标准模块与交付指标；选中模块后进入聚焦模式，对应部件高亮，其余结构半透明淡出，悬停效果体可查看说明与关键指标。"
+   ],
+   "features": [
+    [
+     "12 个观察点",
+     "模块列表与 3D 部件联动高亮。"
+    ],
+    [
+     "四种作业模式",
+     "堆场全自动、集卡半自动、列车半自动、安全链。"
+    ],
+    [
+     "聚焦 / 实景 / 白模 / 透视",
+     "多种显示模式切换与自动导览。"
+    ],
+    [
+     "3D 演示视频",
+     "堆场、集卡、列车与安全链场景动画。"
+    ]
+   ],
+   "links": {
+    "download": "/cevtuo-armg/",
+    "downloadLabel": "打开 3D 演示 ↗",
+    "github": "https://github.com/cevtuocjw/CEVTUO-ARMG",
+    "page": "/cevtuo-armg/",
+    "pageLabel": "站内入口 ↗",
+    "pageNewTab": true
+   },
+   "href": "p/armg.html",
+   "note": "WebGL · 建议桌面或较新的手机浏览器。"
+  },
+  {
+   "slug": "kage",
+   "name": "KAGE FIELD",
+   "cn": "本地优先影像工作台",
+   "category": "PHOTO · ANDROID · MACOS",
+   "date": "2026-12-17",
+   "version": "0.3.6",
+   "platform": "Android · macOS",
+   "status": "released",
+   "statusLabel": "已发布",
+   "logo": "assets/logos/kage.png",
+   "cover": "assets/shots/kage-mac-style.jpg",
+   "gallery": [
+    "assets/shots/kage-mac-style.jpg",
+    "assets/shots/kage-mac-look.jpg",
+    "assets/shots/kage-mac-recipe.jpg",
+    "assets/shots/kage-mac-signature.jpg",
+    "assets/shots/kage-ui.jpg",
+    "assets/shots/kage-look.jpg",
+    "assets/shots/kage-frame.jpg"
+   ],
+   "tagline": "拍下，显影，成画。本地优先的影调、分层与创作手法影像系统。",
+   "body": [
+    "KAGE 是一套本地优先的影像工作台：先抠出主体并决定底色与描边，再用 39 支内置 LUT 与 LUT 实验室给色彩定调，随后让 42 套分层手法、22 种结构性创作手法与素材库叠成分层，最后用画框、签名与 8/16-bit PNG 落版。",
+    "它不是一个单层滤镜：22 种创作手法（油画 Kuwahara、旋涡油画、彩绘玻璃 Voronoi、半调版画、热成像、故障扫描、万花筒等）直接改写像素结构并保留 alpha；每一层都有独立混合模式、调色、染色、羽化、阴影与 FX；蒙版笔触、分层、裁切、LOOK 与画框共同进入一条全局 Undo 时间线。 macOS 桌面版 KAGE DESK 为原生 SwiftUI 应用，截图见下方 SCREENS 与分发页 07 MAC 章节。",
+    "Android FIELD 与 macOS KAGE DESK 共享同一颗 Rust 内核 kage-core（文档、渲染、LUT、DNA 匹配、Ed25519 护照、PNG 8/16-bit 导出）与同一份签名/素材/配方清单；手机端用 JNI + ML Kit，桌面端用 C ABI + SwiftUI。照片、工程与导出全部留在本机，无账号、无上传。"
+   ],
+   "features": [
+    [
+     "39 LUT + LUT LAB",
+     "内置色带直选、任意 .cube 导入、DNA 最近匹配、41×41 探针拟合与 24 色卡 ΔE2000 报告。"
+    ],
+    [
+     "智能抠图与交互裁切",
+     "ML Kit 主体/人像分割、容差 Cut、ADD/ERASE 画笔、48dp 光标偏移、交互式 Crop 与 5 步撤销裁切。"
+    ],
+    [
+     "42 套手法与素材库",
+     "grade → LUT → overlays → 元素层 → grain/vignette；7 纹理、10 光效、14 去底素材与我的素材管理。"
+    ],
+    [
+     "22 种创作手法",
+     "油画 / 旋涡 / 彩绘玻璃 / 半调版画 / 热成像 / 故障扫描 / 浮雕 / 万花筒 / 波纹等结构引擎，两端一致。"
+    ],
+    [
+     "分层与签名系统",
+     "8 种混合、染色、羽化、阴影、FX；17 个内置 Logo，新标 CEVTUO FLOWER HEAD FRAME，6 落位 / 3 尺寸 / 4 墨色 / 描边。"
+    ],
+    [
+     "工程与导出",
+     "单文件 .kagefield.json 工程，兼容 .kage.json；PNG 8-bit / 16-bit；Rust 核心 kage-core 跨 Android/macOS。"
+    ]
+   ],
+   "links": {
+    "download": "https://kage.cevtuo.com/downloads/kage-field-android.apk",
+    "downloadLabel": "下载 Android APK",
+    "page": "https://kage.cevtuo.com/",
+    "pageLabel": "分发页 kage.cevtuo.com →"
+   },
+   "note": "Android APK 与 macOS 版（Cevtuo KAGE，安装到应用程序后可在 Spotlight / Tuna 搜索 Cevtuo KAGE）均在分发页下载；本地优先，无账号、无订阅。"
+  },
+  {
+   "slug": "cwc",
+   "name": "Cevtuo-CWC",
+   "cn": "微信公众号文章链接",
+   "category": "READING · MACOS",
+   "date": "2026-11-30",
+   "version": "0.1.0",
+   "platform": "macOS",
+   "status": "released",
+   "statusLabel": "已发布",
+   "logo": "assets/logos/cwc.png",
+   "cover": "assets/shots/cwc-list.jpg",
+   "gallery": [
+    "assets/shots/cwc-list.jpg",
+    "assets/shots/cwc-dark.jpg"
+   ],
+   "tagline": "把微信里打开过的公众号文章，变成一份可批量复制的链接清单。",
+   "body": [
+    "微信 Mac 的「使用系统默认浏览器打开第三方网页」不覆盖公众号文章——它被当成微信自家内容，永远在内置 WebView 里开。CWC 不跟这个开关较劲：它直接读微信 Chromium 内核留下的明文记录，把打开过的文章还原成链接。",
+    "历史来自 Favicons 的 icon_mapping（微信渲染过的页面，按写入顺序），当前页来自 Sessions/Tabs。History 库是 SQLCipher 加密的，不用它。链接只保留 __biz / mid / idx / sn / chksm，key、pass_ticket、exportkey 全部剥掉。",
+    "打开文章后，10 秒轮询 + WatchPaths 会在几秒内把新链接写进清单；Sessions 在打开时就更新，所以不是「关闭才触发」。页面每 100 条一页，点一行再 Command 点另一行可整段选中，复制出来只有链接、一行一个。"
+   ],
+   "features": [
+    [
+     "范围选择",
+     "点第一行，Command 点后面的行，中间全部选中。"
+    ],
+    [
+     "近期复制",
+     "只取上次复制之后的新文章；浏览器与 Tuna 共用一个游标。"
+    ],
+    [
+     "每页 100 条",
+     "跨页保留选择；全选本页或全选筛选结果。"
+    ],
+    [
+     "Tuna 集成",
+     "Cmd+K 输入 Cevtuo-CWC；近期复制直接进剪贴板。"
+    ],
+    [
+     "只读、脱敏",
+     "不写微信数据库；URL 去掉会话凭证。"
+    ],
+    [
+     "10 秒触发",
+     "WatchPaths + Sessions，打开文章后几秒内出现。"
+    ]
+   ],
+   "links": {
+    "download": "https://github.com/cevtuocjw/CEVTUO-CWC/archive/refs/tags/v0.1.0.zip",
+    "downloadLabel": "下载源码 ZIP",
+    "github": "https://github.com/cevtuocjw/CEVTUO-CWC",
+    "page": "/cwc/",
+    "pageLabel": "使用说明 →"
+   },
+   "note": "仅 macOS；需要微信 4.x（Chromium 内核）。首次后台采集需给 Python 完全磁盘访问。",
+   "href": "/cwc/"
+  },
+  {
+   "slug": "alterego",
+   "name": "师度 ALTEREGO",
+   "cn": "师度",
+   "category": "EDUCATION · AI 雅思口语 · WEB / 微信小程序",
+   "date": "2026-12-18",
+   "version": "1.0.8",
+   "platform": "Web · 微信小程序",
+   "status": "released",
+   "statusLabel": "已上线 · 开放体验",
+   "logo": "assets/logos/alterego.png",
+   "cover": "assets/shots/alterego-welcome.jpg",
+   "gallery": [
+    "assets/shots/alterego-welcome.jpg",
+    "assets/shots/alterego-course.jpg",
+    "assets/shots/alterego-questions.jpg",
+    "assets/shots/alterego-login.jpg"
+   ],
+   "tagline": "先懂你，再开口。一位有方法的 AI 雅思口语老师。",
+   "body": [
+    "师度 Alterego 是一位 AI 雅思口语老师：先用两分钟了解你的考试情况，再用一次 13–16 分钟的全真模考看清你现在的位置，给出一份引用你自己原话的考官四项报告。之后按报告最弱项选老师，每天 20 分钟只练一道题。",
+    "它和普通 AI 不同：每位数字老师只信一套方法（1+1、五拍故事、语块流、考官视角……）；每次批改、每道错题、每个语块都会回到你的档案里，用得越多越熟悉你。后台还有真老师复核批改与题库上下架。",
+    "一套 Taro 代码同时跑网页与微信小程序：388 道带日期的 2026 考生回忆题、按 Part/话题/时间取题、错题本、单词搭配本、复习卡片、8 课循环与强化训练包。"
+   ],
+   "features": [
+    [
+     "全真模考",
+     "Part 1/2/3 完整流程，Part 2 准备 60 秒、作答 120 秒；24 小时断点续考，也支持只测单个 Part。"
+    ],
+    [
+     "四项报告",
+     "流利与连贯、词汇、语法、发音；每条判断引用你的原话，样本不足就写样本不足，没有音频不评发音。"
+    ],
+    [
+     "有方法的数字老师",
+     "林老师 1+1、周老师五拍故事、陈老师 4-1-20、何老师考官视角、苏老师语块流、艾老师重音节奏……每人一套方法。"
+    ],
+    [
+     "按范围取题",
+     "不逐题翻题库：选 Part、话题和时间，系统给一道；2026 Q3/Q4 考生回忆题按季度标注。"
+    ],
+    [
+     "错题·单词·卡片",
+     "批改错误进错题本，生词和搭配进单词本，每天带走一张卡片；掌握度 = 已消错误点 ÷ 总错误点。"
+    ],
+    [
+     "真老师把关",
+     "后台真老师复核 AI 批改、审题库上下架、做方法一致性审计；年龄门槛与数据隐私保护。"
+    ]
+   ],
+   "links": {
+    "download": "https://alterego.cevtuo.com/get/",
+    "downloadLabel": "打开分发页 →",
+    "github": "",
+    "page": "https://alterego.cevtuo.com/",
+    "pageLabel": "直接打开网页版 →",
+    "pageNewTab": true
+   },
+   "note": "运营主体：瓦房店市明汐创意服装设计行 · 小程序备案号：辽ICP备2026029009号-2X"
+  },
+  {
+   "slug": "causa",
+   "name": "CEVTUO CAUSA",
+   "cn": "因果簿",
+   "category": "CAUSAL LEDGER · MACOS",
+   "date": "2026-11-19",
+   "version": "0.5.1",
+   "platform": "macOS · Universal",
+   "status": "released",
+   "statusLabel": "已发布",
+   "logo": "assets/logos/causa.png",
+   "cover": "assets/shots/causa-ledger.jpg",
+   "gallery": [
+    "assets/shots/causa-ledger.jpg",
+    "assets/shots/causa-settle.jpg",
+    "assets/shots/causa-projection.jpg"
+   ],
+   "tagline": "记录判断，到期结算，再按结果校准。",
+   "body": [
+    "本地优先的因果账本：记录一条经济推断，写下什么时候能知道对错、错了算多少，到期结算，再按结果校准信心。",
+    "0.5 版把口径对齐与政策扩散做成了两个研究视图：同一个数字在中 / 美 / 欧到底统计什么，一项政策下一步会经过哪些阶段。数据库文件加密，密钥在 Keychain，判定退出重开后仍然保留。"
+   ],
+   "features": [
+    [
+     "记录与结算",
+     "每条判断都有到期日与结算条件，不靠事后记忆。"
+    ],
+    [
+     "口径对齐",
+     "同一个指标在不同统计体系里到底算的是什么。"
+    ],
+    [
+     "政策扩散",
+     "一项政策从提出到落地可能经过的阶段。"
+    ],
+    [
+     "本地加密",
+     "SQLCipher + Keychain；数据不出本机。"
+    ]
+   ],
+   "links": {
+    "download": "https://github.com/cevtuocjw/cevtuo-causa/releases/tag/v0.5.1",
+    "downloadLabel": "下载 macOS 版",
+    "github": "https://github.com/cevtuocjw/cevtuo-causa",
+    "page": "https://apps.cevtuogrnd.com/causa/"
+   },
+   "note": "未签名、未公证：首次打开需在「系统设置 → 隐私与安全性」里放行。"
+  },
+  {
+   "slug": "intel",
+   "name": "OVERSEAS INTEL",
+   "cn": "海外项目情报平台",
+   "category": "INTELLIGENCE · MACOS",
+   "date": "2026-11-12",
+   "version": "0.43",
+   "platform": "macOS · Electron",
+   "status": "internal",
+   "statusLabel": "内部 · 未分发",
+   "logo": "assets/logos/intel.svg",
+   "cover": "assets/shots/intel-projects.jpg",
+   "gallery": [
+    "assets/shots/intel-projects.jpg",
+    "assets/shots/intel-gate.jpg"
+   ],
+   "tagline": "港口、铁路、海关项目的情报聚合与推荐。",
+   "body": [
+    "把海外与国内的港口、铁路、海关口岸项目汇到一处：多来源抓取、关键词订阅、LLM 归并与分析，最后落成可导出的项目清单与报告。",
+    "每一条线索都保留来源与抓取时间；可以在项目、情报、报告三个视图之间切换，也可以按场景、区域、时间窗筛选。"
+   ],
+   "features": [
+    [
+     "多来源聚合",
+     "新闻、招标、政府发布统一进入同一条管线。"
+    ],
+    [
+     "LLM 分析",
+     "摘要、相关性判断、可切入角度。"
+    ],
+    [
+     "项目清单",
+     "按场景 / 区域 / 时间窗筛选并导出。"
+    ]
+   ],
+   "links": {
+    "download": "",
+    "downloadLabel": "内部工具 · 未分发",
+    "github": "",
+    "page": ""
+   },
+   "note": "内部工作流工具，不对外发行。"
+  },
+  {
+   "slug": "pgn",
+   "name": "CEVTUO-PGN",
+   "cn": "新闻链接抓取器",
+   "category": "BROWSER EXTENSION · CHROME",
+   "date": "2026-11-03",
+   "version": "2.0.1",
+   "platform": "Chrome 扩展",
+   "status": "released",
+   "statusLabel": "已发布",
+   "logo": "assets/logos/pgn-icon.png",
+   "cover": "assets/shots/pgn-2.jpg",
+   "gallery": [
+    "assets/shots/pgn-2.jpg"
+   ],
+   "tagline": "一键抓取任意新闻页面上的文章链接。",
+   "body": [
+    "Google News、nytimes.com、ft.com、bbc.com、CNN、Guardian、Al Jazeera、SCMP、TechCrunch 都可以用同一个按钮。复制结果每行只有一个链接，不带标题、来源、时间。",
+    "可以下拉选够 20 / 30 / 50 / 100 条，也可以拉到底并全选。Google News 的 Home、For you、Following 各自分册，每个新闻站点也各自一册，互不覆盖。"
+   ],
+   "features": [
+    [
+     "任意新闻站",
+     "不再只认 Google News。"
+    ],
+    [
+     "原文解析",
+     "尽量把 news.google.com/read/… 还原成原始链接。"
+    ],
+    [
+     "按站点分册",
+     "不同站点、不同频道的清单互不覆盖。"
+    ],
+    [
+     "拉到底并全选",
+     "自动滚动整页，合并每一屏。"
+    ]
+   ],
+   "links": {
+    "download": "https://apps.cevtuogrnd.com/pgn/cevtuo-pgn.zip",
+    "downloadLabel": "下载扩展",
+    "github": "https://github.com/cevtuocjw/CEVTUO-PGN",
+    "page": "https://apps.cevtuogrnd.com/pgn/"
+   },
+   "note": "Chrome 开发者模式加载解压后的文件夹。"
+  },
+  {
+   "slug": "msync",
+   "name": "CEVTUO-MSYNC",
+   "cn": "音乐同步",
+   "category": "MUSIC · WEB / PWA",
+   "date": "2026-11-09",
+   "version": "1.0",
+   "platform": "Web · PWA",
+   "status": "released",
+   "statusLabel": "已发布",
+   "logo": "assets/logos/msync-mark.svg",
+   "cover": "assets/shots/msync-player-free.jpg",
+   "gallery": [
+    "assets/shots/msync-player-free.jpg",
+    "assets/shots/msync-launcher.jpg",
+    "assets/shots/msync-chooser.jpg",
+    "assets/shots/msync-member.jpg"
+   ],
+   "tagline": "Spotify 收藏镜像到网易云，正在听的歌几十秒内出现在朋友的歌单里。",
+   "body": [
+    "两个功能：Spotify「喜欢的歌曲」增量镜像到网易云的一个歌单；你正在 Spotify 播放的歌，几十秒内出现在网易云的另一个歌单，朋友收藏那个歌单就能一直跟着听。",
+    "全部在本机跑。Cookie 和 token 只存在本地 state.db，没有中间服务器。"
+   ],
+   "features": [
+    [
+     "增量同步",
+     "只写新增的歌，不重建整个歌单。"
+    ],
+    [
+     "实时同听",
+     "正在播放的歌进入公共歌单。"
+    ],
+    [
+     "本机存储",
+     "没有中间服务器，凭据不出本机。"
+    ],
+    [
+     "房间",
+     "创建或加入一个 listening room。"
+    ]
+   ],
+   "links": {
+    "download": "https://apps.cevtuogrnd.com/music-sync/",
+    "downloadLabel": "打开安装页",
+    "github": "https://github.com/cevtuocjw/syncmusic",
+    "page": "https://apps.cevtuogrnd.com/music-sync/"
+   },
+   "note": "需要本机运行同步服务；Spotify 与网易云账号各一。"
+  },
+  {
+   "slug": "blendergate",
+   "name": "CEVTUO-BLENDERGATE",
+   "cn": "Blender 作业闸门",
+   "category": "INFRASTRUCTURE · CLI",
+   "date": "2026-11-02",
+   "version": "1.1.0",
+   "platform": "macOS · Linux",
+   "status": "released",
+   "statusLabel": "已发布",
+   "logo": "assets/logos/blendergate-icon.png",
+   "cover": "assets/shots/blendergate.jpg",
+   "gallery": [
+    "assets/shots/blendergate.jpg"
+   ],
+   "tagline": "一台机器上所有 headless Blender 作业的串行闸门。",
+   "body": [
+    "多个窗口、多个 agent、多个脚本同时 blender -b 的时候，同时跑几件、谁先跑全凭运气。blq 把并发放进一个可控范围：按整机 CPU 压力动态决定放行几件，机器有余量就多跑，余量不够就排队。",
+    "状态全局共享在 ~/.cache/blender-queue，跨仓库、跨窗口排同一队。同一个脚本已在跑或已在排队会直接跳过。绕过闸门的 headless Blender 会被点名，一条命令停掉。"
+   ],
+   "features": [
+    [
+     "动态并发",
+     "按实时 CPU 在 1 到上限之间放行。"
+    ],
+    [
+     "共享队列",
+     "跨仓库、跨窗口排同一队。"
+    ],
+    [
+     "重复跳过",
+     "同一个脚本不跑第二遍。"
+    ],
+    [
+     "按需状态页",
+     "没人看就自动休眠，不常驻。"
+    ]
+   ],
+   "links": {
+    "download": "https://github.com/cevtuocjw/blendergate/releases/tag/v1.1.0",
+    "downloadLabel": "下载 blq",
+    "github": "https://github.com/cevtuocjw/blendergate",
+    "page": "https://apps.cevtuogrnd.com/blendergate/"
+   },
+   "note": "单文件、零第三方依赖，Python 3.9+。Windows 暂不支持。"
+  },
+  {
+   "slug": "rwp",
+   "name": "CEVTUO-RWP",
+   "cn": "网页转 EPUB",
+   "category": "READING · MACOS / WINDOWS",
+   "date": "2026-10-26",
+   "version": "1.8",
+   "platform": "macOS · Windows",
+   "status": "released",
+   "statusLabel": "已发布",
+   "logo": "assets/logos/rwp.png",
+   "cover": "assets/shots/rwp-library.jpg",
+   "gallery": [
+    "assets/shots/rwp-library.jpg",
+    "assets/shots/rwp-chapters.jpg",
+    "assets/shots/rwp-import.jpg",
+    "assets/shots/rwp-settings.jpg"
+   ],
+   "tagline": "把网页、站内链接、RSS、Markdown 做成 EPUB。",
+   "body": [
+    "原生桌面应用，自带运行时，下载即用。输入一个网页或一组链接，抓正文、生成目录、做封面，输出一本能在任何阅读器里打开的 EPUB。",
+    "支持网站内链接批量展开、RSS 订阅、Markdown 导入；章节可以在导出前逐条检查与删改。"
+   ],
+   "features": [
+    [
+     "网页与 RSS",
+     "单个页面、整站链接、订阅源都能进。"
+    ],
+    [
+     "章节可编辑",
+     "导出前逐条检查、删改、排序。"
+    ],
+    [
+     "封面与目录",
+     "自动生成封面和可点击目录。"
+    ],
+    [
+     "双平台",
+     "macOS 与 Windows 原生包。"
+    ]
+   ],
+   "links": {
+    "download": "https://github.com/cevtuocjw/CEVTUO-RWP/releases/tag/v1.8",
+    "downloadLabel": "下载 RWP",
+    "github": "https://github.com/cevtuocjw/CEVTUO-RWP",
+    "page": "https://apps.cevtuogrnd.com/CEVTUO-RWP/"
+   },
+   "note": "macOS 为 ad-hoc 签名，首次打开需右键 → 打开。"
+  },
+  {
+   "slug": "xd",
+   "name": "CEVTUO XD",
+   "cn": "可穿戴音乐系统",
+   "category": "WEARABLE · ANDROID / WATCH",
+   "date": "2026-10-20",
+   "version": "1.0",
+   "platform": "Android · 手表 · 手机 · Mac",
+   "status": "released",
+   "statusLabel": "已发布",
+   "logo": "assets/logos/xd-icon.png",
+   "cover": "assets/shots/xd-cospon.jpg",
+   "gallery": [
+    "assets/shots/xd-cospon.jpg",
+    "assets/shots/xd-mac.jpg",
+    "assets/shots/xd-groove.jpg"
+   ],
+   "tagline": "手表、手机、Mac 之间的实时音乐与 agent 控制台。",
+   "body": [
+    "Stem D / Groove D / Cospon D / Muse D 四件套：手表负责当下，手机负责连接，Mac 负责生成与编排。",
+    "CONSPON-D 把 agent 的 STEPS、TOTAL / TURN、CONTINUE / HANDOFF 放到手表上；按一下就能把当前会话交接给桌面端继续。"
+   ],
+   "features": [
+    [
+     "四端",
+     "Stem D / Groove D / Cospon D / Muse D。"
+    ],
+    [
+     "实时",
+     "手表与桌面之间同步播放与状态。"
+    ],
+    [
+     "CONTINUE / HANDOFF",
+     "在手表上继续或交接当前 agent 会话。"
+    ],
+    [
+     "Phone → Mac → Watch",
+     "全链路打通。"
+    ]
+   ],
+   "links": {
+    "download": "https://apps.cevtuogrnd.com/xd/",
+    "downloadLabel": "打开 XD 页面",
+    "github": "",
+    "page": "https://apps.cevtuogrnd.com/xd/"
+   },
+   "note": "Android APK 与手表固件说明在 XD 页面。"
+  },
+  {
+   "slug": "c4emem",
+   "name": "CEVTUO C4EMEM",
+   "cn": "本地知识库助手",
+   "category": "KNOWLEDGE · MACOS",
+   "date": "2026-10-16",
+   "version": "0.2.4",
+   "platform": "macOS",
+   "status": "released",
+   "statusLabel": "已发布",
+   "logo": "assets/logos/c4emem-app.png",
+   "cover": "assets/shots/c4emem.jpg",
+   "gallery": [
+    "assets/shots/c4emem.jpg"
+   ],
+   "tagline": "本地优先的知识库 AI 助手。",
+   "body": [
+    "检索、卡片、货架放在同一个桌面应用里：把文件、图片、网页片段收进来，提问时先在本地找，再决定要不要调用模型。",
+    "和桌面宠物共用一套素材与 3D 管线；数据留在本机，不经过中间服务器。"
+   ],
+   "features": [
+    [
+     "本地检索",
+     "先在本机索引里找，再交给模型。"
+    ],
+    [
+     "卡片与货架",
+     "把找到的东西固定成可复用的卡片。"
+    ],
+    [
+     "宠物联动",
+     "与 CEVTUO Pet 共用素材与 3D 管线。"
+    ],
+    [
+     "本机优先",
+     "数据不出本机。"
+    ]
+   ],
+   "links": {
+    "download": "https://github.com/cevtuocjw/CEVTUO-C4EMEM/releases/latest",
+    "downloadLabel": "下载 C4emem",
+    "github": "https://github.com/cevtuocjw/CEVTUO-C4EMEM",
+    "page": "https://apps.cevtuogrnd.com/c4emem/"
+   },
+   "note": "发行包在 GitHub Releases；介绍页为 /c4emem/。"
+  },
+  {
+   "slug": "pet",
+   "name": "CEVTUO PET",
+   "cn": "桌面宠物",
+   "category": "DESKTOP · MACOS",
+   "date": "2026-10-16",
+   "version": "0.1.9",
+   "platform": "macOS",
+   "status": "released",
+   "statusLabel": "已发布",
+   "logo": "assets/logos/pet-icon.png",
+   "cover": "assets/shots/pet-settings.jpg",
+   "gallery": [
+    "assets/shots/pet-settings.jpg",
+    "assets/shots/pet-rose.gif"
+   ],
+   "tagline": "随便一张图、一个模型，都能变成能转的真 3D 桌面宠物。",
+   "body": [
+    "支持图片、.obj、压缩包。自动抠底、补面、生成可旋转的 3D 模型，放到桌面上常驻。",
+    "和 C4emem 共用一条素材与 3D 管线；宠物的形态可以随时换。"
+   ],
+   "features": [
+    [
+     "图片转 3D",
+     "一张图就能生成可旋转的模型。"
+    ],
+    [
+     "自动抠底",
+     "铬面、玻璃、渐变底也能处理。"
+    ],
+    [
+     "桌面常驻",
+     "窗口置顶、可拖动、可缩放。"
+    ],
+    [
+     "形态可换",
+     "随时换一只。"
+    ]
+   ],
+   "links": {
+    "download": "https://github.com/cevtuocjw/CEVTUO-C4EMEM/releases/latest",
+    "downloadLabel": "下载 Pet",
+    "github": "https://github.com/cevtuocjw/CEVTUO-C4EMEM",
+    "page": "https://apps.cevtuogrnd.com/cevtuopet/"
+   },
+   "note": "与 C4emem 同一个 Releases 仓库。"
+  },
+  {
+   "slug": "cevtuo-z",
+   "name": "CEVTUO-Z",
+   "cn": "个人数据仪表盘",
+   "category": "DASHBOARD · MACOS / WEB",
+   "date": "2026-10-08",
+   "version": "2026.10.08",
+   "platform": "macOS · Web",
+   "status": "released",
+   "statusLabel": "已发布",
+   "logo": "assets/logos/cevtuo-z-icon.png",
+   "cover": "assets/shots/z-home.jpg",
+   "gallery": [
+    "assets/shots/z-home.jpg",
+    "assets/shots/z-coof.jpg"
+   ],
+   "tagline": "把四条数据线汇到一块屏。",
+   "body": [
+    "COOF、CNSR、CE-PaperR、Chealth 汇到一处：今天读什么、听什么、身体怎么样。",
+    "桌面端与网页端共享同一套数据契约；每条数据都能追到来源。"
+   ],
+   "features": [
+    [
+     "四个数据源",
+     "COOF / CNSR / CE-PaperR / Chealth。"
+    ],
+    [
+     "每日摘要",
+     "一屏看完今天的数据。"
+    ],
+    [
+     "来源可追",
+     "每个数字都能点回原始记录。"
+    ],
+    [
+     "双端",
+     "macOS 与 Web。"
+    ]
+   ],
+   "links": {
+    "download": "https://github.com/cevtuocjw/CEVTUO-Z/releases/tag/v2026.10.08",
+    "downloadLabel": "下载 CEVTUO-Z",
+    "github": "https://github.com/cevtuocjw/CEVTUO-Z",
+    "page": "https://apps.cevtuogrnd.com/cevtuoz-intro/"
+   },
+   "note": "介绍页 /cevtuoz-intro/ 有完整技术链路与截图。"
+  },
+  {
+   "slug": "coof",
+   "name": "CEVNOAUATOMO",
+   "cn": "观影记录",
+   "category": "TOOL · TUNA / CLI",
+   "date": "2026-10-02",
+   "version": "1.0",
+   "platform": "Tuna · CLI",
+   "status": "released",
+   "statusLabel": "已发布",
+   "logo": "assets/logos/coof-dark.png",
+   "cover": "assets/shots/coof-notion.jpg",
+   "gallery": [
+    "assets/shots/coof-notion.jpg",
+    "assets/shots/coof-term.jpg"
+   ],
+   "tagline": "输入模糊片名，自动查豆瓣、下载海报、写进 Notion。",
+   "body": [
+    "片名中英文、带不带年份都行；分数接近时列出候选，补个年份再跑一次即可，不会随便挑一个。",
+    "海报下载后上传（豆瓣图床有防盗链），片名做成指向豆瓣的超链接，字段跟着你的 Notion 数据库走。"
+   ],
+   "features": [
+    [
+     "模糊片名",
+     "按年份消歧，认英文原名。"
+    ],
+    [
+     "自动消歧",
+     "拿不准时列候选，不硬猜。"
+    ],
+    [
+     "海报是真图",
+     "下载后上传，外链不裂图。"
+    ],
+    [
+     "片名带链接",
+     "点片名直接跳豆瓣。"
+    ]
+   ],
+   "links": {
+    "download": "https://apps.cevtuogrnd.com/cevnoauatomo/",
+    "downloadLabel": "打开使用页",
+    "github": "https://github.com/cevtuocjw/cevnoauatomo",
+    "page": "https://apps.cevtuogrnd.com/cevnoauatomo/"
+   },
+   "note": "需要 Tuna，或直接跑命令行脚本。"
+  },
+  {
+   "slug": "canto",
+   "name": "CANTO",
+   "cn": "一句话首饰配置器",
+   "category": "JEWELRY · WEB",
+   "date": "2026-12-02",
+   "version": "0.2.0",
+   "platform": "Web",
+   "status": "beta",
+   "statusLabel": "内测",
+   "logo": "assets/logos/canto.png",
+   "cover": "canto/assets/pendant.jpg",
+   "gallery": [
+    "canto/assets/site-ring.jpg",
+    "canto/assets/site-pendant.jpg",
+    "canto/assets/ring-k3.jpg",
+    "canto/assets/necklace-k1.jpg"
+   ],
+   "tagline": "说一句你的梦，做一件只属于你的首饰。",
+   "body": [
+    "不用先选款。写下你记得的那一点：海的颜色、一首歌的强弱、夜里醒来的次数。系统在已有的款式语汇里选出品类、金属、石头与表面，做出一件。",
+    "它不是“模板 + 变量”，而是一条确定性的语法流水线：种子 → 蓝图 → 解剖 → 装配 → 材质 → 舞台。骨架守住五条不变量，皮肤由输入数据选择；同一句话永远得到同一件。",
+    "之后可以在作品页拖滑杆，也可以继续用一句话改金属、主石与表面。作品带着种子与参数走：链接可分享，刷新可恢复。"
+   ],
+   "features": [
+    [
+     "一句话成件",
+     "描述只作种子；同句同件，可重放。"
+    ],
+    [
+     "确定性内核",
+     "五条骨架不变量 + 十二个结构装置；装置由读数选。"
+    ],
+    [
+     "有限语汇",
+     "1,299 件目录形、733 个部件变体，全部可制造、可追溯。"
+    ],
+    [
+     "滑杆 + 对话",
+     "拖得住，也说得动；骨架会否决戴不上的调整。"
+    ],
+    [
+     "真实材质",
+     "金属、宝石、接触阴影实时渲染；IOR 与色散来自测量。"
+    ],
+    [
+     "两种标记",
+     "读者的两个标记只做立体化，不改形状。"
+    ]
+   ],
+   "links": {
+    "download": "https://canto.cevtuo.com/",
+    "downloadLabel": "打开系统 ↗",
+    "page": "/canto/",
+    "pageLabel": "分发介绍页 ↗",
+    "github": "https://github.com/cevtuocjw/CEVTUO-CANTO",
+    "pageNewTab": true
+   },
+   "href": "/p/canto.html",
+   "note": "WebGL · 建议桌面或较新的手机浏览器。"
+  }
+ ]
 }

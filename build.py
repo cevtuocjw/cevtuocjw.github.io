@@ -142,9 +142,13 @@ def index_page() -> str:
 """
 
 def project_page(p: dict, next_p: dict | None) -> str:
+    en = p.get("lang") == "en"
+    L = dict(platform="Platform", version="Version", updated="Updated", status="Status",
+             shot="screenshot", view="View screenshot", desc="Description") if en else dict(
+             platform="平台", version="版本", updated="更新", status="状态", shot="界面截图", view="查看第", desc="界面截图")
     gallery_items = [g for g in p["gallery"]]
     stages = "".join(
-        f'<button class="thumb" type="button" data-src="/{esc_attr(g)}" aria-current="{"true" if i==0 else "false"}" aria-label="查看第 {i+1} 张截图"><img src="/{esc_attr(g)}" alt="" loading="lazy"></button>'
+        f'<button class="thumb" type="button" data-src="/{esc_attr(g)}" aria-current="{"true" if i==0 else "false"}" aria-label="{L["view"]} {i+1}"><img src="/{esc_attr(g)}" alt="" loading="lazy"></button>'
         for i, g in enumerate(gallery_items)
     )
     if len(gallery_items) <= 1:
@@ -179,7 +183,7 @@ def project_page(p: dict, next_p: dict | None) -> str:
         target = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
         cls = "primary" if item.get("primary") else ""
         quick_links.append(f'<a class="{cls}" href="{esc_attr(href)}"{target}>{e(item.get("label", "Open ↗"))}</a>')
-    quick_html = f'<div class="quicklinks" role="group" aria-label="主要链接">{"".join(quick_links)}</div>' if quick_links else "" 
+    quick_html = f'<div class="quicklinks" role="group" aria-label="Links">{"".join(quick_links)}</div>' if quick_links else "" 
 
     note = f'<p class="note">{e(p["note"])}</p>' if p.get("note") else ""
     gallery_html = ""
@@ -223,7 +227,7 @@ def project_page(p: dict, next_p: dict | None) -> str:
   {quick_html}
   <div class="detail__grid">
     <div class="media">
-      <div class="stage"><img id="stage" src="/{esc_attr(p['cover'])}" alt="{e(p['name'])} 界面截图"></div>
+      <div class="stage"><img id="stage" src="/{esc_attr(p['cover'])}" alt="{e(p['name'])} {L["shot"]}"></div>
       {thumbs}
     </div>
     <aside class="info">
@@ -235,10 +239,10 @@ def project_page(p: dict, next_p: dict | None) -> str:
       <div class="p-body">{body}</div>
       <ul class="p-features">{feat}</ul>
       <table class="p-meta">
-        <tr><th>平台</th><td>{e(p['platform'])}</td></tr>
-        <tr><th>版本</th><td>{e(p['version'])}</td></tr>
-        <tr><th>更新</th><td>{p['date']}</td></tr>
-        <tr><th>状态</th><td>{e(p['statusLabel'])}</td></tr>
+        <tr><th>{L['platform']}</th><td>{e(p['platform'])}</td></tr>
+        <tr><th>{L['version']}</th><td>{e(p['version'])}</td></tr>
+        <tr><th>{L['updated']}</th><td>{p['date']}</td></tr>
+        <tr><th>{L['status']}</th><td>{e(p['statusLabel'])}</td></tr>
       </table>
       <div class="p-actions">
       {actions_html}
